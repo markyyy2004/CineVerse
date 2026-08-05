@@ -1,10 +1,9 @@
-"""Generator script for Communities dataset.
+"""Generator script for CineVerse synthetic Community dataset.
 
 Generates:
-- communities.json (500 records)
+- data/raw/communities.json (500 records)
 """
 
-import json
 import random
 import sys
 from pathlib import Path
@@ -13,46 +12,48 @@ from typing import Any, Dict, List
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))
 
-from config.dataset_config import (
-    NUM_COMMUNITIES,
-    NUM_GENRES,
-    NUM_MOVIES,
-    RANDOM_SEED,
-    RAW_DATA_DIR,
-)
+from config.dataset_config import NUM_COMMUNITIES, NUM_GENRES, NUM_MOVIES, RANDOM_SEED
+from scripts.utils import print_generation_summary, save_json
 
 COMMUNITY_TYPES = [
-    "Enthusiasts", "Lovers", "Buffs", "Society", "Club", "Fanatics", "Guild",
-    "Circle", "Network", "Alliance", "Appreciators", "Watch Party", "Discussion Group"
+    "Enthusiasts", "Lovers", "Buffs", "Society", "Collective", "Club",
+    "Circle", "Guild", "Fanatics", "Appreciators", "Network", "Alliance"
 ]
 
-COMMUNITY_SUBJECTS = [
-    "Sci-Fi & Cyberpunk", "Classic Cinema", "Indie Film", "80s Action", "Noir & Mystery",
-    "Anime & Animation", "Horror & Gore", "Supernatural Thrillers", "Documentary Lovers",
-    "Psychological Cinema", "Space Opera Fans", "Modern Blockbusters", "Cult Classics",
-    "International Cinema", "Asian Cinema", "European Art House", "Sundance Picks"
+THEMES = [
+    "Cinema", "Film", "Movie", "Blockbuster", "Indie", "Classic", "Cult",
+    "Modern", "Retro", "Arthouse", "Global", "Visual Effects"
 ]
 
 
-def generate_communities() -> List[Dict[str, Any]]:
-    """Generates synthetic movie communities dataset."""
-    random.seed(RANDOM_SEED)
+def generate_communities(seed: int = RANDOM_SEED) -> List[Dict[str, Any]]:
+    """Generates synthetic community records.
 
-    communities = []
+    Args:
+        seed: Random seed for reproducibility.
+
+    Returns:
+        List of community dictionary records.
+    """
+    random.seed(seed + 3)
+
+    communities: List[Dict[str, Any]] = []
+    used_names: set = set()
+
     for i in range(1, NUM_COMMUNITIES + 1):
-        subj = COMMUNITY_SUBJECTS[(i - 1) % len(COMMUNITY_SUBJECTS)]
-        ctype = COMMUNITY_TYPES[(i - 1) % len(COMMUNITY_TYPES)]
-        name = f"{subj} {ctype}" if i <= len(COMMUNITY_SUBJECTS) * len(COMMUNITY_TYPES) else f"{subj} {ctype} #{i}"
+        c_type = COMMUNITY_TYPES[(i - 1) % len(COMMUNITY_TYPES)]
+        theme = THEMES[(i * 5) % len(THEMES)]
         
-        description = f"Official community hub dedicated to {subj.lower()} for film discussion, reviews, and watch parties."
-
+        # 1 to 3 genre focus
         num_genres = random.randint(1, 3)
         genre_focus = sorted(random.sample(range(1, NUM_GENRES + 1), num_genres))
 
+        # 1 to 5 movie focus
         num_movies = random.randint(1, 5)
         movie_focus = sorted(random.sample(range(1, NUM_MOVIES + 1), num_movies))
 
-        member_count = random.randint(50, 15000)
+        name = f"{theme} {c_type} #{i}"
+        description = f"A dedicated community for {theme.lower()} {c_type.lower()} to discuss films, share reviews, and organize watch parties."
 
         communities.append({
             "id": i,
@@ -60,15 +61,11 @@ def generate_communities() -> List[Dict[str, Any]]:
             "description": description,
             "genre_focus": genre_focus,
             "movie_focus": movie_focus,
-            "member_count": member_count
+            "member_count": 0,  # Will be updated when users join communities
         })
 
-    RAW_DATA_DIR.mkdir(parents=True, exist_ok=True)
-    filepath = RAW_DATA_DIR / "communities.json"
-    with open(filepath, "w", encoding="utf-8") as f:
-        json.dump(communities, f, indent=2, ensure_ascii=False)
-
-    print(f"Generating Communities...\n[====================] 100%\n{len(communities)} Communities Generated\nSaved to {filepath.relative_to(BASE_DIR)}\n")
+    save_json(communities, "communities.json")
+    print_generation_summary("Communities", len(communities), "communities.json")
     return communities
 
 

@@ -1,10 +1,9 @@
-"""Generator script for Directors dataset.
+"""Generator script for CineVerse synthetic Director dataset.
 
 Generates:
-- directors.json (800 records)
+- data/raw/directors.json (800 records)
 """
 
-import json
 import random
 import sys
 from pathlib import Path
@@ -13,45 +12,40 @@ from typing import Any, Dict, List
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))
 
-from config.dataset_config import (
-    NUM_AWARDS,
-    NUM_COUNTRIES,
-    NUM_DIRECTORS,
-    RANDOM_SEED,
-    RAW_DATA_DIR,
-)
-
-DIRECTOR_FIRST_NAMES = [
-    "Christopher", "Steven", "Quentin", "Martin", "Denis", "Guillermo", "Bong",
-    "Greta", "Ridley", "James", "Hayao", "David", "Sofia", "Alfonso", "Park",
-    "Stanley", "Alfred", "Akira", "Federico", "Pedro", "Wes", "Spike", "Chloe",
-    "Jordan", "Taika", "Lana", "Lilly", "Sam", "Paul", "Damien", "Emerald",
-    "Wong", "Sion", "Ryusuke", "Hirokazu", "Takashi", "Mamoru", "Satoshi"
-]
-
-DIRECTOR_LAST_NAMES = [
-    "Nolan", "Spielberg", "Tarantino", "Scorsese", "Villeneuve", "del Toro", "Joon-ho",
-    "Gerwig", "Scott", "Cameron", "Miyazaki", "Fincher", "Coppola", "Cuarón", "Chan-wook",
-    "Kubrick", "Hitchcock", "Kurosawa", "Fellini", "Almodóvar", "Anderson", "Lee", "Zhao",
-    "Peele", "Waititi", "Wachowski", "Mendes", "Thomas", "Chazelle", "Fennell",
-    "Kar-wai", "Sono", "Hamaguchi", "Kore-eda", "Miike", "Hosoda", "Kon"
-]
+from config.dataset_config import NUM_AWARDS, NUM_COUNTRIES, NUM_DIRECTORS, RANDOM_SEED
+from scripts.utils import FIRST_NAMES, LAST_NAMES, print_generation_summary, save_json
 
 
-def generate_directors() -> List[Dict[str, Any]]:
-    """Generates synthetic directors dataset."""
-    random.seed(RANDOM_SEED)
+def generate_directors(seed: int = RANDOM_SEED) -> List[Dict[str, Any]]:
+    """Generates synthetic director records.
 
-    directors = []
+    Args:
+        seed: Random seed for reproducibility.
+
+    Returns:
+        List of director dictionary records.
+    """
+    random.seed(seed + 1)  # Offset seed for distinct director names
+
+    directors: List[Dict[str, Any]] = []
+    used_names: set = set()
+
     for i in range(1, NUM_DIRECTORS + 1):
-        fn = random.choice(DIRECTOR_FIRST_NAMES)
-        ln = random.choice(DIRECTOR_LAST_NAMES)
-        name = f"{fn} {ln}" if i <= 40 else f"{fn} {ln} {i}"
+        first = FIRST_NAMES[((i - 1) * 3) % len(FIRST_NAMES)]
+        last = LAST_NAMES[((i - 1) * 11) % len(LAST_NAMES)]
+        name = f"{first} {last}"
 
-        birth_year = random.randint(1930, 1995)
+        counter = 1
+        original_name = name
+        while name in used_names:
+            counter += 1
+            name = f"{original_name} {counter}"
+        used_names.add(name)
+
+        birth_year = random.randint(1935, 1995)
         country_id = random.randint(1, NUM_COUNTRIES)
-
-        num_awards = random.choices([0, 1, 2, 3, 4, 5], weights=[0.4, 0.25, 0.18, 0.1, 0.05, 0.02])[0]
+        
+        num_awards = random.randint(0, 5)
         award_ids = sorted(random.sample(range(1, NUM_AWARDS + 1), num_awards))
 
         directors.append({
@@ -59,16 +53,12 @@ def generate_directors() -> List[Dict[str, Any]]:
             "name": name,
             "birth_year": birth_year,
             "country_id": country_id,
-            "movie_ids": [],  # Populated during movie generation
-            "award_ids": award_ids
+            "movie_ids": [],  # Will be populated when movies are generated
+            "award_ids": award_ids,
         })
 
-    RAW_DATA_DIR.mkdir(parents=True, exist_ok=True)
-    filepath = RAW_DATA_DIR / "directors.json"
-    with open(filepath, "w", encoding="utf-8") as f:
-        json.dump(directors, f, indent=2, ensure_ascii=False)
-
-    print(f"Generating Directors...\n[====================] 100%\n{len(directors)} Directors Generated\nSaved to {filepath.relative_to(BASE_DIR)}\n")
+    save_json(directors, "directors.json")
+    print_generation_summary("Directors", len(directors), "directors.json")
     return directors
 
 

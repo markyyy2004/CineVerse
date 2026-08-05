@@ -1,13 +1,12 @@
-"""Generator script for Movies dataset.
+"""Generator script for CineVerse synthetic Movie dataset.
 
 Generates:
-- movies.json (10,000 records)
-Updates:
-- actors.json (populates movie_ids)
-- directors.json (populates movie_ids)
+- data/raw/movies.json (10,000 records)
+And synchronizes back-references in:
+- data/raw/actors.json
+- data/raw/directors.json
 """
 
-import json
 import random
 import sys
 from pathlib import Path
@@ -27,97 +26,85 @@ from config.dataset_config import (
     NUM_STREAMING_PLATFORMS,
     NUM_STUDIOS,
     RANDOM_SEED,
-    RAW_DATA_DIR,
 )
-
-TITLE_PREFIXES = [
-    "The Last", "Chronicles of", "Return of the", "Beyond the", "Shadow of",
-    "Agent", "Project", "Legend of", "Whispers in the", "Echoes of", "Kingdom of",
-    "Rise of the", "Secrets of", "The Dark", "Eternal", "Blade of", "City of",
-    "Midnight", "Silent", "Lost", "Final", "The Great", "The Forgotten", "Phantom",
-    "Tale of", "Order of the", "Infinite", "Rebellion of", "The Lone", "Edge of"
-]
-
-TITLE_NOUNS = [
-    "Horizon", "Empire", "Odyssey", "Labyrinth", "Protocol", "Valhalla", "Sanctuary",
-    "Specter", "Chronicle", "Phoenix", "Titan", "Vanguard", "Nexus", "Eclipse",
-    "Serenade", "Mirage", "Covenant", "Requiem", "Dynasty", "Paradox", "Voyage",
-    "Prophecy", "Sentinel", "Frontier", "Legacy", "Enigma", "Dawn", "Rogue", "Genesis"
-]
-
-TITLE_ADJECTIVES = [
-    "Crimson", "Golden", "Frozen", "Obsidian", "Shattered", "Verdant", "Astral",
-    "Starlight", "Celestial", "Spectral", "Iron", "Quantum", "Velvet", "Radiant",
-    "Submerged", "Hollow", "Vivid", "Rebellious", "Galactic", "Infinite", "Shadowed"
-]
+from scripts.generate_actors import generate_actors
+from scripts.generate_directors import generate_directors
+from scripts.utils import MOVIE_NOUNS, MOVIE_PREFIXES, load_json, print_generation_summary, save_json
 
 
-def generate_title(index: int) -> str:
-    """Generates realistic unique movie title."""
-    p = TITLE_PREFIXES[index % len(TITLE_PREFIXES)]
-    adj = TITLE_ADJECTIVES[(index // len(TITLE_PREFIXES)) % len(TITLE_ADJECTIVES)]
-    n = TITLE_NOUNS[(index // (len(TITLE_PREFIXES) * len(TITLE_ADJECTIVES))) % len(TITLE_NOUNS)]
+def generate_movies(seed: int = RANDOM_SEED) -> List[Dict[str, Any]]:
+    """Generates synthetic movie records and updates back-references in actors and directors.
+
+    Args:
+        seed: Random seed for reproducibility.
+
+    Returns:
+        List of movie dictionary records.
+    """
+    random.seed(seed + 2)
+
+    # Ensure actors and directors exist
+    try:
+        actors = load_json("actors.json")
+    except FileNotFoundError:
+        actors = generate_actors(seed)
+
+    try:
+        directors = load_json("directors.json")
+    except FileNotFoundError:
+        directors = generate_directors(seed)
+
+    movies: List[Dict[str, Any]] = []
     
-    if index % 3 == 0:
-        return f"{p} {n}"
-    elif index % 3 == 1:
-        return f"{p} {adj} {n}"
-    else:
-        return f"{adj} {n} #{index}"
+    # Track actor and director movie lists for back-reference sync
+    actor_movie_map: Dict[int, List[int]] = {actor["id"]: [] for actor in actors}
+    director_movie_map: Dict[int, List[int]] = {director["id"]: [] for director in directors}
 
+    used_titles: set = set()
 
-def generate_movies() -> List[Dict[str, Any]]:
-    """Generates synthetic movies dataset and updates actor/director back-references."""
-    random.seed(RANDOM_SEED)
-
-    actor_movies_map: Dict[int, List[int]] = {i: [] for i in range(1, NUM_ACTORS + 1)}
-    director_movies_map: Dict[int, List[int]] = {i: [] for i in range(1, NUM_DIRECTORS + 1)}
-
-    movies = []
     for i in range(1, NUM_MOVIES + 1):
-        movie_id = i
-        title = generate_title(i)
-        release_year = random.randint(1920, 2026)
+        prefix = MOVIE_PREFIXES[(i - 1) % len(MOVIE_PREFIXES)]
+        noun = MOVIE_NOUNS[(i * 3) % len(MOVIE_NOUNS)]
+        title = f"{prefix} {noun}"
+        if title in used_titles:
+            title = f"{prefix} {noun}: Chapter {i // len(MOVIE_NOUNS) + 1}"
+        used_titles.add(title)
+
+        release_year = random.randint(1970, 2026)
         
         # 2 to 4 genres
         num_genres = random.randint(2, 4)
         genre_ids = sorted(random.sample(range(1, NUM_GENRES + 1), num_genres))
 
         # 1 director
-        director_id = random.randint(1, NUM_DIRECTORS)
-        director_movies_map[director_id].append(movie_id)
+        director_id = random.randint(1, len(directors))
 
         # 5 to 20 actors
-        num_actors = random.randint(5, 20)
-        actor_ids = sorted(random.sample(range(1, NUM_ACTORS + 1), num_actors))
-        for act_id in actor_ids:
-            actor_movies_map[act_id].append(movie_id)
+        num_actors = random.randint(5, min(20, len(actors)))
+        actor_ids = sorted(random.sample(range(1, len(actors) + 1), num_actors))
 
         studio_id = random.randint(1, NUM_STUDIOS)
         language_id = random.randint(1, NUM_LANGUAGES)
         country_id = random.randint(1, NUM_COUNTRIES)
-        runtime = random.randint(70, 210)
-        
-        # Skewed IMDb rating (normal around 6.8, clamped [1.0, 9.8])
-        raw_rating = random.normalvariate(6.8, 1.2)
-        imdb_rating = round(max(1.0, min(9.8, raw_rating)), 1)
-        
-        box_office = random.choice([
-            random.randint(50000, 5000000),         # Indie
-            random.randint(5000000, 50000000),      # Mid-budget
-            random.randint(50000000, 2500000000)    # Blockbuster
-        ])
+        runtime = random.randint(80, 210)
+
+        # Skewed IMDb rating: mean 6.8, std dev 1.2, clipped to [1.0, 10.0]
+        raw_rating = random.gauss(6.8, 1.2)
+        imdb_rating = round(max(1.0, min(10.0, raw_rating)), 1)
+
+        # Box office earnings
+        box_office = random.randint(100000, 1500000000)
 
         # 1 to 5 streaming platforms
         num_platforms = random.randint(1, 5)
         streaming_platforms = sorted(random.sample(range(1, NUM_STREAMING_PLATFORMS + 1), num_platforms))
 
         # 0 to 5 awards
-        num_awards = random.choices([0, 1, 2, 3, 4, 5], weights=[0.5, 0.25, 0.15, 0.06, 0.03, 0.01])[0]
+        num_awards = random.randint(0, 5)
         award_ids = sorted(random.sample(range(1, NUM_AWARDS + 1), num_awards))
 
-        movies.append({
-            "id": movie_id,
+        movie_record = {
+            "id": i,
             "title": title,
             "release_year": release_year,
             "genre_ids": genre_ids,
@@ -130,39 +117,27 @@ def generate_movies() -> List[Dict[str, Any]]:
             "imdb_rating": imdb_rating,
             "box_office": box_office,
             "streaming_platforms": streaming_platforms,
-            "award_ids": award_ids
-        })
+            "award_ids": award_ids,
+        }
+        movies.append(movie_record)
 
-    RAW_DATA_DIR.mkdir(parents=True, exist_ok=True)
-    
-    # Save movies.json
-    filepath = RAW_DATA_DIR / "movies.json"
-    with open(filepath, "w", encoding="utf-8") as f:
-        json.dump(movies, f, indent=2, ensure_ascii=False)
+        # Record back-references
+        director_movie_map[director_id].append(i)
+        for actor_id in actor_ids:
+            actor_movie_map[actor_id].append(i)
 
-    print(f"Generating Movies...\n[====================] 100%\n{len(movies)} Movies Generated\nSaved to {filepath.relative_to(BASE_DIR)}\n")
+    # Save movies dataset
+    save_json(movies, "movies.json")
+    print_generation_summary("Movies", len(movies), "movies.json")
 
-    # Update back-references in actors.json
-    actors_path = RAW_DATA_DIR / "actors.json"
-    if actors_path.exists():
-        with open(actors_path, "r", encoding="utf-8") as f:
-            actors_data = json.load(f)
-        for actor in actors_data:
-            act_id = actor["id"]
-            actor["movie_ids"] = sorted(actor_movies_map.get(act_id, []))
-        with open(actors_path, "w", encoding="utf-8") as f:
-            json.dump(actors_data, f, indent=2, ensure_ascii=False)
+    # Update back-references in actors and directors
+    for actor in actors:
+        actor["movie_ids"] = actor_movie_map.get(actor["id"], [])
+    save_json(actors, "actors.json")
 
-    # Update back-references in directors.json
-    directors_path = RAW_DATA_DIR / "directors.json"
-    if directors_path.exists():
-        with open(directors_path, "r", encoding="utf-8") as f:
-            directors_data = json.load(f)
-        for director in directors_data:
-            dir_id = director["id"]
-            director["movie_ids"] = sorted(director_movies_map.get(dir_id, []))
-        with open(directors_path, "w", encoding="utf-8") as f:
-            json.dump(directors_data, f, indent=2, ensure_ascii=False)
+    for director in directors:
+        director["movie_ids"] = director_movie_map.get(director["id"], [])
+    save_json(directors, "directors.json")
 
     return movies
 

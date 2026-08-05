@@ -1,146 +1,107 @@
-"""Generator script for Reviews dataset.
+"""Generator script for CineVerse synthetic Review dataset.
 
 Generates:
-- reviews.json (50,000 records)
+- data/raw/reviews.json (50,000 records)
 """
 
-import json
 import random
 import sys
-from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Set, Tuple
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))
 
-from config.dataset_config import (
-    NUM_MOVIES,
-    NUM_REVIEWS,
-    NUM_USERS,
-    RANDOM_SEED,
-    RAW_DATA_DIR,
+from config.dataset_config import NUM_REVIEWS, RANDOM_SEED
+from scripts.generate_ratings import generate_ratings
+from scripts.utils import (
+    REVIEW_NEGATIVE,
+    REVIEW_NEUTRAL,
+    REVIEW_POSITIVE,
+    load_json,
+    print_generation_summary,
+    random_date,
+    save_json,
 )
 
-POSITIVE_OPENINGS = [
-    "An absolute masterpiece of modern cinema.", "This film completely blew away all my expectations.",
-    "A breathtaking cinematic achievement that demands to be seen on the big screen.",
-    "Stunning visual storytelling coupled with unforgettable performances.",
-    "Truly an emotional rollercoaster from start to finish."
-]
-
-NEUTRAL_OPENINGS = [
-    "A solid entry with impressive moments, though it stumbles occasionally.",
-    "Decent watch overall, but it doesn't quite live up to the surrounding hype.",
-    "Compelling premise and strong visuals, but the pacing drags in the middle act.",
-    "An interesting experiment that works in some areas while falling flat in others."
-]
-
-NEGATIVE_OPENINGS = [
-    "A disappointing misfire that fails to deliver on its intriguing premise.",
-    "Heavy-handed direction and weak dialogue drag this film down significantly.",
-    "Uninspiring performances and predictable plot twists make this hard to recommend.",
-    "Visually stylish but utterly lacking in narrative depth or emotional resonance."
-]
-
-BODY_SENTENCES = [
-    "The cinematography is sharp, using natural lighting and creative camera angles to establish mood.",
-    "The lead actor delivers a nuanced performance that grounds the entire narrative.",
-    "The sound design and musical score elevate the tension in critical scenes.",
-    "Character development feels genuine, allowing the audience to invest in their personal journeys.",
-    "Special effects are seamlessly integrated without overpowering the underlying story.",
-    "Dialogue is witty and sharp, giving each scene a distinct rhythmic energy.",
-    "The direction is steady and confident, weaving multiple storylines with skill.",
-    "Editing maintains a steady momentum that keeps viewers engaged throughout.",
-    "Supporting cast members provide strong performances that add depth to the world-building.",
-    "Themes of redemption, identity, and sacrifice are explored with emotional clarity."
-]
-
-CLOSINGS = [
-    "I would highly recommend this to anyone who loves deep, immersive storytelling.",
-    "Definitely worth a watch if you are a fan of the genre.",
-    "A memorable film experience that will stay with you long after the credits roll.",
-    "Worth checking out on a weekend, even if it is not groundbreaking.",
-    "Ultimately, it leaves much to be desired, but die-hard fans might find something to enjoy."
+EXTENDED_SENTENCES = [
+    "The lead actor delivered a performance that truly carried the entire film.",
+    "Special mention must be given to the sound design and musical score, which heightened every key scene.",
+    "While some subplots felt slightly extraneous, the main narrative arc remained strong throughout.",
+    "The director's visual style was evident in every frame, creating an immersive atmosphere.",
+    "Cinematography stood out with fantastic lighting and creative camera angles.",
+    "The pacing during the middle act held up well, leading to an impactful emotional climax.",
+    "Character dynamics felt authentic and added genuine depth to the overall conflict.",
+    "Screenplay dialogue was crisp, sharp, and delivered with conviction by the supporting ensemble."
 ]
 
 
-def generate_review_text(rating: float) -> str:
-    """Generates realistic review text (15-300 words) based on sentiment/rating."""
+def build_review_text(rating: float) -> str:
+    """Builds a realistic 15 to 300 word review text matching rating sentiment."""
     if rating >= 4.0:
-        opening = random.choice(POSITIVE_OPENINGS)
-    elif rating >= 2.5:
-        opening = random.choice(NEUTRAL_OPENINGS)
+        base = random.choice(REVIEW_POSITIVE)
+    elif rating >= 3.0:
+        base = random.choice(REVIEW_NEUTRAL)
     else:
-        opening = random.choice(NEGATIVE_OPENINGS)
+        base = random.choice(REVIEW_NEGATIVE)
 
-    num_body_sentences = random.randint(2, 6)
-    body = " ".join(random.sample(BODY_SENTENCES, num_body_sentences))
-    closing = random.choice(CLOSINGS)
-
-    full_text = f"{opening} {body} {closing}"
+    # Append additional commentary sentences to reach target word length (15 to 300 words)
+    extra_count = random.randint(1, 5)
+    extra_sentences = random.sample(EXTENDED_SENTENCES, min(extra_count, len(EXTENDED_SENTENCES)))
+    full_text = f"{base} {' '.join(extra_sentences)}"
     return full_text
 
 
-def generate_random_review_date() -> str:
-    """Generates random review date between 2018-01-01 and 2026-02-15."""
-    start = datetime(2018, 1, 1)
-    end = datetime(2026, 2, 15)
-    delta = end - start
-    random_days = random.randint(0, delta.days)
-    res_date = start + timedelta(days=random_days)
-    return res_date.strftime("%Y-%m-%d")
+def generate_reviews(seed: int = RANDOM_SEED) -> List[Dict[str, Any]]:
+    """Generates synthetic review records from existing user ratings.
 
+    Args:
+        seed: Random seed for reproducibility.
 
-def generate_reviews() -> List[Dict[str, Any]]:
-    """Generates synthetic movie reviews dataset."""
-    random.seed(RANDOM_SEED)
+    Returns:
+        List of review dictionary records.
+    """
+    random.seed(seed + 7)
 
-    ratings_path = RAW_DATA_DIR / "ratings.json"
-    rating_pool: List[Tuple[int, int, float]] = []
+    try:
+        ratings = load_json("ratings.json")
+    except FileNotFoundError:
+        ratings = generate_ratings(seed)
 
-    if ratings_path.exists():
-        with open(ratings_path, "r", encoding="utf-8") as f:
-            ratings_data = json.load(f)
-        for r in ratings_data:
-            rating_pool.append((r["user_id"], r["movie_id"], r["rating"]))
+    reviews: List[Dict[str, Any]] = []
+    
+    # Shuffle ratings to select 50,000 distinct (user_id, movie_id) pairs
+    ratings_pool = list(ratings)
+    random.shuffle(ratings_pool)
 
-    reviews = []
-    used_pairs = set()
+    target_count = min(NUM_REVIEWS, len(ratings_pool))
+    selected_ratings = ratings_pool[:target_count]
 
-    for i in range(1, NUM_REVIEWS + 1):
-        if rating_pool and len(used_pairs) < len(rating_pool):
-            u_id, m_id, rating_val = rating_pool[(i - 1) % len(rating_pool)]
-            if (u_id, m_id) in used_pairs:
-                u_id = random.randint(1, NUM_USERS)
-                m_id = random.randint(1, NUM_MOVIES)
-                rating_val = round(random.uniform(1.0, 5.0), 1)
-        else:
-            u_id = random.randint(1, NUM_USERS)
-            m_id = random.randint(1, NUM_MOVIES)
-            rating_val = round(random.uniform(1.0, 5.0), 1)
+    for i, r in enumerate(selected_ratings, start=1):
+        u_id = r["user_id"]
+        m_id = r["movie_id"]
+        rating_score = r["rating"]
+        
+        review_text = build_review_text(rating_score)
+        
+        # Likes: exponential-like distribution (most 0-20, occasional 50-500)
+        likes = int(random.expovariate(0.08))
+        likes = min(500, max(0, likes))
 
-        used_pairs.add((u_id, m_id))
-        review_text = generate_review_text(rating_val)
-        likes = random.randint(0, 500)
-        created_at = generate_random_review_date()
+        created_at = random_date(2018, 2026)
 
         reviews.append({
             "id": i,
             "user_id": u_id,
             "movie_id": m_id,
-            "rating": int(round(rating_val)) if rating_val.is_integer() else rating_val,
+            "rating": rating_score,
             "review": review_text,
             "likes": likes,
-            "created_at": created_at
+            "created_at": created_at,
         })
 
-    RAW_DATA_DIR.mkdir(parents=True, exist_ok=True)
-    filepath = RAW_DATA_DIR / "reviews.json"
-    with open(filepath, "w", encoding="utf-8") as f:
-        json.dump(reviews, f, indent=2, ensure_ascii=False)
-
-    print(f"Generating Reviews...\n[====================] 100%\n{len(reviews)} Reviews Generated\nSaved to {filepath.relative_to(BASE_DIR)}\n")
+    save_json(reviews, "reviews.json")
+    print_generation_summary("Reviews", len(reviews), "reviews.json")
     return reviews
 
 

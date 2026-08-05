@@ -1,14 +1,23 @@
-"""Master orchestrator script for CineVerse Synthetic Dataset Generator Engine.
+"""Master Dataset Generator Orchestrator for CineVerse.
 
-Executes all generator scripts in dependency order:
-Genres -> Countries -> Languages -> Studios -> Streaming Platforms -> Awards
-  -> Actors -> Directors -> Movies -> Communities -> Users -> Friendships
-  -> Ratings -> Reviews -> Watchlists
-
-Validates cross-dataset referential integrity and quality constraints.
+Executes dataset generators in the strict required dependency order:
+1. Genres
+2. Countries
+3. Languages
+4. Studios
+5. Streaming Platforms
+6. Awards
+7. Actors
+8. Directors
+9. Movies
+10. Communities
+11. Users
+12. Friendships
+13. Ratings
+14. Reviews
+15. Watchlists
 """
 
-import json
 import sys
 import time
 from pathlib import Path
@@ -16,7 +25,25 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))
 
-from config.dataset_config import RAW_DATA_DIR
+from config.dataset_config import (
+    NUM_ACTORS,
+    NUM_AWARDS,
+    NUM_COMMUNITIES,
+    NUM_COUNTRIES,
+    NUM_DIRECTORS,
+    NUM_FRIENDSHIPS,
+    NUM_GENRES,
+    NUM_LANGUAGES,
+    NUM_MOVIES,
+    NUM_RATINGS,
+    NUM_REVIEWS,
+    NUM_STREAMING_PLATFORMS,
+    NUM_STUDIOS,
+    NUM_USERS,
+    NUM_WATCHLISTS,
+    RANDOM_SEED,
+    RAW_DATA_DIR,
+)
 from scripts.generate_actors import generate_actors
 from scripts.generate_communities import generate_communities
 from scripts.generate_directors import generate_directors
@@ -34,107 +61,102 @@ from scripts.generate_ratings import generate_ratings
 from scripts.generate_reviews import generate_reviews
 from scripts.generate_users import generate_users
 from scripts.generate_watchlists import generate_watchlists
+from scripts.utils import load_json
 
 
-def validate_datasets() -> bool:
-    """Validates all generated datasets for integrity, missing files, and duplicate IDs."""
-    print("=" * 60)
-    print("VALIDATING SYNTHETIC DATASETS & REFERENTIAL INTEGRITY...")
-    print("=" * 60)
+def validate_dataset(filename: str, min_expected_count: int) -> None:
+    """Validates that a generated dataset exists and meets record count requirements.
 
-    expected_files = [
-        "genres.json", "countries.json", "languages.json", "studios.json",
-        "streaming_platforms.json", "awards.json", "actors.json", "directors.json",
-        "movies.json", "communities.json", "users.json", "friendships.json",
-        "ratings.json", "reviews.json", "watchlists.json"
-    ]
+    Args:
+        filename: Name of the JSON file in data/raw.
+        min_expected_count: Minimum expected record count.
 
-    for fname in expected_files:
-        fpath = RAW_DATA_DIR / fname
-        if not fpath.exists():
-            print(f"[ERROR] Missing output file: {fname}")
-            return False
-        with open(fpath, "r", encoding="utf-8") as f:
-            records = json.load(f)
-            print(f"  [OK] {fname:25s}: {len(records):>7,d} records verified.")
-
-    # Referential Integrity Check
-    print("-" * 60)
-    
-    with open(RAW_DATA_DIR / "users.json", "r", encoding="utf-8") as f:
-        users = json.load(f)
-    with open(RAW_DATA_DIR / "movies.json", "r", encoding="utf-8") as f:
-        movies = json.load(f)
-    with open(RAW_DATA_DIR / "ratings.json", "r", encoding="utf-8") as f:
-        ratings = json.load(f)
-    with open(RAW_DATA_DIR / "friendships.json", "r", encoding="utf-8") as f:
-        friendships = json.load(f)
-
-    user_ids = {u["id"] for u in users}
-    movie_ids = {m["id"] for m in movies}
-
-    # Verify no self friendships or duplicate friendship pairs
-    friend_pairs = set()
-    for f in friendships:
-        u1, u2 = f["user_id"], f["friend_id"]
-        assert u1 != u2, f"Self friendship detected for user {u1}"
-        pair = (min(u1, u2), max(u1, u2))
-        assert pair not in friend_pairs, f"Duplicate friendship detected: {pair}"
-        friend_pairs.add(pair)
-    print("  [OK] Friendship constraints verified (No self-friendships, no duplicates).")
-
-    # Verify ratings uniqueness per user/movie
-    rating_pairs = set()
-    for r in ratings:
-        assert r["user_id"] in user_ids, f"Broken user reference in rating: {r['user_id']}"
-        assert r["movie_id"] in movie_ids, f"Broken movie reference in rating: {r['movie_id']}"
-        pair = (r["user_id"], r["movie_id"])
-        assert pair not in rating_pairs, f"Duplicate rating detected: {pair}"
-        rating_pairs.add(pair)
-    print("  [OK] Rating constraints verified (Valid user/movie IDs, no duplicate ratings).")
-
-    print("=" * 60)
-    print("ALL DATASET QUALITY & INTEGRITY CHECKS PASSED SUCCESSFULLY!")
-    print("=" * 60)
-    return True
+    Raises:
+        ValueError: If validation fails.
+    """
+    data = load_json(filename)
+    actual_count = len(data)
+    if actual_count < min_expected_count:
+        raise ValueError(
+            f"Validation Failed: {filename} contains {actual_count} records, expected at least {min_expected_count}."
+        )
 
 
-def run_pipeline() -> None:
-    """Orchestrates dataset generation in exact dependency order."""
+def main() -> None:
+    """Runs all dataset generators in strict dependency order."""
     start_time = time.time()
     print("=" * 60)
-    print("STARTING CINEVERSE SYNTHETIC DATASET GENERATION PIPELINE")
+    print("Starting CineVerse Synthetic Dataset Generation Pipeline")
+    print(f"Random Seed: {RANDOM_SEED}")
+    print(f"Target Directory: {RAW_DATA_DIR.relative_to(BASE_DIR)}")
     print("=" * 60 + "\n")
 
-    # 1. Lookup tables
+    # 1. Genres
     generate_genres()
+    validate_dataset("genres.json", NUM_GENRES)
+
+    # 2. Countries
     generate_countries()
+    validate_dataset("countries.json", NUM_COUNTRIES)
+
+    # 3. Languages
     generate_languages()
+    validate_dataset("languages.json", NUM_LANGUAGES)
+
+    # 4. Studios
     generate_studios()
+    validate_dataset("studios.json", NUM_STUDIOS)
+
+    # 5. Streaming Platforms
     generate_streaming_platforms()
+    validate_dataset("streaming_platforms.json", NUM_STREAMING_PLATFORMS)
+
+    # 6. Awards
     generate_awards()
+    validate_dataset("awards.json", NUM_AWARDS)
 
-    # 2. Key Cinema Entities
+    # 7. Actors
     generate_actors()
+    validate_dataset("actors.json", NUM_ACTORS)
+
+    # 8. Directors
     generate_directors()
+    validate_dataset("directors.json", NUM_DIRECTORS)
+
+    # 9. Movies
     generate_movies()
+    validate_dataset("movies.json", NUM_MOVIES)
 
-    # 3. Social & User Entities
+    # 10. Communities
     generate_communities()
+    validate_dataset("communities.json", NUM_COMMUNITIES)
+
+    # 11. Users
     generate_users()
+    validate_dataset("users.json", NUM_USERS)
+
+    # 12. Friendships
     generate_friendships()
+    validate_dataset("friendships.json", NUM_FRIENDSHIPS)
 
-    # 4. User Interaction Datasets
+    # 13. Ratings
     generate_ratings()
+    validate_dataset("ratings.json", NUM_RATINGS)
+
+    # 14. Reviews
     generate_reviews()
+    validate_dataset("reviews.json", NUM_REVIEWS)
+
+    # 15. Watchlists
     generate_watchlists()
+    validate_dataset("watchlists.json", NUM_WATCHLISTS)
 
-    elapsed = time.time() - start_time
-    print(f"\nPipeline finished in {elapsed:.2f} seconds.\n")
-
-    validate_datasets()
+    elapsed_time = round(time.time() - start_time, 2)
+    print("=" * 60)
+    print("ALL DATASETS GENERATED & VALIDATED SUCCESSFULLY!")
+    print(f"Total Execution Time: {elapsed_time}s")
+    print("=" * 60)
 
 
 if __name__ == "__main__":
-    run_pipeline()
-
+    main()

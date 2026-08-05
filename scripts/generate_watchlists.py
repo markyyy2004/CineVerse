@@ -1,90 +1,61 @@
-"""Generator script for Watchlists dataset.
+"""Generator script for CineVerse synthetic Watchlist dataset.
 
 Generates:
-- watchlists.json (20,000 records)
+- data/raw/watchlists.json (20,000 records)
 """
 
-import json
 import random
 import sys
-from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Set, Tuple
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))
 
-from config.dataset_config import (
-    NUM_MOVIES,
-    NUM_USERS,
-    NUM_WATCHLISTS,
-    RANDOM_SEED,
-    RAW_DATA_DIR,
-)
+from config.dataset_config import NUM_WATCHLISTS, RANDOM_SEED
+from scripts.generate_users import generate_users
+from scripts.utils import load_json, print_generation_summary, random_date, save_json
 
 
-def generate_random_watchlist_date() -> str:
-    """Generates random date between 2022-01-01 and 2026-02-01."""
-    start = datetime(2022, 1, 1)
-    end = datetime(2026, 2, 1)
-    delta = end - start
-    random_days = random.randint(0, delta.days)
-    res_date = start + timedelta(days=random_days)
-    return res_date.strftime("%Y-%m-%d")
+def generate_watchlists(seed: int = RANDOM_SEED) -> List[Dict[str, Any]]:
+    """Generates synthetic watchlist records.
 
+    Args:
+        seed: Random seed for reproducibility.
 
-def generate_watchlists() -> List[Dict[str, Any]]:
-    """Generates synthetic user watchlists dataset."""
-    random.seed(RANDOM_SEED)
+    Returns:
+        List of watchlist dictionary records.
+    """
+    random.seed(seed + 8)
 
-    users_path = RAW_DATA_DIR / "users.json"
-    user_watchlist_map: Dict[int, List[int]] = {}
+    try:
+        users = load_json("users.json")
+    except FileNotFoundError:
+        users = generate_users(seed)
 
-    if users_path.exists():
-        with open(users_path, "r", encoding="utf-8") as f:
-            users_data = json.load(f)
-        for user in users_data:
-            user_watchlist_map[user["id"]] = user.get("watchlist", [])
+    user_watchlist_map: Dict[int, List[int]] = {u["id"]: u.get("watchlist", []) for u in users}
 
-    watchlists = []
-    used_pairs: Set[Tuple[int, int]] = set()
+    all_pairs: List[Tuple[int, int]] = []
+    for u_id, m_list in user_watchlist_map.items():
+        for m_id in m_list:
+            all_pairs.append((u_id, m_id))
 
-    # Harvest from users.json watchlist entries
-    for u_id in range(1, NUM_USERS + 1):
-        w_movies = user_watchlist_map.get(u_id, [])
-        for m_id in w_movies:
-            if (u_id, m_id) not in used_pairs:
-                used_pairs.add((u_id, m_id))
-                watchlists.append({
-                    "id": len(watchlists) + 1,
-                    "user_id": u_id,
-                    "movie_id": m_id,
-                    "created_at": generate_random_watchlist_date()
-                })
-                if len(watchlists) >= NUM_WATCHLISTS:
-                    break
-        if len(watchlists) >= NUM_WATCHLISTS:
-            break
+    random.shuffle(all_pairs)
 
-    # Top up if below NUM_WATCHLISTS
-    while len(watchlists) < NUM_WATCHLISTS:
-        u_id = random.randint(1, NUM_USERS)
-        m_id = random.randint(1, NUM_MOVIES)
-        if (u_id, m_id) not in used_pairs:
-            used_pairs.add((u_id, m_id))
-            watchlists.append({
-                "id": len(watchlists) + 1,
-                "user_id": u_id,
-                "movie_id": m_id,
-                "created_at": generate_random_watchlist_date()
-            })
+    target_count = min(NUM_WATCHLISTS, len(all_pairs))
+    selected_pairs = all_pairs[:target_count]
 
-    RAW_DATA_DIR.mkdir(parents=True, exist_ok=True)
-    filepath = RAW_DATA_DIR / "watchlists.json"
-    with open(filepath, "w", encoding="utf-8") as f:
-        json.dump(watchlists, f, indent=2, ensure_ascii=False)
+    watchlists: List[Dict[str, Any]] = []
+    for u_id, m_id in selected_pairs:
+        added_at = random_date(2020, 2026)
+        watchlists.append({
+            "user_id": u_id,
+            "movie_id": m_id,
+            "added_at": added_at,
+        })
 
-    print(f"Generating Watchlists...\n[====================] 100%\n{len(watchlists)} Watchlists Generated\nSaved to {filepath.relative_to(BASE_DIR)}\n")
+    save_json(watchlists, "watchlists.json")
+    print_generation_summary("Watchlists", len(watchlists), "watchlists.json")
     return watchlists
 
 

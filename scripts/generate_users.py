@@ -1,13 +1,13 @@
-"""Generator script for Users dataset.
+"""Generator script for CineVerse synthetic User dataset.
 
 Generates:
-- users.json (5,000 records)
+- data/raw/users.json (5,000 records)
+And synchronizes member counts in:
+- data/raw/communities.json
 """
 
-import json
 import random
 import sys
-from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Set
 
@@ -24,117 +24,120 @@ from config.dataset_config import (
     NUM_MOVIES,
     NUM_USERS,
     RANDOM_SEED,
-    RAW_DATA_DIR,
+)
+from scripts.generate_communities import generate_communities
+from scripts.generate_movies import generate_movies
+from scripts.utils import (
+    FIRST_NAMES,
+    LAST_NAMES,
+    load_json,
+    print_generation_summary,
+    random_date,
+    save_json,
 )
 
-FIRST_NAMES = [
-    "Alex", "Jordan", "Taylor", "Morgan", "Sam", "Chris", "Pat", "Riley", "Casey",
-    "Dakota", "Avery", "Reese", "Quinn", "Skyler", "Jesse", "Rowan", "Hayden",
-    "Emerson", "Finley", "Harper", "Logan", "Peyton", "Sawyer", "Shiloh", "Eden",
-    "Liam", "Noah", "Oliver", "Elijah", "James", "William", "Benjamin", "Lucas",
-    "Henry", "Alexander", "Mason", "Michael", "Ethan", "Daniel", "Jacob", "Logan",
-    "Jackson", "Levi", "Sebastian", "Mateo", "Jack", "Owen", "Theodore", "Aiden",
-    "Samuel", "Joseph", "John", "David", "Wyatt", "Matthew", "Luke", "Asher", "Carter",
-    "Olivia", "Emma", "Charlotte", "Amelia", "Ava", "Sophia", "Isabella", "Mia",
-    "Evelyn", "Harper", "Camila", "Gianna", "Abigail", "Luna", "Ella", "Elizabeth",
-    "Sofia", "Emily", "Avery", "Mila", "Scarlett", "Eleanor", "Madison", "Layla"
-]
-
-LAST_NAMES = [
-    "Smith", "Johnson", "Williams", "Brown", "Jones", "Garcia", "Miller", "Davis",
-    "Rodriguez", "Martinez", "Hernandez", "Lopez", "Gonzalez", "Wilson", "Anderson",
-    "Thomas", "Taylor", "Moore", "Jackson", "Martin", "Lee", "Perez", "Thompson",
-    "White", "Harris", "Sanchez", "Clark", "Ramirez", "Lewis", "Robinson", "Walker",
-    "Young", "Allen", "King", "Wright", "Scott", "Torres", "Nguyen", "Hill", "Flores",
-    "Green", "Adams", "Nelson", "Baker", "Hall", "Rivera", "Campbell", "Mitchell"
-]
-
 BIOS = [
-    "Cinephile and Sci-Fi enthusiast.", "Passionate about 70s cinema and film noir.",
-    "Binge watcher, reviewer, and movie trivia lover.", "Art house film lover and festival attendee.",
-    "Action movie junkie and stunt lover.", "Horror enthusiast always seeking the next thrill.",
-    "Documentary addict and indie film advocate.", "Marvel fan and comic book reader.",
-    "Casual weekend moviegoer.", "Director fanboy / fangirl.", "Soundtrack collector and score lover."
+    "Film buff, cinephile, and weekend movie reviewer.",
+    "Sci-Fi lover and space opera fan.",
+    "Huge fan of Christopher Nolan, Denis Villeneuve, and epic storytelling.",
+    "Classic cinema enthusiast and 80s movie collector.",
+    "Binge watcher of psychological thrillers and crime dramas.",
+    "Animation admirer and Studio Ghibli devotee.",
+    "Horror movie night host and monster film enthusiast.",
+    "Indie film lover searching for hidden cinematic gems.",
+    "Action movie adrenaline junkie.",
+    "Documentary enthusiast exploring real-world stories."
 ]
 
 
-def generate_random_date(start_year: int = 2020, end_year: int = 2026) -> str:
-    """Generates a random ISO format date string."""
-    start = datetime(start_year, 1, 1)
-    end = datetime(end_year, 2, 1)
-    delta = end - start
-    random_days = random.randint(0, delta.days)
-    res_date = start + timedelta(days=random_days)
-    return res_date.strftime("%Y-%m-%d")
+def generate_users(seed: int = RANDOM_SEED) -> List[Dict[str, Any]]:
+    """Generates synthetic user records and updates community member counts.
 
+    Args:
+        seed: Random seed for reproducibility.
 
-def generate_users() -> List[Dict[str, Any]]:
-    """Generates synthetic user accounts with interconnected friends, watches, and preferences."""
-    random.seed(RANDOM_SEED)
+    Returns:
+        List of user dictionary records.
+    """
+    random.seed(seed + 4)
 
-    # 1. Pre-generate symmetric friendships graph
-    friends_adj: Dict[int, Set[int]] = {i: set() for i in range(1, NUM_USERS + 1)}
-    for u in range(1, NUM_USERS + 1):
-        target_friends_count = random.randint(2, 30)
-        current_count = len(friends_adj[u])
-        if current_count < target_friends_count:
-            needed = target_friends_count - current_count
-            candidates = [c for c in range(1, NUM_USERS + 1) if c != u and c not in friends_adj[u]]
-            if candidates:
-                chosen = random.sample(candidates, min(needed, len(candidates)))
-                for f_id in chosen:
-                    friends_adj[u].add(f_id)
-                    friends_adj[f_id].add(u)
+    # Ensure movies and communities exist
+    try:
+        movies = load_json("movies.json")
+    except FileNotFoundError:
+        movies = generate_movies(seed)
 
-    # 2. Build user profiles
-    users = []
+    try:
+        communities = load_json("communities.json")
+    except FileNotFoundError:
+        communities = generate_communities(seed)
+
+    # Pre-index movies by genre for realistic watch history generation
+    movies_by_genre: Dict[int, List[int]] = {g: [] for g in range(1, NUM_GENRES + 1)}
+    for m in movies:
+        for g_id in m.get("genre_ids", []):
+            if g_id in movies_by_genre:
+                movies_by_genre[g_id].append(m["id"])
+
+    users: List[Dict[str, Any]] = []
+    community_member_counts: Dict[int, int] = {c["id"]: 0 for c in communities}
     used_usernames: Set[str] = set()
 
     for i in range(1, NUM_USERS + 1):
-        fn = random.choice(FIRST_NAMES)
-        ln = random.choice(LAST_NAMES)
-        full_name = f"{fn} {ln}"
-        
-        base_username = f"{fn.lower()}_{ln.lower()}"
-        username = base_username
-        suffix = 1
-        while username in used_usernames:
-            username = f"{base_username}_{suffix}"
-            suffix += 1
+        first = FIRST_NAMES[(i - 1) % len(FIRST_NAMES)]
+        last = LAST_NAMES[(i * 13) % len(LAST_NAMES)]
+        full_name = f"{first} {last}"
+
+        username = f"{first.lower()}_{last.lower()}_{i}"
+        if username in used_usernames:
+            username = f"user_{first.lower()}_{i}"
         used_usernames.add(username)
 
-        age = random.randint(15, 80)
+        age = random.randint(14, 80)
         country_id = random.randint(1, NUM_COUNTRIES)
         language_id = random.randint(1, NUM_LANGUAGES)
 
-        # Friends list (sorted)
-        friends_list = sorted(list(friends_adj[i]))
+        # Favorite genres (3 to 8)
+        num_fav_genres = random.randint(3, 8)
+        favorite_genres = sorted(random.sample(range(1, NUM_GENRES + 1), num_fav_genres))
 
-        # Preferences
-        num_genres = random.randint(3, 8)
-        favorite_genres = sorted(random.sample(range(1, NUM_GENRES + 1), num_genres))
+        # Favorite actors (2 to 10)
+        num_fav_actors = random.randint(2, 10)
+        favorite_actors = sorted(random.sample(range(1, NUM_ACTORS + 1), num_fav_actors))
 
-        num_actors = random.randint(2, 10)
-        favorite_actors = sorted(random.sample(range(1, NUM_ACTORS + 1), num_actors))
+        # Favorite directors (1 to 5)
+        num_fav_directors = random.randint(1, 5)
+        favorite_directors = sorted(random.sample(range(1, NUM_DIRECTORS + 1), num_fav_directors))
 
-        num_directors = random.randint(1, 5)
-        favorite_directors = sorted(random.sample(range(1, NUM_DIRECTORS + 1), num_directors))
-
-        # Watched movies (10 to 250)
+        # Watched movies (10 to 250) - weighted towards favorite genres
         num_watched = random.randint(10, 250)
-        watched_movies = sorted(random.sample(range(1, NUM_MOVIES + 1), num_watched))
+        candidate_movies: Set[int] = set()
+        for g in favorite_genres:
+            genre_m = movies_by_genre.get(g, [])
+            if genre_m:
+                candidate_movies.update(random.sample(genre_m, min(len(genre_m), num_watched // len(favorite_genres) + 5)))
 
-        # Watchlist (4 to 40, disjoint from watched)
-        unwatched = list(set(range(1, NUM_MOVIES + 1)) - set(watched_movies))
-        num_watchlist = random.randint(4, min(40, len(unwatched)))
-        watchlist = sorted(random.sample(unwatched, num_watchlist))
+        if len(candidate_movies) < num_watched:
+            # Top up with random movies
+            remaining = num_watched - len(candidate_movies)
+            all_movie_ids = list(range(1, NUM_MOVIES + 1))
+            candidate_movies.update(random.sample(all_movie_ids, min(remaining, len(all_movie_ids))))
 
-        # Communities (2 to 15)
+        watched_movies = sorted(random.sample(list(candidate_movies), min(len(candidate_movies), num_watched)))
+
+        # Watchlist (5 to 30 movies, strictly disjoint from watched_movies)
+        unwatched_pool = [m_id for m_id in range(1, NUM_MOVIES + 1) if m_id not in set(watched_movies)]
+        num_watchlist = random.randint(5, 30)
+        watchlist = sorted(random.sample(unwatched_pool, min(len(unwatched_pool), num_watchlist)))
+
+        # Joined communities (2 to 15)
         num_communities = random.randint(2, 15)
         joined_communities = sorted(random.sample(range(1, NUM_COMMUNITIES + 1), num_communities))
+        for c_id in joined_communities:
+            community_member_counts[c_id] += 1
 
-        bio = random.choice(BIOS)
-        created_at = generate_random_date(2020, 2026)
+        bio = BIOS[(i - 1) % len(BIOS)]
+        created_at = random_date(2020, 2025)
 
         users.append({
             "id": i,
@@ -143,7 +146,7 @@ def generate_users() -> List[Dict[str, Any]]:
             "age": age,
             "country_id": country_id,
             "language_id": language_id,
-            "friends": friends_list,
+            "friends": [],  # Will be populated when friendships are generated
             "favorite_genres": favorite_genres,
             "favorite_actors": favorite_actors,
             "favorite_directors": favorite_directors,
@@ -151,15 +154,17 @@ def generate_users() -> List[Dict[str, Any]]:
             "watchlist": watchlist,
             "joined_communities": joined_communities,
             "bio": bio,
-            "created_at": created_at
+            "created_at": created_at,
         })
 
-    RAW_DATA_DIR.mkdir(parents=True, exist_ok=True)
-    filepath = RAW_DATA_DIR / "users.json"
-    with open(filepath, "w", encoding="utf-8") as f:
-        json.dump(users, f, indent=2, ensure_ascii=False)
+    save_json(users, "users.json")
+    print_generation_summary("Users", len(users), "users.json")
 
-    print(f"Generating Users...\n[====================] 100%\n{len(users)} Users Generated\nSaved to {filepath.relative_to(BASE_DIR)}\n")
+    # Update member_count in communities
+    for c in communities:
+        c["member_count"] = community_member_counts.get(c["id"], 0)
+    save_json(communities, "communities.json")
+
     return users
 
 
