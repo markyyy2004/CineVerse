@@ -78,7 +78,7 @@ CineVerse/
 │   ├── Architecture.md
 │   ├── Dataset.md
 │   └── Roadmap.md
-├── logs/                    # Application runtime & audit logs
+├── logs/                    # Application runtime & audit logs (application.log)
 ├── scripts/                 # Synthetic dataset generator scripts
 │   ├── generate_actors.py
 │   ├── generate_all.py      # Master orchestrator script
@@ -103,9 +103,14 @@ CineVerse/
 │   ├── data_cleaning/       # Preprocessing, normalization, validation routines
 │   │   ├── __init__.py
 │   │   └── cleaner.py
-│   ├── data_loader/         # JSON ingestion, caching, and persistence layer
+│   ├── data_loader/         # Reusable Data Access Layer (DAL)
 │   │   ├── __init__.py
-│   │   └── loader.py
+│   │   ├── cache.py         # In-memory cache manager
+│   │   ├── exceptions.py    # Custom domain exceptions
+│   │   ├── file_loader.py   # Low-level pathlib JSON I/O
+│   │   ├── loader.py        # Main DataLoader DAL API interface
+│   │   ├── logger.py        # Structured logging configuration
+│   │   └── validators.py    # Entity validation engine
 │   ├── models/              # Strongly typed entity models
 │   │   ├── __init__.py
 │   │   ├── actor.py
@@ -131,14 +136,57 @@ CineVerse/
 │   ├── test_analytics.py
 │   ├── test_data_cleaning.py
 │   ├── test_data_loader.py
+│   ├── test_dataset_generator.py
+│   ├── test_loader.py
 │   ├── test_models.py
 │   ├── test_recommendation.py
-│   └── test_search.py
+│   ├── test_search.py
+│   └── test_validator.py
 ├── .gitignore
 ├── LICENSE
 ├── README.md
 └── requirements.txt
 ```
+
+---
+
+## ⚡ Data Loading & Validation Engine (Phase 3)
+
+CineVerse features a enterprise-grade Data Access Layer (DAL) located in `src/data_loader/`. Rather than reading JSON files directly in application code, all higher-level modules query data via `DataLoader` with automatic validation, error logging, and in-memory caching.
+
+### Architecture Data Flow
+
+```text
+Application Modules (Search, Analytics, Recommendations)
+          │
+          ▼
+   src/data_loader/loader.py (DataLoader API)
+          │
+  ┌───────┴────────┐
+  ▼                ▼
+CacheManager    Validators (DatasetValidator)
+(cache.py)         │
+  │                ▼
+  └───────► FileLoader (file_loader.py)
+                   │
+                   ▼
+          JSON Files (data/raw/*.json)
+```
+
+### Key Components
+
+* **`loader.py`**: High-level Data Access Layer providing methods such as `load_users()`, `load_movies()`, `load_all()`, `save_dataset()`, `clear_cache()`, and `reload_data()`.
+* **`file_loader.py`**: Handles low-level file I/O operations using `pathlib.Path` with error handling for missing files and malformed JSON.
+* **`validators.py`**: Validates entity records for missing required keys, duplicate primary keys, value bounds (age 13-100, ratings 1.0-5.0, runtime > 0), and foreign key reference integrity.
+* **`cache.py`**: In-memory caching manager preventing redundant disk I/O. Subsequent calls return cached data unless `force_reload=True` or `clear_cache()` is called.
+* **`exceptions.py`**: Custom exception hierarchy:
+  * `DataLoaderError` (Base exception)
+  * `DatasetNotFoundError` (Inherits `FileNotFoundError`)
+  * `ValidationError`
+  * `DuplicateIDError`
+  * `InvalidReferenceError`
+  * `CorruptedFileError`
+* **`logger.py`**: Structured logging configured to record events in `logs/application.log` and standard output.
 
 ---
 
@@ -269,19 +317,23 @@ NUM_WATCHLISTS = 20000
   - Data generator script creation for 15 interconnected entity types
   - Realistic distribution generation (ratings, friendships, watchlists, genres)
   - Master pipeline orchestrator `scripts/generate_all.py` with validation
-- [ ] **Phase 3: Data Loader & Data Cleaning Modules**
-  - Ingestion routines with error handling & caching
+- [x] **Phase 3: Data Loader & Validation Engine**
+  - Reusable Data Access Layer (DAL) with `DataLoader` API
+  - Comprehensive schema and business rule validation (`DatasetValidator`)
+  - Performance optimization via in-memory dataset caching (`CacheManager`)
+  - Custom domain exception handling & structured logging (`logs/application.log`)
+- [ ] **Phase 4: Data Cleaning & Preprocessing Engine**
   - Cleaning pipelines (deduplication, normalization, missing data handling)
-- [ ] **Phase 4: Search Engine & Analytics**
+- [ ] **Phase 5: Search Engine & Analytics**
   - Full-text search and filtering across Movies, Actors, Users, and Communities
   - Statistical & trend analytics engine implementation
-- [ ] **Phase 5: Recommendation Engines**
+- [ ] **Phase 6: Recommendation Engines**
   - *People You May Know* (Graph-based mutual friends algorithm)
   - *Movies You Might Like* (Hybrid collaborative + content filtering)
   - *Communities You Might Like* (Interest & activity clustering)
-- [ ] **Phase 6: Interactive Command Line Interface (CLI)**
+- [ ] **Phase 7: Interactive Command Line Interface (CLI)**
   - Dynamic shell interface using `rich` for movie search, social feeds, and recommendation browsing
-- [ ] **Phase 7: Full Test Coverage & Production Hardening**
+- [ ] **Phase 8: Full Test Coverage & Production Hardening**
   - Comprehensive unit & integration testing suite
 
 ---

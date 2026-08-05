@@ -1,59 +1,239 @@
-"""Data loader service for reading and parsing JSON datasets."""
+"""Central Data Access Layer (DAL) loader module for CineVerse.
 
-import json
+Exposes high-level data access APIs with automatic caching, validation, and error logging.
+"""
+
 from pathlib import Path
-from typing import Dict, List, Any, Optional
+from typing import Any, Dict, List, Optional
 
 from config.settings import settings
-from src.utilities.logger import setup_logger
-
-logger = setup_logger(__name__)
+from src.data_loader.cache import CacheManager
+from src.data_loader.file_loader import FileLoader
+from src.data_loader.logger import logger
+from src.data_loader.validators import DatasetValidator
 
 
 class DataLoader:
-    """Handles dataset loading, JSON parsing, and schema validation."""
+    """Production-grade Data Access Layer for reading, validating, and caching datasets."""
 
-    def __init__(self, data_dir: Optional[Path] = None):
-        """Initializes DataLoader with a target data directory.
+    DATASET_FILENAMES = {
+        "users": "users.json",
+        "movies": "movies.json",
+        "actors": "actors.json",
+        "directors": "directors.json",
+        "genres": "genres.json",
+        "communities": "communities.json",
+        "ratings": "ratings.json",
+        "reviews": "reviews.json",
+        "friendships": "friendships.json",
+        "watchlists": "watchlists.json",
+        "countries": "countries.json",
+        "languages": "languages.json",
+        "studios": "studios.json",
+        "streaming_platforms": "streaming_platforms.json",
+        "awards": "awards.json",
+    }
+
+    def __init__(self, data_dir: Optional[Path] = None, use_cache: bool = True):
+        """Initializes DataLoader with target directory and caching preferences.
 
         Args:
-            data_dir: Path to directory containing JSON datasets. Defaults to settings.RAW_DATA_DIR.
+            data_dir: Path to raw dataset directory. Defaults to settings.RAW_DATA_DIR.
+            use_cache: Flag enabling in-memory dataset caching.
         """
         self.data_dir = data_dir or settings.RAW_DATA_DIR
-        logger.info(f"DataLoader initialized with directory: {self.data_dir}")
+        self.use_cache = use_cache
+        self.cache = CacheManager()
+        logger.info(f"DataLoader initialized. Data Directory: {self.data_dir}")
 
     def load_json(self, filename: str) -> List[Dict[str, Any]]:
-        """Loads and parses a single JSON dataset file.
+        """Loads and parses a single JSON dataset file from data_dir.
 
         Args:
-            filename: Name of the JSON file (e.g., 'movies.json').
+            filename: Name or relative path of the JSON file.
 
         Returns:
-            List[Dict[str, Any]]: List of entity dictionaries.
-
-        Raises:
-            FileNotFoundError: If the file does not exist in data directory.
+            List of parsed dictionary records.
         """
         file_path = self.data_dir / filename
-        if not file_path.exists():
-            logger.error(f"Dataset file not found: {file_path}")
-            raise FileNotFoundError(f"Dataset file not found: {file_path}")
+        return FileLoader.load_json(file_path)
 
-        try:
-            with open(file_path, "r", encoding="utf-8") as f:
-                data = json.load(f)
-                logger.info(f"Successfully loaded {len(data)} records from {filename}")
-                return data
-        except json.JSONDecodeError as e:
-            logger.error(f"Failed to parse JSON file {filename}: {e}")
-            raise
+    def load_dataset(
+        self, dataset_name: str, validate: bool = True, force_reload: bool = False
+    ) -> List[Dict[str, Any]]:
+        """Generic loader method for any registered dataset.
 
-    def load_all_datasets(self) -> Dict[str, List[Dict[str, Any]]]:
-        """Loads all available entity datasets from the data directory.
+        Args:
+            dataset_name: Name key of the dataset (e.g., 'users', 'movies').
+            validate: Whether to run dataset validation.
+            force_reload: Forces reading from disk bypassing cache.
 
         Returns:
-            Dict[str, List[Dict[str, Any]]]: Map of entity names to record lists.
+            List of dictionary records.
         """
-        # Placeholder for Phase 3 implementation
-        logger.info("load_all_datasets invoked - placeholder stage.")
-        return {}
+        clean_name = dataset_name.lower().removesuffix(".json")
+        filename = self.DATASET_FILENAMES.get(clean_name, f"{clean_name}.json")
+
+        if self.use_cache and not force_reload and self.cache.has(clean_name):
+            logger.info(f"Returning cached data for '{clean_name}'.")
+            return self.cache.get(clean_name)
+
+        file_path = self.data_dir / filename
+        data = FileLoader.load_json(file_path)
+
+        if validate:
+            self._validate_entity(clean_name, data)
+
+        if self.use_cache:
+            self.cache.set(clean_name, data)
+
+        return data
+
+    def _validate_entity(self, name: str, data: List[Dict[str, Any]]) -> None:
+        """Internal router executing entity-specific validations."""
+        validator_map = {
+            "users": DatasetValidator.validate_users,
+            "movies": DatasetValidator.validate_movies,
+            "actors": DatasetValidator.validate_actors,
+            "directors": DatasetValidator.validate_directors,
+            "communities": DatasetValidator.validate_communities,
+            "ratings": DatasetValidator.validate_ratings,
+            "reviews": DatasetValidator.validate_reviews,
+            "friendships": DatasetValidator.validate_friendships,
+            "watchlists": DatasetValidator.validate_watchlists,
+        }
+        validator_func = validator_map.get(name)
+        if validator_func:
+            validator_func(data)
+
+    def load_users(
+        self, validate: bool = True, force_reload: bool = False
+    ) -> List[Dict[str, Any]]:
+        """Loads user records."""
+        return self.load_dataset("users", validate=validate, force_reload=force_reload)
+
+    def load_movies(
+        self, validate: bool = True, force_reload: bool = False
+    ) -> List[Dict[str, Any]]:
+        """Loads movie records."""
+        return self.load_dataset("movies", validate=validate, force_reload=force_reload)
+
+    def load_actors(
+        self, validate: bool = True, force_reload: bool = False
+    ) -> List[Dict[str, Any]]:
+        """Loads actor records."""
+        return self.load_dataset("actors", validate=validate, force_reload=force_reload)
+
+    def load_directors(
+        self, validate: bool = True, force_reload: bool = False
+    ) -> List[Dict[str, Any]]:
+        """Loads director records."""
+        return self.load_dataset("directors", validate=validate, force_reload=force_reload)
+
+    def load_genres(
+        self, validate: bool = True, force_reload: bool = False
+    ) -> List[Dict[str, Any]]:
+        """Loads genre records."""
+        return self.load_dataset("genres", validate=validate, force_reload=force_reload)
+
+    def load_communities(
+        self, validate: bool = True, force_reload: bool = False
+    ) -> List[Dict[str, Any]]:
+        """Loads community records."""
+        return self.load_dataset("communities", validate=validate, force_reload=force_reload)
+
+    def load_ratings(
+        self, validate: bool = True, force_reload: bool = False
+    ) -> List[Dict[str, Any]]:
+        """Loads rating records."""
+        return self.load_dataset("ratings", validate=validate, force_reload=force_reload)
+
+    def load_reviews(
+        self, validate: bool = True, force_reload: bool = False
+    ) -> List[Dict[str, Any]]:
+        """Loads review records."""
+        return self.load_dataset("reviews", validate=validate, force_reload=force_reload)
+
+    def load_friendships(
+        self, validate: bool = True, force_reload: bool = False
+    ) -> List[Dict[str, Any]]:
+        """Loads friendship records."""
+        return self.load_dataset("friendships", validate=validate, force_reload=force_reload)
+
+    def load_watchlists(
+        self, validate: bool = True, force_reload: bool = False
+    ) -> List[Dict[str, Any]]:
+        """Loads watchlist records."""
+        return self.load_dataset("watchlists", validate=validate, force_reload=force_reload)
+
+    def load_countries(
+        self, validate: bool = True, force_reload: bool = False
+    ) -> List[Dict[str, Any]]:
+        """Loads country records."""
+        return self.load_dataset("countries", validate=validate, force_reload=force_reload)
+
+    def load_languages(
+        self, validate: bool = True, force_reload: bool = False
+    ) -> List[Dict[str, Any]]:
+        """Loads language records."""
+        return self.load_dataset("languages", validate=validate, force_reload=force_reload)
+
+    def load_studios(
+        self, validate: bool = True, force_reload: bool = False
+    ) -> List[Dict[str, Any]]:
+        """Loads studio records."""
+        return self.load_dataset("studios", validate=validate, force_reload=force_reload)
+
+    def load_streaming_platforms(
+        self, validate: bool = True, force_reload: bool = False
+    ) -> List[Dict[str, Any]]:
+        """Loads streaming platform records."""
+        return self.load_dataset("streaming_platforms", validate=validate, force_reload=force_reload)
+
+    def load_awards(
+        self, validate: bool = True, force_reload: bool = False
+    ) -> List[Dict[str, Any]]:
+        """Loads award records."""
+        return self.load_dataset("awards", validate=validate, force_reload=force_reload)
+
+    def load_all(
+        self, validate: bool = True, force_reload: bool = False
+    ) -> Dict[str, List[Dict[str, Any]]]:
+        """Loads all available datasets into a dictionary mapped by entity key.
+
+        Returns:
+            Dict mapping dataset names to record lists.
+        """
+        logger.info("Loading all datasets into memory...")
+        all_data = {}
+        for key in self.DATASET_FILENAMES:
+            all_data[key] = self.load_dataset(key, validate=validate, force_reload=force_reload)
+        logger.info("All datasets loaded successfully.")
+        return all_data
+
+    def clear_cache(self) -> None:
+        """Flushes the dataset memory cache."""
+        self.cache.clear()
+
+    def reload_data(self) -> Dict[str, List[Dict[str, Any]]]:
+        """Flushes cache and reloads all datasets from disk."""
+        self.clear_cache()
+        return self.load_all(force_reload=True)
+
+    def save_dataset(self, dataset_name: str, data: List[Dict[str, Any]]) -> Path:
+        """Saves data payload back to disk and updates cache.
+
+        Args:
+            dataset_name: Target dataset key.
+            data: List of dictionary records.
+
+        Returns:
+            Path object to written file.
+        """
+        clean_name = dataset_name.lower().removesuffix(".json")
+        filename = self.DATASET_FILENAMES.get(clean_name, f"{clean_name}.json")
+        file_path = self.data_dir / filename
+        saved_path = FileLoader.save_json(data, file_path)
+        if self.use_cache:
+            self.cache.set(clean_name, data)
+        return saved_path
