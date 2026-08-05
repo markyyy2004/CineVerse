@@ -1,0 +1,77 @@
+[
+  {
+    "id": 1,
+    "name": "Netflix",
+    "website_url": "https://www.netflix.com"
+  },
+  {
+    "id": 2,
+    "name": "Amazon Prime Video",
+    "website_url": "https://www.primevideo.com"
+  },
+  {
+    "id": 3,
+    "name": "Disney+",
+    "website_url": "https://www.disneyplus.com"
+  },
+  {
+    "id": 4,
+    "name": "Apple TV+",
+    "website_url": "https://tv.apple.com"
+  },
+  {
+    "id": 5,
+    "name": "HBO Max",
+    "website_url": "https://www.max.com"
+  },
+  {
+    "id": 6,
+    "name": "Hulu",
+    "website_url": "https://www.hulu.com"
+  },
+  {
+    "id": 7,
+    "name": "Criterion Channel",
+    "website_url": "https://www.criterionchannel.com"
+  },
+  {
+    "id": 8,
+    "name": "Paramount+",
+    "website_url": "https://www.paramountplus.com"
+  },
+  {
+    "id": 9,
+    "name": "Peacock",
+    "website_url": "https://www.peacocktv.com"
+  },
+  {
+    "id": 10,
+    "name": "MUBI",
+    "website_url": "https://mubi.com"
+  },
+  {
+    "id": 11,
+    "name": "Tubi",
+    "website_url": "https://tubitv.com"
+  },
+  {
+    "id": 12,
+    "name": "Pluto TV",
+    "website_url": "https://pluto.tv"
+  },
+  {
+    "id": 13,
+    "name": "Shudder",
+    "website_url": "https://www.shudder.com"
+  },
+  {
+    "id": 14,
+    "name": "Kanopy",
+    "website_url": "https://www.kanopy.com"
+  },
+  {
+    "id": 15,
+    "name": "Vudu",
+    "website_url": "https://www.vudu.com"
+  }
+]

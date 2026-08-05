@@ -61,56 +61,67 @@ CineVerse allows users to:
                +----------------------------------+
 ```
 
----
-
 ## 📁 Repository Directory Structure
 
 ```text
 CineVerse/
-├── config/                  # Configuration settings & environment variables
+├── config/                  # Configuration settings & dataset config
 │   ├── __init__.py
-│   └── settings.py
+│   ├── dataset_config.py    # Target dataset sizes & random seed configuration
+│   └── settings.py          # Central path & runtime settings
 ├── data/                    # Datasets storage
 │   ├── cleaned/             # Preprocessed & sanitized JSON files
 │   ├── generated/           # Synthetic datasets created via generation scripts
-│   └── raw/                 # Ingested raw datasets
+│   └── raw/                 # Ingested raw datasets (users.json, movies.json, etc.)
 ├── docs/                    # Project architecture & technical documentation
 │   ├── Algorithms.md
 │   ├── Architecture.md
 │   ├── Dataset.md
 │   └── Roadmap.md
 ├── logs/                    # Application runtime & audit logs
+├── scripts/                 # Synthetic dataset generator scripts
+│   ├── generate_actors.py
+│   ├── generate_all.py      # Master orchestrator script
+│   ├── generate_communities.py
+│   ├── generate_directors.py
+│   ├── generate_friendships.py
+│   ├── generate_lookups.py   # Lookup datasets generator
+│   ├── generate_movies.py
+│   ├── generate_ratings.py
+│   ├── generate_reviews.py
+│   ├── generate_users.py
+│   └── generate_watchlists.py
 ├── screenshots/             # Interface & analytics preview screenshots
 ├── src/                     # Core application source code
 │   ├── __init__.py
 │   ├── analytics/           # Analytics, trend reporting, and metrics engine
 │   │   ├── __init__.py
-│      └── engine.py
+│   │   └── engine.py
 │   ├── cli/                 # User CLI application interface
 │   │   ├── __init__.py
-│      └── main.py
+│   │   └── main.py
 │   ├── data_cleaning/       # Preprocessing, normalization, validation routines
 │   │   ├── __init__.py
-│      └── cleaner.py
+│   │   └── cleaner.py
 │   ├── data_loader/         # JSON ingestion, caching, and persistence layer
 │   │   ├── __init__.py
-│      └── loader.py
-│   ├── models/              # Strongly typed entity models (Dataclasses / Pydantic)
+│   │   └── loader.py
+│   ├── models/              # Strongly typed entity models
 │   │   ├── __init__.py
-│      ├── actor.py
-│      ├── community.py
-│      ├── director.py
-│      ├── movie.py
-│      ├── rating.py
-│      ├── review.py
-│      ├── user.py
-│      └── watchlist.py
+│   │   ├── actor.py
+│   │   ├── community.py
+│   │   ├── director.py
+│   │   ├── movie.py
+│   │   ├── rating.py
+│   │   ├── review.py
+│   │   ├── user.py
+│   │   └── watchlist.py
 │   ├── recommendation/      # Collaborative & content recommendation engine
 │   │   ├── __init__.py
-│      └── engine.py
+│   │   └── engine.py
 │   ├── search/              # Search & indexing engine
 │   │   ├── __init__.py
-│      └── engine.py
+│   │   └── engine.py
 │   └── utilities/           # Shared logging, formatters, and utility functions
 │       ├── __init__.py
 │       ├── helpers.py
@@ -127,6 +138,68 @@ CineVerse/
 ├── LICENSE
 ├── README.md
 └── requirements.txt
+```
+
+---
+
+## 🎬 Massive Synthetic Dataset Generator Engine
+
+CineVerse includes a production-grade synthetic dataset generator engine capable of generating over 200,000 interconnected records across 15 JSON datasets using a fixed random seed for exact reproducibility.
+
+### Target Dataset Sizes
+
+| Dataset             | Records | Output File Path                  |
+| ------------------- | ------- | --------------------------------- |
+| **Users**           | 5,000   | `data/raw/users.json`              |
+| **Movies**          | 10,000  | `data/raw/movies.json`             |
+| **Actors**          | 2,000   | `data/raw/actors.json`             |
+| **Directors**       | 800     | `data/raw/directors.json`          |
+| **Genres**          | 30      | `data/raw/genres.json`             |
+| **Communities**     | 500     | `data/raw/communities.json`        |
+| **Reviews**         | 50,000  | `data/raw/reviews.json`            |
+| **Ratings**         | 100,000 | `data/raw/ratings.json`            |
+| **Friendships**     | 60,000  | `data/raw/friendships.json`        |
+| **Watchlists**      | 20,000  | `data/raw/watchlists.json`         |
+| **Countries**       | 80      | `data/raw/countries.json`          |
+| **Languages**       | 25      | `data/raw/languages.json`          |
+| **Studios**         | 300     | `data/raw/studios.json`            |
+| **Streaming**       | 15      | `data/raw/streaming_platforms.json`|
+| **Awards**          | 100     | `data/raw/awards.json`             |
+
+### Entity Dependency Flow
+
+Generator scripts execute in strict dependency order to guarantee zero broken foreign keys or missing references:
+
+```text
+Genres -> Countries -> Languages -> Studios -> Streaming Platforms -> Awards
+  ↓
+Actors -> Directors -> Movies -> Communities -> Users -> Friendships -> Ratings -> Reviews -> Watchlists
+```
+
+### Dataset Generation Instructions
+
+To run the generator engine and populate all `data/raw/*.json` files:
+
+```bash
+python scripts/generate_all.py
+```
+
+### Configuration Parameters (`config/dataset_config.py`)
+
+Dataset target sizes and the global random seed can be customized in `config/dataset_config.py`:
+
+```python
+RANDOM_SEED = 42
+
+NUM_USERS = 5000
+NUM_MOVIES = 10000
+NUM_ACTORS = 2000
+NUM_DIRECTORS = 800
+NUM_COMMUNITIES = 500
+NUM_REVIEWS = 50000
+NUM_RATINGS = 100000
+NUM_FRIENDSHIPS = 60000
+NUM_WATCHLISTS = 20000
 ```
 
 ---
@@ -173,9 +246,14 @@ CineVerse/
    pip install -r requirements.txt
    ```
 
-4. **Verify Installation & Run Tests**:
+4. **Generate Datasets**:
    ```bash
-   pytest
+   python scripts/generate_all.py
+   ```
+
+5. **Verify Installation & Run Tests**:
+   ```bash
+   python -m unittest discover tests
    ```
 
 ---
@@ -187,9 +265,10 @@ CineVerse/
   - Configuration, models, and interface stubs creation
   - Architecture, dataset schema, and algorithm documentation
   - Version control initialization (`git`)
-- [ ] **Phase 2: Massive Synthetic Dataset Generator**
-  - Data generator script creation for 16 interconnected entity types
+- [x] **Phase 2: Massive Synthetic Dataset Generator**
+  - Data generator script creation for 15 interconnected entity types
   - Realistic distribution generation (ratings, friendships, watchlists, genres)
+  - Master pipeline orchestrator `scripts/generate_all.py` with validation
 - [ ] **Phase 3: Data Loader & Data Cleaning Modules**
   - Ingestion routines with error handling & caching
   - Cleaning pipelines (deduplication, normalization, missing data handling)

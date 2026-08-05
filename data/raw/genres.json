@@ -1,0 +1,152 @@
+[
+  {
+    "id": 1,
+    "name": "Sci-Fi",
+    "description": "Futuristic concepts, space exploration, and advanced technology."
+  },
+  {
+    "id": 2,
+    "name": "Action",
+    "description": "High-energy sequences, physical stunts, and intense conflict."
+  },
+  {
+    "id": 3,
+    "name": "Drama",
+    "description": "Realistic characters in emotional and narrative-driven conflicts."
+  },
+  {
+    "id": 4,
+    "name": "Comedy",
+    "description": "Humorous narratives designed to entertain and amuse."
+  },
+  {
+    "id": 5,
+    "name": "Thriller",
+    "description": "Suspenseful, tension-filled storytelling and mystery."
+  },
+  {
+    "id": 6,
+    "name": "Romance",
+    "description": "Stories focusing on romantic relationships and passion."
+  },
+  {
+    "id": 7,
+    "name": "Horror",
+    "description": "Intended to provoke fear, shock, and dread."
+  },
+  {
+    "id": 8,
+    "name": "Animation",
+    "description": "Computer-generated or traditional hand-drawn animated visual art."
+  },
+  {
+    "id": 9,
+    "name": "Adventure",
+    "description": "Exciting journeys, quests, and exploration in unknown lands."
+  },
+  {
+    "id": 10,
+    "name": "Mystery",
+    "description": "Solving puzzles, secrets, or investigating crimes."
+  },
+  {
+    "id": 11,
+    "name": "Crime",
+    "description": "Focusing on criminal activities, syndicates, and law enforcement."
+  },
+  {
+    "id": 12,
+    "name": "Fantasy",
+    "description": "Magical worlds, mythical creatures, and epic quests."
+  },
+  {
+    "id": 13,
+    "name": "Family",
+    "description": "Wholesome entertainment suitable for audiences of all ages."
+  },
+  {
+    "id": 14,
+    "name": "History",
+    "description": "Dramatizations of historical events and eras."
+  },
+  {
+    "id": 15,
+    "name": "War",
+    "description": "Military conflicts, warfare survival, and battle strategy."
+  },
+  {
+    "id": 16,
+    "name": "Western",
+    "description": "Frontier stories set in the 19th-century American West."
+  },
+  {
+    "id": 17,
+    "name": "Music",
+    "description": "Films centered on musical themes, musicians, and performances."
+  },
+  {
+    "id": 18,
+    "name": "Musical",
+    "description": "Narratives driven by integrated song and dance numbers."
+  },
+  {
+    "id": 19,
+    "name": "Documentary",
+    "description": "Non-fictional educational and observational real-world films."
+  },
+  {
+    "id": 20,
+    "name": "Sport",
+    "description": "Athletic competitions, sportsmanship, and victorious journeys."
+  },
+  {
+    "id": 21,
+    "name": "Biography",
+    "description": "Biographical accounts of notable real-life historical figures."
+  },
+  {
+    "id": 22,
+    "name": "Superhero",
+    "description": "Heroic figures possessing extraordinary powers battling villains."
+  },
+  {
+    "id": 23,
+    "name": "Noir",
+    "description": "Cynical, crime-driven narratives featuring stark shadows and moral ambiguity."
+  },
+  {
+    "id": 24,
+    "name": "Cyberpunk",
+    "description": "High tech and low life, dystopian digital futures."
+  },
+  {
+    "id": 25,
+    "name": "Post-Apocalyptic",
+    "description": "Life following catastrophic global societal collapse."
+  },
+  {
+    "id": 26,
+    "name": "Supernatural",
+    "description": "Paranormal entities, ghosts, and otherworldly occurrences."
+  },
+  {
+    "id": 27,
+    "name": "Psychological",
+    "description": "Mental state explorations, perception twists, and mind games."
+  },
+  {
+    "id": 28,
+    "name": "Slasher",
+    "description": "Subgenre featuring serial antagonists targeting groups."
+  },
+  {
+    "id": 29,
+    "name": "Kaiju",
+    "description": "Giant monster battles and city-scale catastrophes."
+  },
+  {
+    "id": 30,
+    "name": "Space Opera",
+    "description": "Epic interstellar conflicts, planetary empires, and adventure."
+  }
+]
