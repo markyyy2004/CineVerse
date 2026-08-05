@@ -1,0 +1,7499 @@
+[
+  {
+    "id": 1,
+    "name": "Classic Enthusiasts #1",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      14,
+      16
+    ],
+    "movie_focus": [
+      1342,
+      4968,
+      5550
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 2,
+    "name": "Global Lovers #2",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3
+    ],
+    "movie_focus": [
+      181,
+      1882,
+      1929,
+      4651
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 3,
+    "name": "Blockbuster Buffs #3",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      24,
+      28
+    ],
+    "movie_focus": [
+      1092
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 4,
+    "name": "Retro Society #4",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9
+    ],
+    "movie_focus": [
+      3458,
+      7019
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 5,
+    "name": "Film Collective #5",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      20
+    ],
+    "movie_focus": [
+      528,
+      938,
+      2340,
+      2822
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 6,
+    "name": "Cult Club #6",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9,
+      12
+    ],
+    "movie_focus": [
+      1472,
+      1537,
+      6741
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 7,
+    "name": "Visual Effects Circle #7",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      25
+    ],
+    "movie_focus": [
+      5194,
+      6337,
+      8695
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 8,
+    "name": "Indie Guild #8",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      18,
+      21,
+      28
+    ],
+    "movie_focus": [
+      981,
+      4167,
+      6123,
+      8073,
+      9719
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 9,
+    "name": "Arthouse Fanatics #9",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      12
+    ],
+    "movie_focus": [
+      277,
+      4091
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 10,
+    "name": "Movie Appreciators #10",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      20,
+      23
+    ],
+    "movie_focus": [
+      3440,
+      4814,
+      6311,
+      6792
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 11,
+    "name": "Modern Network #11",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5,
+      19
+    ],
+    "movie_focus": [
+      1416,
+      6299,
+      9083,
+      9178
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 12,
+    "name": "Cinema Alliance #12",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      29
+    ],
+    "movie_focus": [
+      476,
+      4727,
+      5215,
+      8529,
+      8901
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 13,
+    "name": "Classic Enthusiasts #13",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      6
+    ],
+    "movie_focus": [
+      49,
+      816,
+      1684,
+      4580,
+      6574
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 14,
+    "name": "Global Lovers #14",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      19,
+      23,
+      30
+    ],
+    "movie_focus": [
+      4561,
+      7195,
+      7454
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 15,
+    "name": "Blockbuster Buffs #15",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11
+    ],
+    "movie_focus": [
+      3688,
+      3971,
+      8497
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 16,
+    "name": "Retro Society #16",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      5
+    ],
+    "movie_focus": [
+      9792
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 17,
+    "name": "Film Collective #17",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      16,
+      28
+    ],
+    "movie_focus": [
+      2865
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 18,
+    "name": "Cult Club #18",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      7,
+      26
+    ],
+    "movie_focus": [
+      1060
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 19,
+    "name": "Visual Effects Circle #19",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5,
+      13,
+      26
+    ],
+    "movie_focus": [
+      1356,
+      2682,
+      4545,
+      6372,
+      7321
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 20,
+    "name": "Indie Guild #20",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      13,
+      25
+    ],
+    "movie_focus": [
+      493,
+      1184,
+      2669,
+      8611
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 21,
+    "name": "Arthouse Fanatics #21",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      19,
+      21
+    ],
+    "movie_focus": [
+      3835,
+      5266,
+      5971,
+      7175
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 22,
+    "name": "Movie Appreciators #22",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7,
+      13,
+      27
+    ],
+    "movie_focus": [
+      18,
+      547,
+      6762,
+      8827,
+      9675
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 23,
+    "name": "Modern Network #23",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      15,
+      28,
+      30
+    ],
+    "movie_focus": [
+      930,
+      3696,
+      3756,
+      3817,
+      9413
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 24,
+    "name": "Cinema Alliance #24",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2
+    ],
+    "movie_focus": [
+      6068
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 25,
+    "name": "Classic Enthusiasts #25",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      10,
+      21,
+      27
+    ],
+    "movie_focus": [
+      6243,
+      7375,
+      8623
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 26,
+    "name": "Global Lovers #26",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      23,
+      25
+    ],
+    "movie_focus": [
+      713,
+      6191,
+      7585,
+      9269
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 27,
+    "name": "Blockbuster Buffs #27",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8,
+      27
+    ],
+    "movie_focus": [
+      1022,
+      1365,
+      4358,
+      5942
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 28,
+    "name": "Retro Society #28",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      27
+    ],
+    "movie_focus": [
+      142,
+      2422,
+      3608,
+      5372,
+      6369
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 29,
+    "name": "Film Collective #29",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11,
+      24
+    ],
+    "movie_focus": [
+      1096,
+      9690
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 30,
+    "name": "Cult Club #30",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      14,
+      24,
+      25
+    ],
+    "movie_focus": [
+      1629,
+      2218,
+      3977,
+      8794,
+      9510
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 31,
+    "name": "Visual Effects Circle #31",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      24
+    ],
+    "movie_focus": [
+      2158
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 32,
+    "name": "Indie Guild #32",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9,
+      10,
+      21
+    ],
+    "movie_focus": [
+      2390,
+      5570,
+      6545,
+      9260,
+      9444
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 33,
+    "name": "Arthouse Fanatics #33",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8,
+      13
+    ],
+    "movie_focus": [
+      3422
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 34,
+    "name": "Movie Appreciators #34",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      4
+    ],
+    "movie_focus": [
+      758,
+      800,
+      6747,
+      8012,
+      9062
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 35,
+    "name": "Modern Network #35",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11,
+      15
+    ],
+    "movie_focus": [
+      193,
+      4340,
+      4449,
+      4462,
+      6785
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 36,
+    "name": "Cinema Alliance #36",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5,
+      16
+    ],
+    "movie_focus": [
+      1583,
+      2760,
+      3869,
+      4635,
+      9938
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 37,
+    "name": "Classic Enthusiasts #37",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      17,
+      25
+    ],
+    "movie_focus": [
+      1325,
+      1762,
+      8306,
+      9470
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 38,
+    "name": "Global Lovers #38",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7,
+      12
+    ],
+    "movie_focus": [
+      1957,
+      2312,
+      5518,
+      6754,
+      8576
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 39,
+    "name": "Blockbuster Buffs #39",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5,
+      21
+    ],
+    "movie_focus": [
+      2907,
+      3117,
+      4186,
+      6464
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 40,
+    "name": "Retro Society #40",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      12,
+      21
+    ],
+    "movie_focus": [
+      1677
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 41,
+    "name": "Film Collective #41",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      19
+    ],
+    "movie_focus": [
+      2196,
+      5688,
+      7248,
+      8589
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 42,
+    "name": "Cult Club #42",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      11
+    ],
+    "movie_focus": [
+      2599,
+      3088,
+      9398
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 43,
+    "name": "Visual Effects Circle #43",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      10,
+      30
+    ],
+    "movie_focus": [
+      2844,
+      8455,
+      8715,
+      9946
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 44,
+    "name": "Indie Guild #44",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      19,
+      20
+    ],
+    "movie_focus": [
+      1607,
+      2855,
+      6915
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 45,
+    "name": "Arthouse Fanatics #45",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      25
+    ],
+    "movie_focus": [
+      6444
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 46,
+    "name": "Movie Appreciators #46",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      24,
+      29
+    ],
+    "movie_focus": [
+      1665,
+      2927,
+      4662
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 47,
+    "name": "Modern Network #47",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      12,
+      25
+    ],
+    "movie_focus": [
+      7257,
+      7313
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 48,
+    "name": "Cinema Alliance #48",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      17,
+      20
+    ],
+    "movie_focus": [
+      1554,
+      2354,
+      4573,
+      8105
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 49,
+    "name": "Classic Enthusiasts #49",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9
+    ],
+    "movie_focus": [
+      4874
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 50,
+    "name": "Global Lovers #50",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      25
+    ],
+    "movie_focus": [
+      363,
+      8727
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 51,
+    "name": "Blockbuster Buffs #51",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      21
+    ],
+    "movie_focus": [
+      317,
+      625,
+      1346
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 52,
+    "name": "Retro Society #52",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      14,
+      24
+    ],
+    "movie_focus": [
+      7347,
+      9767
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 53,
+    "name": "Film Collective #53",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      30
+    ],
+    "movie_focus": [
+      928,
+      4549,
+      5852,
+      8108,
+      8241
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 54,
+    "name": "Cult Club #54",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7,
+      29
+    ],
+    "movie_focus": [
+      1822,
+      7512,
+      8092,
+      8742
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 55,
+    "name": "Visual Effects Circle #55",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      20,
+      29
+    ],
+    "movie_focus": [
+      3182,
+      5576,
+      5732,
+      6144
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 56,
+    "name": "Indie Guild #56",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      13,
+      23
+    ],
+    "movie_focus": [
+      3603,
+      4628
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 57,
+    "name": "Arthouse Fanatics #57",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      21
+    ],
+    "movie_focus": [
+      37,
+      2278
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 58,
+    "name": "Movie Appreciators #58",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      22,
+      25
+    ],
+    "movie_focus": [
+      5784,
+      7751,
+      8807
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 59,
+    "name": "Modern Network #59",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      4
+    ],
+    "movie_focus": [
+      3536,
+      4213,
+      5469,
+      6101,
+      7343
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 60,
+    "name": "Cinema Alliance #60",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6
+    ],
+    "movie_focus": [
+      3674,
+      7029,
+      9220,
+      9300
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 61,
+    "name": "Classic Enthusiasts #61",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5,
+      7,
+      30
+    ],
+    "movie_focus": [
+      4124,
+      4874,
+      6029
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 62,
+    "name": "Global Lovers #62",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      16
+    ],
+    "movie_focus": [
+      290,
+      467,
+      2831,
+      7643,
+      8255
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 63,
+    "name": "Blockbuster Buffs #63",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7,
+      28
+    ],
+    "movie_focus": [
+      1468,
+      4275,
+      8372
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 64,
+    "name": "Retro Society #64",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      16
+    ],
+    "movie_focus": [
+      7497,
+      9250
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 65,
+    "name": "Film Collective #65",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      22
+    ],
+    "movie_focus": [
+      2842,
+      3652,
+      8845
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 66,
+    "name": "Cult Club #66",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      21,
+      28,
+      29
+    ],
+    "movie_focus": [
+      2711,
+      9329
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 67,
+    "name": "Visual Effects Circle #67",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      21,
+      28
+    ],
+    "movie_focus": [
+      3784,
+      4691
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 68,
+    "name": "Indie Guild #68",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      15,
+      16,
+      30
+    ],
+    "movie_focus": [
+      4982,
+      6782,
+      8242,
+      9287
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 69,
+    "name": "Arthouse Fanatics #69",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8,
+      27
+    ],
+    "movie_focus": [
+      73,
+      4296,
+      7282,
+      8914
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 70,
+    "name": "Movie Appreciators #70",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      16,
+      21,
+      24
+    ],
+    "movie_focus": [
+      8026
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 71,
+    "name": "Modern Network #71",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11
+    ],
+    "movie_focus": [
+      2998,
+      5649,
+      6876,
+      8078,
+      8594
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 72,
+    "name": "Cinema Alliance #72",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11,
+      27
+    ],
+    "movie_focus": [
+      505,
+      6819
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 73,
+    "name": "Classic Enthusiasts #73",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      13
+    ],
+    "movie_focus": [
+      8538
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 74,
+    "name": "Global Lovers #74",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      29
+    ],
+    "movie_focus": [
+      3111,
+      4106,
+      5769,
+      6225,
+      7245
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 75,
+    "name": "Blockbuster Buffs #75",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      27
+    ],
+    "movie_focus": [
+      7695,
+      8199,
+      9103
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 76,
+    "name": "Retro Society #76",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7,
+      28
+    ],
+    "movie_focus": [
+      3676,
+      5723
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 77,
+    "name": "Film Collective #77",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9
+    ],
+    "movie_focus": [
+      428,
+      5313,
+      8863
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 78,
+    "name": "Cult Club #78",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      15
+    ],
+    "movie_focus": [
+      1899,
+      2076,
+      9707
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 79,
+    "name": "Visual Effects Circle #79",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      15,
+      16,
+      24
+    ],
+    "movie_focus": [
+      4404
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 80,
+    "name": "Indie Guild #80",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      19,
+      22,
+      26
+    ],
+    "movie_focus": [
+      67,
+      5516
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 81,
+    "name": "Arthouse Fanatics #81",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      5,
+      8
+    ],
+    "movie_focus": [
+      6381
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 82,
+    "name": "Movie Appreciators #82",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5,
+      23
+    ],
+    "movie_focus": [
+      6411,
+      8981
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 83,
+    "name": "Modern Network #83",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      23
+    ],
+    "movie_focus": [
+      1398,
+      2859,
+      2879,
+      6250,
+      9927
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 84,
+    "name": "Cinema Alliance #84",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11,
+      15,
+      29
+    ],
+    "movie_focus": [
+      2742,
+      6122,
+      6396,
+      7683,
+      9491
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 85,
+    "name": "Classic Enthusiasts #85",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      17
+    ],
+    "movie_focus": [
+      208,
+      2716,
+      9190
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 86,
+    "name": "Global Lovers #86",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      17,
+      27
+    ],
+    "movie_focus": [
+      2833,
+      8849,
+      8914,
+      9438
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 87,
+    "name": "Blockbuster Buffs #87",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      17,
+      18,
+      25
+    ],
+    "movie_focus": [
+      3783,
+      5331,
+      8756
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 88,
+    "name": "Retro Society #88",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      25
+    ],
+    "movie_focus": [
+      7600
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 89,
+    "name": "Film Collective #89",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      15
+    ],
+    "movie_focus": [
+      322,
+      1981,
+      4646
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 90,
+    "name": "Cult Club #90",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11
+    ],
+    "movie_focus": [
+      5791,
+      8950,
+      9730
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 91,
+    "name": "Visual Effects Circle #91",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      20,
+      27
+    ],
+    "movie_focus": [
+      287,
+      607,
+      3344,
+      7822
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 92,
+    "name": "Indie Guild #92",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7,
+      29,
+      30
+    ],
+    "movie_focus": [
+      702,
+      1603,
+      9917
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 93,
+    "name": "Arthouse Fanatics #93",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8,
+      15,
+      19
+    ],
+    "movie_focus": [
+      833,
+      2057,
+      2461,
+      3646,
+      8744
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 94,
+    "name": "Movie Appreciators #94",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11,
+      14,
+      22
+    ],
+    "movie_focus": [
+      2242
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 95,
+    "name": "Modern Network #95",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8,
+      12,
+      22
+    ],
+    "movie_focus": [
+      1786,
+      2941,
+      8502
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 96,
+    "name": "Cinema Alliance #96",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      17,
+      22,
+      25
+    ],
+    "movie_focus": [
+      2932,
+      3202,
+      3769,
+      7585
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 97,
+    "name": "Classic Enthusiasts #97",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5,
+      7,
+      30
+    ],
+    "movie_focus": [
+      909,
+      5414,
+      6329,
+      7972,
+      8701
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 98,
+    "name": "Global Lovers #98",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      9,
+      22
+    ],
+    "movie_focus": [
+      2253,
+      7693,
+      8130,
+      8786
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 99,
+    "name": "Blockbuster Buffs #99",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      15,
+      27
+    ],
+    "movie_focus": [
+      7350,
+      8593
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 100,
+    "name": "Retro Society #100",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9
+    ],
+    "movie_focus": [
+      1683,
+      2284,
+      4208
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 101,
+    "name": "Film Collective #101",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      4,
+      13,
+      30
+    ],
+    "movie_focus": [
+      576,
+      734,
+      6654,
+      9886
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 102,
+    "name": "Cult Club #102",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      3,
+      27
+    ],
+    "movie_focus": [
+      329,
+      364
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 103,
+    "name": "Visual Effects Circle #103",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      30
+    ],
+    "movie_focus": [
+      1015,
+      8257,
+      9609,
+      9631
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 104,
+    "name": "Indie Guild #104",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      7,
+      8
+    ],
+    "movie_focus": [
+      410,
+      3663,
+      4809
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 105,
+    "name": "Arthouse Fanatics #105",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      13
+    ],
+    "movie_focus": [
+      3289,
+      8625
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 106,
+    "name": "Movie Appreciators #106",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      13
+    ],
+    "movie_focus": [
+      2542,
+      3778,
+      4283,
+      7554,
+      8267
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 107,
+    "name": "Modern Network #107",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      19,
+      30
+    ],
+    "movie_focus": [
+      7854
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 108,
+    "name": "Cinema Alliance #108",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      3,
+      9
+    ],
+    "movie_focus": [
+      727,
+      3307
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 109,
+    "name": "Classic Enthusiasts #109",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      4,
+      14
+    ],
+    "movie_focus": [
+      641,
+      3566,
+      9222
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 110,
+    "name": "Global Lovers #110",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      28
+    ],
+    "movie_focus": [
+      3500,
+      3942,
+      5497,
+      6580
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 111,
+    "name": "Blockbuster Buffs #111",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11,
+      14,
+      19
+    ],
+    "movie_focus": [
+      1456,
+      2641,
+      2708,
+      6806,
+      7614
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 112,
+    "name": "Retro Society #112",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      19,
+      23,
+      27
+    ],
+    "movie_focus": [
+      1369,
+      6747
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 113,
+    "name": "Film Collective #113",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      12
+    ],
+    "movie_focus": [
+      172,
+      2984,
+      3203,
+      5760,
+      9349
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 114,
+    "name": "Cult Club #114",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9,
+      26
+    ],
+    "movie_focus": [
+      893,
+      1089,
+      3179,
+      8456,
+      9489
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 115,
+    "name": "Visual Effects Circle #115",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9
+    ],
+    "movie_focus": [
+      1684,
+      2509,
+      2714
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 116,
+    "name": "Indie Guild #116",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6
+    ],
+    "movie_focus": [
+      8589
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 117,
+    "name": "Arthouse Fanatics #117",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      8
+    ],
+    "movie_focus": [
+      1364,
+      3944
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 118,
+    "name": "Movie Appreciators #118",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8
+    ],
+    "movie_focus": [
+      1977,
+      3031,
+      5142,
+      6364
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 119,
+    "name": "Modern Network #119",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      4,
+      9
+    ],
+    "movie_focus": [
+      2651
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 120,
+    "name": "Cinema Alliance #120",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      17,
+      20
+    ],
+    "movie_focus": [
+      6750,
+      8311,
+      9863
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 121,
+    "name": "Classic Enthusiasts #121",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      4,
+      17,
+      26
+    ],
+    "movie_focus": [
+      2014,
+      3250,
+      3313,
+      5534,
+      7347
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 122,
+    "name": "Global Lovers #122",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7,
+      13,
+      17
+    ],
+    "movie_focus": [
+      317,
+      4603,
+      6541
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 123,
+    "name": "Blockbuster Buffs #123",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7,
+      12,
+      22
+    ],
+    "movie_focus": [
+      1789,
+      6823
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 124,
+    "name": "Retro Society #124",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5
+    ],
+    "movie_focus": [
+      265,
+      5796,
+      6866,
+      8959
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 125,
+    "name": "Film Collective #125",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      14,
+      19
+    ],
+    "movie_focus": [
+      137,
+      2289,
+      5089
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 126,
+    "name": "Cult Club #126",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      4,
+      5
+    ],
+    "movie_focus": [
+      3455,
+      8914
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 127,
+    "name": "Visual Effects Circle #127",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      15,
+      18
+    ],
+    "movie_focus": [
+      6932
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 128,
+    "name": "Indie Guild #128",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      7
+    ],
+    "movie_focus": [
+      1305,
+      3723,
+      7579
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 129,
+    "name": "Arthouse Fanatics #129",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      26
+    ],
+    "movie_focus": [
+      7302,
+      7946
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 130,
+    "name": "Movie Appreciators #130",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      4
+    ],
+    "movie_focus": [
+      3182,
+      3251,
+      4706,
+      8748,
+      8802
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 131,
+    "name": "Modern Network #131",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      15,
+      26
+    ],
+    "movie_focus": [
+      800,
+      2326,
+      9925
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 132,
+    "name": "Cinema Alliance #132",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      7,
+      28
+    ],
+    "movie_focus": [
+      889,
+      1313,
+      6047,
+      9630
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 133,
+    "name": "Classic Enthusiasts #133",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6
+    ],
+    "movie_focus": [
+      1215,
+      2223,
+      4118,
+      4959,
+      7296
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 134,
+    "name": "Global Lovers #134",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11
+    ],
+    "movie_focus": [
+      6088,
+      6592
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 135,
+    "name": "Blockbuster Buffs #135",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      11,
+      16
+    ],
+    "movie_focus": [
+      3446,
+      9330,
+      9858
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 136,
+    "name": "Retro Society #136",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      4,
+      27
+    ],
+    "movie_focus": [
+      333,
+      4539,
+      5863
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 137,
+    "name": "Film Collective #137",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      28
+    ],
+    "movie_focus": [
+      1160,
+      6173
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 138,
+    "name": "Cult Club #138",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7,
+      8,
+      25
+    ],
+    "movie_focus": [
+      3199,
+      4630
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 139,
+    "name": "Visual Effects Circle #139",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      14,
+      27
+    ],
+    "movie_focus": [
+      1994,
+      3445,
+      3527,
+      7149,
+      9563
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 140,
+    "name": "Indie Guild #140",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      16
+    ],
+    "movie_focus": [
+      5757,
+      6106
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 141,
+    "name": "Arthouse Fanatics #141",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      24
+    ],
+    "movie_focus": [
+      1233,
+      2390,
+      8646,
+      9822
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 142,
+    "name": "Movie Appreciators #142",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      14,
+      17
+    ],
+    "movie_focus": [
+      1094,
+      2118,
+      4651,
+      9882
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 143,
+    "name": "Modern Network #143",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11,
+      30
+    ],
+    "movie_focus": [
+      173,
+      3102,
+      7660,
+      8807
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 144,
+    "name": "Cinema Alliance #144",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      14,
+      22
+    ],
+    "movie_focus": [
+      1106,
+      1594,
+      1860
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 145,
+    "name": "Classic Enthusiasts #145",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      8,
+      27
+    ],
+    "movie_focus": [
+      591,
+      1760,
+      8724
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 146,
+    "name": "Global Lovers #146",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      25,
+      28
+    ],
+    "movie_focus": [
+      900,
+      1631,
+      2396,
+      5475,
+      7449
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 147,
+    "name": "Blockbuster Buffs #147",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      17
+    ],
+    "movie_focus": [
+      138,
+      2875,
+      3824,
+      9747
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 148,
+    "name": "Retro Society #148",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      26
+    ],
+    "movie_focus": [
+      4521,
+      4995,
+      5110,
+      8159
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 149,
+    "name": "Film Collective #149",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      16,
+      27
+    ],
+    "movie_focus": [
+      50,
+      7049,
+      8514,
+      9494
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 150,
+    "name": "Cult Club #150",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      14,
+      21
+    ],
+    "movie_focus": [
+      258,
+      1182,
+      2858,
+      9734
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 151,
+    "name": "Visual Effects Circle #151",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5,
+      9,
+      17
+    ],
+    "movie_focus": [
+      2494,
+      2856,
+      9123
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 152,
+    "name": "Indie Guild #152",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1
+    ],
+    "movie_focus": [
+      3139,
+      4733
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 153,
+    "name": "Arthouse Fanatics #153",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      16,
+      27
+    ],
+    "movie_focus": [
+      9972
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 154,
+    "name": "Movie Appreciators #154",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      8,
+      27
+    ],
+    "movie_focus": [
+      3630,
+      6697
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 155,
+    "name": "Modern Network #155",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11,
+      12,
+      13
+    ],
+    "movie_focus": [
+      2802,
+      7798
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 156,
+    "name": "Cinema Alliance #156",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7,
+      14
+    ],
+    "movie_focus": [
+      1465,
+      2613
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 157,
+    "name": "Classic Enthusiasts #157",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      28
+    ],
+    "movie_focus": [
+      277,
+      1116
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 158,
+    "name": "Global Lovers #158",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      16,
+      20
+    ],
+    "movie_focus": [
+      5393
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 159,
+    "name": "Blockbuster Buffs #159",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      17
+    ],
+    "movie_focus": [
+      5973
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 160,
+    "name": "Retro Society #160",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8
+    ],
+    "movie_focus": [
+      415,
+      8273,
+      9905
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 161,
+    "name": "Film Collective #161",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      26,
+      27
+    ],
+    "movie_focus": [
+      1652,
+      8697,
+      9815
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 162,
+    "name": "Cult Club #162",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8,
+      15
+    ],
+    "movie_focus": [
+      887,
+      4550,
+      6425,
+      6522,
+      9536
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 163,
+    "name": "Visual Effects Circle #163",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      18
+    ],
+    "movie_focus": [
+      2042,
+      2061,
+      4376
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 164,
+    "name": "Indie Guild #164",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5,
+      8,
+      26
+    ],
+    "movie_focus": [
+      6151,
+      7225,
+      7876,
+      8591
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 165,
+    "name": "Arthouse Fanatics #165",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      20,
+      27
+    ],
+    "movie_focus": [
+      5537,
+      7136
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 166,
+    "name": "Movie Appreciators #166",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      15
+    ],
+    "movie_focus": [
+      4237,
+      4328
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 167,
+    "name": "Modern Network #167",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      3,
+      21
+    ],
+    "movie_focus": [
+      251,
+      4752,
+      5347
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 168,
+    "name": "Cinema Alliance #168",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      13,
+      18,
+      29
+    ],
+    "movie_focus": [
+      1782,
+      9424
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 169,
+    "name": "Classic Enthusiasts #169",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      16,
+      25,
+      28
+    ],
+    "movie_focus": [
+      5717,
+      7510,
+      9659,
+      9802
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 170,
+    "name": "Global Lovers #170",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      14,
+      26
+    ],
+    "movie_focus": [
+      2510,
+      2538,
+      9289
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 171,
+    "name": "Blockbuster Buffs #171",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8,
+      10
+    ],
+    "movie_focus": [
+      87,
+      561,
+      4393,
+      5898
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 172,
+    "name": "Retro Society #172",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      4,
+      21
+    ],
+    "movie_focus": [
+      3604,
+      4347
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 173,
+    "name": "Film Collective #173",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11,
+      12,
+      27
+    ],
+    "movie_focus": [
+      499,
+      4750,
+      7804,
+      7947,
+      8016
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 174,
+    "name": "Cult Club #174",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      19,
+      30
+    ],
+    "movie_focus": [
+      823,
+      4949
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 175,
+    "name": "Visual Effects Circle #175",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      16
+    ],
+    "movie_focus": [
+      313,
+      402,
+      3831,
+      4047,
+      8891
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 176,
+    "name": "Indie Guild #176",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      16,
+      25
+    ],
+    "movie_focus": [
+      2885,
+      4425
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 177,
+    "name": "Arthouse Fanatics #177",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      12,
+      17
+    ],
+    "movie_focus": [
+      1298,
+      2832,
+      8532
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 178,
+    "name": "Movie Appreciators #178",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      13,
+      16
+    ],
+    "movie_focus": [
+      1147,
+      4997,
+      6814,
+      7799
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 179,
+    "name": "Modern Network #179",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      4
+    ],
+    "movie_focus": [
+      4970,
+      8245
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 180,
+    "name": "Cinema Alliance #180",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6
+    ],
+    "movie_focus": [
+      149,
+      5444,
+      8718,
+      9623
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 181,
+    "name": "Classic Enthusiasts #181",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      18
+    ],
+    "movie_focus": [
+      2531,
+      3301,
+      3588,
+      7007,
+      8195
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 182,
+    "name": "Global Lovers #182",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7
+    ],
+    "movie_focus": [
+      6518,
+      9721
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 183,
+    "name": "Blockbuster Buffs #183",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7
+    ],
+    "movie_focus": [
+      4705,
+      5355,
+      9635
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 184,
+    "name": "Retro Society #184",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8,
+      18
+    ],
+    "movie_focus": [
+      3899,
+      4856,
+      5402,
+      7766,
+      9332
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 185,
+    "name": "Film Collective #185",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      19
+    ],
+    "movie_focus": [
+      8384
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 186,
+    "name": "Cult Club #186",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      14,
+      21
+    ],
+    "movie_focus": [
+      549,
+      2033
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 187,
+    "name": "Visual Effects Circle #187",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      14
+    ],
+    "movie_focus": [
+      550,
+      6625
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 188,
+    "name": "Indie Guild #188",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      18
+    ],
+    "movie_focus": [
+      4172,
+      9866
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 189,
+    "name": "Arthouse Fanatics #189",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      17
+    ],
+    "movie_focus": [
+      5797
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 190,
+    "name": "Movie Appreciators #190",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5,
+      26
+    ],
+    "movie_focus": [
+      389,
+      3876
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 191,
+    "name": "Modern Network #191",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11,
+      20
+    ],
+    "movie_focus": [
+      6346
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 192,
+    "name": "Cinema Alliance #192",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      4,
+      26
+    ],
+    "movie_focus": [
+      238
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 193,
+    "name": "Classic Enthusiasts #193",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      5,
+      7
+    ],
+    "movie_focus": [
+      2058,
+      6173
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 194,
+    "name": "Global Lovers #194",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      29
+    ],
+    "movie_focus": [
+      788,
+      1758,
+      4441,
+      5484,
+      8957
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 195,
+    "name": "Blockbuster Buffs #195",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11,
+      15,
+      28
+    ],
+    "movie_focus": [
+      4846,
+      6360,
+      8620
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 196,
+    "name": "Retro Society #196",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      17,
+      26,
+      30
+    ],
+    "movie_focus": [
+      3372,
+      3914,
+      8626
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 197,
+    "name": "Film Collective #197",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      4,
+      14,
+      15
+    ],
+    "movie_focus": [
+      2646,
+      3582,
+      8094
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 198,
+    "name": "Cult Club #198",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2
+    ],
+    "movie_focus": [
+      866,
+      5118
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 199,
+    "name": "Visual Effects Circle #199",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      10,
+      12,
+      25
+    ],
+    "movie_focus": [
+      6512
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 200,
+    "name": "Indie Guild #200",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      24
+    ],
+    "movie_focus": [
+      182,
+      5965,
+      8225,
+      8404,
+      8954
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 201,
+    "name": "Arthouse Fanatics #201",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      23
+    ],
+    "movie_focus": [
+      5492,
+      7873
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 202,
+    "name": "Movie Appreciators #202",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6
+    ],
+    "movie_focus": [
+      1753,
+      5356,
+      8513
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 203,
+    "name": "Modern Network #203",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3
+    ],
+    "movie_focus": [
+      910,
+      2062,
+      7235
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 204,
+    "name": "Cinema Alliance #204",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7
+    ],
+    "movie_focus": [
+      5405,
+      6105,
+      8382,
+      8818,
+      9107
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 205,
+    "name": "Classic Enthusiasts #205",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      2,
+      5
+    ],
+    "movie_focus": [
+      603,
+      1441,
+      8211,
+      9475
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 206,
+    "name": "Global Lovers #206",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9,
+      24,
+      28
+    ],
+    "movie_focus": [
+      448
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 207,
+    "name": "Blockbuster Buffs #207",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11
+    ],
+    "movie_focus": [
+      625,
+      811,
+      2469,
+      7962,
+      8487
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 208,
+    "name": "Retro Society #208",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      14,
+      28,
+      29
+    ],
+    "movie_focus": [
+      2110,
+      5079,
+      6064
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 209,
+    "name": "Film Collective #209",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      20
+    ],
+    "movie_focus": [
+      160,
+      8373
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 210,
+    "name": "Cult Club #210",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      26,
+      30
+    ],
+    "movie_focus": [
+      2214
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 211,
+    "name": "Visual Effects Circle #211",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6
+    ],
+    "movie_focus": [
+      2395,
+      3005,
+      8749,
+      9740
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 212,
+    "name": "Indie Guild #212",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      3,
+      30
+    ],
+    "movie_focus": [
+      3378,
+      4428
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 213,
+    "name": "Arthouse Fanatics #213",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      26
+    ],
+    "movie_focus": [
+      6392
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 214,
+    "name": "Movie Appreciators #214",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5,
+      9,
+      24
+    ],
+    "movie_focus": [
+      3432,
+      3730,
+      8281,
+      9891
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 215,
+    "name": "Modern Network #215",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      12,
+      17
+    ],
+    "movie_focus": [
+      349,
+      954,
+      6380,
+      7368,
+      8363
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 216,
+    "name": "Cinema Alliance #216",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      30
+    ],
+    "movie_focus": [
+      965
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 217,
+    "name": "Classic Enthusiasts #217",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      4,
+      18
+    ],
+    "movie_focus": [
+      7924,
+      8267
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 218,
+    "name": "Global Lovers #218",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      15,
+      21
+    ],
+    "movie_focus": [
+      2416,
+      2737
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 219,
+    "name": "Blockbuster Buffs #219",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      10,
+      30
+    ],
+    "movie_focus": [
+      1616,
+      6459,
+      7820,
+      9879
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 220,
+    "name": "Retro Society #220",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      10,
+      13
+    ],
+    "movie_focus": [
+      3135,
+      4664,
+      8000,
+      8970,
+      9932
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 221,
+    "name": "Film Collective #221",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      12,
+      16
+    ],
+    "movie_focus": [
+      3917,
+      5211,
+      6940
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 222,
+    "name": "Cult Club #222",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5,
+      7,
+      19
+    ],
+    "movie_focus": [
+      4743
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 223,
+    "name": "Visual Effects Circle #223",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      21
+    ],
+    "movie_focus": [
+      920
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 224,
+    "name": "Indie Guild #224",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      18,
+      29
+    ],
+    "movie_focus": [
+      4653,
+      6612
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 225,
+    "name": "Arthouse Fanatics #225",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      4
+    ],
+    "movie_focus": [
+      5697
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 226,
+    "name": "Movie Appreciators #226",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      4,
+      18
+    ],
+    "movie_focus": [
+      4807,
+      7641,
+      8367
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 227,
+    "name": "Modern Network #227",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      23
+    ],
+    "movie_focus": [
+      3134,
+      7421,
+      7696
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 228,
+    "name": "Cinema Alliance #228",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8,
+      9
+    ],
+    "movie_focus": [
+      1094,
+      8075,
+      8308
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 229,
+    "name": "Classic Enthusiasts #229",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5,
+      11
+    ],
+    "movie_focus": [
+      1114,
+      4070,
+      5617,
+      5718
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 230,
+    "name": "Global Lovers #230",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      12
+    ],
+    "movie_focus": [
+      9328
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 231,
+    "name": "Blockbuster Buffs #231",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      10
+    ],
+    "movie_focus": [
+      211,
+      4671,
+      7516
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 232,
+    "name": "Retro Society #232",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8,
+      22
+    ],
+    "movie_focus": [
+      1573,
+      3222,
+      7163,
+      7766
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 233,
+    "name": "Film Collective #233",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      17,
+      26,
+      29
+    ],
+    "movie_focus": [
+      537
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 234,
+    "name": "Cult Club #234",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      9,
+      13
+    ],
+    "movie_focus": [
+      725,
+      1056,
+      3465,
+      6120,
+      9729
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 235,
+    "name": "Visual Effects Circle #235",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11,
+      19,
+      28
+    ],
+    "movie_focus": [
+      296,
+      399,
+      4485
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 236,
+    "name": "Indie Guild #236",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      21
+    ],
+    "movie_focus": [
+      2401,
+      3019
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 237,
+    "name": "Arthouse Fanatics #237",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      5,
+      20
+    ],
+    "movie_focus": [
+      5029
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 238,
+    "name": "Movie Appreciators #238",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      22
+    ],
+    "movie_focus": [
+      3885,
+      5060
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 239,
+    "name": "Modern Network #239",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      16
+    ],
+    "movie_focus": [
+      1198,
+      2715,
+      4523,
+      5535,
+      8370
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 240,
+    "name": "Cinema Alliance #240",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9,
+      14,
+      24
+    ],
+    "movie_focus": [
+      23,
+      6992,
+      8657,
+      9410
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 241,
+    "name": "Classic Enthusiasts #241",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      16
+    ],
+    "movie_focus": [
+      141,
+      967,
+      2694,
+      8702
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 242,
+    "name": "Global Lovers #242",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      22
+    ],
+    "movie_focus": [
+      1019,
+      4952,
+      7652
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 243,
+    "name": "Blockbuster Buffs #243",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      4,
+      15
+    ],
+    "movie_focus": [
+      5246,
+      9684
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 244,
+    "name": "Retro Society #244",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      21
+    ],
+    "movie_focus": [
+      2016,
+      8407
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 245,
+    "name": "Film Collective #245",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      6,
+      20
+    ],
+    "movie_focus": [
+      1050,
+      2396,
+      6729
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 246,
+    "name": "Cult Club #246",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      24
+    ],
+    "movie_focus": [
+      2578,
+      5004
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 247,
+    "name": "Visual Effects Circle #247",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      16
+    ],
+    "movie_focus": [
+      5244,
+      5349
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 248,
+    "name": "Indie Guild #248",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      9,
+      11
+    ],
+    "movie_focus": [
+      3066,
+      8972,
+      9878
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 249,
+    "name": "Arthouse Fanatics #249",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      23,
+      24
+    ],
+    "movie_focus": [
+      464,
+      3235,
+      8323
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 250,
+    "name": "Movie Appreciators #250",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      12,
+      24
+    ],
+    "movie_focus": [
+      1085,
+      2840,
+      6686,
+      9685
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 251,
+    "name": "Modern Network #251",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7,
+      10
+    ],
+    "movie_focus": [
+      1237,
+      6576,
+      9312
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 252,
+    "name": "Cinema Alliance #252",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      13,
+      28
+    ],
+    "movie_focus": [
+      3714,
+      4651
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 253,
+    "name": "Classic Enthusiasts #253",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      19,
+      22
+    ],
+    "movie_focus": [
+      451,
+      2766,
+      8519
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 254,
+    "name": "Global Lovers #254",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      12,
+      14,
+      29
+    ],
+    "movie_focus": [
+      683,
+      1123,
+      4922,
+      5478,
+      7374
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 255,
+    "name": "Blockbuster Buffs #255",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      18,
+      20
+    ],
+    "movie_focus": [
+      1404,
+      2613,
+      3788,
+      6636
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 256,
+    "name": "Retro Society #256",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      21,
+      25
+    ],
+    "movie_focus": [
+      2870,
+      3153
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 257,
+    "name": "Film Collective #257",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9
+    ],
+    "movie_focus": [
+      6118,
+      9727
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 258,
+    "name": "Cult Club #258",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5,
+      19,
+      22
+    ],
+    "movie_focus": [
+      6349,
+      8436
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 259,
+    "name": "Visual Effects Circle #259",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5,
+      7
+    ],
+    "movie_focus": [
+      1207
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 260,
+    "name": "Indie Guild #260",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      8,
+      13
+    ],
+    "movie_focus": [
+      4568,
+      5366,
+      6730,
+      7432
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 261,
+    "name": "Arthouse Fanatics #261",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7,
+      16
+    ],
+    "movie_focus": [
+      8935
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 262,
+    "name": "Movie Appreciators #262",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      13,
+      18,
+      29
+    ],
+    "movie_focus": [
+      809,
+      2176,
+      2672,
+      3148,
+      8567
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 263,
+    "name": "Modern Network #263",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      25,
+      29
+    ],
+    "movie_focus": [
+      3162,
+      3634,
+      6559
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 264,
+    "name": "Cinema Alliance #264",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5,
+      8,
+      20
+    ],
+    "movie_focus": [
+      7889,
+      9818
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 265,
+    "name": "Classic Enthusiasts #265",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      15,
+      19,
+      28
+    ],
+    "movie_focus": [
+      1296,
+      3359,
+      4558,
+      7113
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 266,
+    "name": "Global Lovers #266",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1
+    ],
+    "movie_focus": [
+      6688,
+      7546
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 267,
+    "name": "Blockbuster Buffs #267",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8
+    ],
+    "movie_focus": [
+      3473,
+      5121
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 268,
+    "name": "Retro Society #268",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9
+    ],
+    "movie_focus": [
+      884,
+      5784,
+      9361
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 269,
+    "name": "Film Collective #269",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9,
+      13,
+      19
+    ],
+    "movie_focus": [
+      1054,
+      9430
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 270,
+    "name": "Cult Club #270",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      21
+    ],
+    "movie_focus": [
+      466,
+      581,
+      5164,
+      5243,
+      6611
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 271,
+    "name": "Visual Effects Circle #271",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9,
+      28
+    ],
+    "movie_focus": [
+      24,
+      1814,
+      3578,
+      7077,
+      8537
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 272,
+    "name": "Indie Guild #272",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8,
+      29
+    ],
+    "movie_focus": [
+      1761,
+      9422
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 273,
+    "name": "Arthouse Fanatics #273",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      4
+    ],
+    "movie_focus": [
+      2595,
+      5422,
+      7410,
+      9014,
+      9324
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 274,
+    "name": "Movie Appreciators #274",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7,
+      23,
+      28
+    ],
+    "movie_focus": [
+      4061
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 275,
+    "name": "Modern Network #275",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9,
+      24
+    ],
+    "movie_focus": [
+      2722,
+      5689,
+      5990
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 276,
+    "name": "Cinema Alliance #276",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      29
+    ],
+    "movie_focus": [
+      7346,
+      8573
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 277,
+    "name": "Classic Enthusiasts #277",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      15,
+      17,
+      27
+    ],
+    "movie_focus": [
+      668,
+      2866,
+      3372,
+      4211
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 278,
+    "name": "Global Lovers #278",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      7,
+      16
+    ],
+    "movie_focus": [
+      1542,
+      2538,
+      2568
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 279,
+    "name": "Blockbuster Buffs #279",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      21
+    ],
+    "movie_focus": [
+      1715,
+      4589,
+      5600,
+      6846
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 280,
+    "name": "Retro Society #280",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      20
+    ],
+    "movie_focus": [
+      5447,
+      6826,
+      7638,
+      9832
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 281,
+    "name": "Film Collective #281",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      24,
+      29
+    ],
+    "movie_focus": [
+      3976,
+      4246,
+      8272
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 282,
+    "name": "Cult Club #282",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5,
+      21,
+      25
+    ],
+    "movie_focus": [
+      9054
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 283,
+    "name": "Visual Effects Circle #283",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      16
+    ],
+    "movie_focus": [
+      1504,
+      4756,
+      6048,
+      8960
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 284,
+    "name": "Indie Guild #284",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      10
+    ],
+    "movie_focus": [
+      3373,
+      4978
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 285,
+    "name": "Arthouse Fanatics #285",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      12,
+      23
+    ],
+    "movie_focus": [
+      888,
+      4558,
+      5077
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 286,
+    "name": "Movie Appreciators #286",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      12,
+      18,
+      21
+    ],
+    "movie_focus": [
+      5257,
+      6666
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 287,
+    "name": "Modern Network #287",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      5
+    ],
+    "movie_focus": [
+      3759,
+      5212,
+      5546
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 288,
+    "name": "Cinema Alliance #288",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      11,
+      25
+    ],
+    "movie_focus": [
+      3194,
+      3993,
+      6121
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 289,
+    "name": "Classic Enthusiasts #289",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      2
+    ],
+    "movie_focus": [
+      1246,
+      1685,
+      4386,
+      5828,
+      7480
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 290,
+    "name": "Global Lovers #290",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      19,
+      20,
+      26
+    ],
+    "movie_focus": [
+      142,
+      4911,
+      6210,
+      9034
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 291,
+    "name": "Blockbuster Buffs #291",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      18
+    ],
+    "movie_focus": [
+      973,
+      2050,
+      4457,
+      9126
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 292,
+    "name": "Retro Society #292",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      14,
+      27
+    ],
+    "movie_focus": [
+      5943,
+      7039,
+      9661
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 293,
+    "name": "Film Collective #293",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      23
+    ],
+    "movie_focus": [
+      770,
+      3521,
+      9062
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 294,
+    "name": "Cult Club #294",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      12,
+      17
+    ],
+    "movie_focus": [
+      209
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 295,
+    "name": "Visual Effects Circle #295",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      9,
+      23
+    ],
+    "movie_focus": [
+      6093,
+      8711,
+      9407,
+      9465
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 296,
+    "name": "Indie Guild #296",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      4,
+      5,
+      27
+    ],
+    "movie_focus": [
+      3624,
+      7453,
+      8882
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 297,
+    "name": "Arthouse Fanatics #297",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      20
+    ],
+    "movie_focus": [
+      2412,
+      2886,
+      3217,
+      3891
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 298,
+    "name": "Movie Appreciators #298",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      23
+    ],
+    "movie_focus": [
+      2050,
+      2555,
+      8804,
+      9411
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 299,
+    "name": "Modern Network #299",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      13
+    ],
+    "movie_focus": [
+      5479
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 300,
+    "name": "Cinema Alliance #300",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      21,
+      28
+    ],
+    "movie_focus": [
+      3633
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 301,
+    "name": "Classic Enthusiasts #301",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      20,
+      21,
+      25
+    ],
+    "movie_focus": [
+      305,
+      2526,
+      8866
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 302,
+    "name": "Global Lovers #302",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      21,
+      22,
+      24
+    ],
+    "movie_focus": [
+      1883,
+      3430
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 303,
+    "name": "Blockbuster Buffs #303",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7,
+      10,
+      23
+    ],
+    "movie_focus": [
+      4511,
+      4736,
+      7647
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 304,
+    "name": "Retro Society #304",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      15,
+      21,
+      27
+    ],
+    "movie_focus": [
+      1670,
+      2687
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 305,
+    "name": "Film Collective #305",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11,
+      25
+    ],
+    "movie_focus": [
+      520,
+      3888,
+      4275
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 306,
+    "name": "Cult Club #306",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7,
+      9,
+      14
+    ],
+    "movie_focus": [
+      2909,
+      7830
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 307,
+    "name": "Visual Effects Circle #307",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      13,
+      24
+    ],
+    "movie_focus": [
+      2375
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 308,
+    "name": "Indie Guild #308",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      9,
+      26
+    ],
+    "movie_focus": [
+      1572,
+      2317,
+      4325
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 309,
+    "name": "Arthouse Fanatics #309",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      12
+    ],
+    "movie_focus": [
+      2127,
+      2795,
+      6814
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 310,
+    "name": "Movie Appreciators #310",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1
+    ],
+    "movie_focus": [
+      3264,
+      6776
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 311,
+    "name": "Modern Network #311",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      28
+    ],
+    "movie_focus": [
+      56,
+      8027
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 312,
+    "name": "Cinema Alliance #312",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      27
+    ],
+    "movie_focus": [
+      178,
+      1556,
+      4897
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 313,
+    "name": "Classic Enthusiasts #313",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      15
+    ],
+    "movie_focus": [
+      2884,
+      7036,
+      8716,
+      8719
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 314,
+    "name": "Global Lovers #314",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5,
+      15,
+      19
+    ],
+    "movie_focus": [
+      9127
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 315,
+    "name": "Blockbuster Buffs #315",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      19
+    ],
+    "movie_focus": [
+      1877,
+      2733,
+      8231,
+      9724
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 316,
+    "name": "Retro Society #316",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      11,
+      26
+    ],
+    "movie_focus": [
+      2203,
+      4397,
+      5628,
+      8012
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 317,
+    "name": "Film Collective #317",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11
+    ],
+    "movie_focus": [
+      4315,
+      4921,
+      6168
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 318,
+    "name": "Cult Club #318",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8
+    ],
+    "movie_focus": [
+      1120,
+      7834,
+      9843
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 319,
+    "name": "Visual Effects Circle #319",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      6,
+      7
+    ],
+    "movie_focus": [
+      4906,
+      6270,
+      7656
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 320,
+    "name": "Indie Guild #320",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      10
+    ],
+    "movie_focus": [
+      5367
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 321,
+    "name": "Arthouse Fanatics #321",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      13,
+      26
+    ],
+    "movie_focus": [
+      7046
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 322,
+    "name": "Movie Appreciators #322",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      10,
+      20
+    ],
+    "movie_focus": [
+      177,
+      1486,
+      1749,
+      2134,
+      7628
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 323,
+    "name": "Modern Network #323",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9,
+      22
+    ],
+    "movie_focus": [
+      746,
+      3267,
+      8413,
+      9426
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 324,
+    "name": "Cinema Alliance #324",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7,
+      11
+    ],
+    "movie_focus": [
+      1329,
+      3987,
+      7107,
+      9699
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 325,
+    "name": "Classic Enthusiasts #325",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      16,
+      25
+    ],
+    "movie_focus": [
+      53,
+      60,
+      444,
+      6638,
+      8056
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 326,
+    "name": "Global Lovers #326",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      20,
+      21
+    ],
+    "movie_focus": [
+      5387,
+      8083
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 327,
+    "name": "Blockbuster Buffs #327",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      18
+    ],
+    "movie_focus": [
+      4055,
+      4226,
+      5412,
+      7839
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 328,
+    "name": "Retro Society #328",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      30
+    ],
+    "movie_focus": [
+      2875,
+      8546,
+      9316
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 329,
+    "name": "Film Collective #329",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      17
+    ],
+    "movie_focus": [
+      5053,
+      6439
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 330,
+    "name": "Cult Club #330",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5
+    ],
+    "movie_focus": [
+      2685,
+      8085,
+      8941,
+      9059
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 331,
+    "name": "Visual Effects Circle #331",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8,
+      9,
+      18
+    ],
+    "movie_focus": [
+      995,
+      2010,
+      2651
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 332,
+    "name": "Indie Guild #332",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      30
+    ],
+    "movie_focus": [
+      3009,
+      3145,
+      3179,
+      6543
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 333,
+    "name": "Arthouse Fanatics #333",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      10,
+      18
+    ],
+    "movie_focus": [
+      7774
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 334,
+    "name": "Movie Appreciators #334",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7
+    ],
+    "movie_focus": [
+      2484,
+      6153,
+      6650
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 335,
+    "name": "Modern Network #335",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      16
+    ],
+    "movie_focus": [
+      1329,
+      4474,
+      9012
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 336,
+    "name": "Cinema Alliance #336",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      14,
+      26
+    ],
+    "movie_focus": [
+      2182,
+      3892,
+      4069
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 337,
+    "name": "Classic Enthusiasts #337",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      11
+    ],
+    "movie_focus": [
+      128,
+      1505
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 338,
+    "name": "Global Lovers #338",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8,
+      18,
+      28
+    ],
+    "movie_focus": [
+      1900,
+      3584,
+      4672
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 339,
+    "name": "Blockbuster Buffs #339",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      21
+    ],
+    "movie_focus": [
+      5840,
+      6119
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 340,
+    "name": "Retro Society #340",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      20
+    ],
+    "movie_focus": [
+      4032,
+      5746
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 341,
+    "name": "Film Collective #341",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7
+    ],
+    "movie_focus": [
+      241,
+      4874,
+      7354
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 342,
+    "name": "Cult Club #342",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      16,
+      26,
+      27
+    ],
+    "movie_focus": [
+      438,
+      3198,
+      6888,
+      8010
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 343,
+    "name": "Visual Effects Circle #343",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      23,
+      25
+    ],
+    "movie_focus": [
+      2737,
+      4009,
+      9757
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 344,
+    "name": "Indie Guild #344",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      13,
+      16
+    ],
+    "movie_focus": [
+      139,
+      3732
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 345,
+    "name": "Arthouse Fanatics #345",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      18
+    ],
+    "movie_focus": [
+      2751,
+      6396
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 346,
+    "name": "Movie Appreciators #346",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9,
+      16
+    ],
+    "movie_focus": [
+      1690,
+      9156
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 347,
+    "name": "Modern Network #347",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      23,
+      25
+    ],
+    "movie_focus": [
+      6020
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 348,
+    "name": "Cinema Alliance #348",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      22
+    ],
+    "movie_focus": [
+      3258,
+      6359,
+      6921,
+      7207,
+      7603
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 349,
+    "name": "Classic Enthusiasts #349",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6
+    ],
+    "movie_focus": [
+      1934,
+      3825,
+      7017
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 350,
+    "name": "Global Lovers #350",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      30
+    ],
+    "movie_focus": [
+      3393,
+      3717,
+      5778,
+      9658
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 351,
+    "name": "Blockbuster Buffs #351",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      27
+    ],
+    "movie_focus": [
+      1723,
+      1816,
+      6712,
+      7626
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 352,
+    "name": "Retro Society #352",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      15
+    ],
+    "movie_focus": [
+      4214
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 353,
+    "name": "Film Collective #353",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      17,
+      27
+    ],
+    "movie_focus": [
+      3033,
+      6729
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 354,
+    "name": "Cult Club #354",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      18
+    ],
+    "movie_focus": [
+      709,
+      1739,
+      4532,
+      8342,
+      9191
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 355,
+    "name": "Visual Effects Circle #355",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      12,
+      13,
+      15
+    ],
+    "movie_focus": [
+      655,
+      1734,
+      1761,
+      4348,
+      9026
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 356,
+    "name": "Indie Guild #356",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      21,
+      23
+    ],
+    "movie_focus": [
+      1469,
+      1980
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 357,
+    "name": "Arthouse Fanatics #357",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2
+    ],
+    "movie_focus": [
+      430,
+      1238,
+      7214,
+      8655
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 358,
+    "name": "Movie Appreciators #358",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      19
+    ],
+    "movie_focus": [
+      1064,
+      1523,
+      3703,
+      7007
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 359,
+    "name": "Modern Network #359",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6
+    ],
+    "movie_focus": [
+      1028,
+      2036,
+      5011,
+      5486,
+      9524
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 360,
+    "name": "Cinema Alliance #360",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      24
+    ],
+    "movie_focus": [
+      100,
+      2223,
+      2922,
+      7520
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 361,
+    "name": "Classic Enthusiasts #361",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      12
+    ],
+    "movie_focus": [
+      1521,
+      7878,
+      9130
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 362,
+    "name": "Global Lovers #362",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      4,
+      8,
+      15
+    ],
+    "movie_focus": [
+      3788,
+      6807,
+      6818,
+      7868,
+      8507
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 363,
+    "name": "Blockbuster Buffs #363",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      5,
+      13
+    ],
+    "movie_focus": [
+      2764,
+      3838,
+      5387,
+      7286
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 364,
+    "name": "Retro Society #364",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      13,
+      19
+    ],
+    "movie_focus": [
+      4320
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 365,
+    "name": "Film Collective #365",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      11,
+      27
+    ],
+    "movie_focus": [
+      2696,
+      3496,
+      7034,
+      7061,
+      8077
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 366,
+    "name": "Cult Club #366",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7,
+      19,
+      23
+    ],
+    "movie_focus": [
+      9358,
+      9931
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 367,
+    "name": "Visual Effects Circle #367",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9,
+      17
+    ],
+    "movie_focus": [
+      3025,
+      6206,
+      7037,
+      8152,
+      8264
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 368,
+    "name": "Indie Guild #368",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3
+    ],
+    "movie_focus": [
+      391,
+      6555,
+      7012,
+      7929,
+      8390
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 369,
+    "name": "Arthouse Fanatics #369",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      22
+    ],
+    "movie_focus": [
+      4884,
+      5344,
+      6145,
+      7314,
+      9884
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 370,
+    "name": "Movie Appreciators #370",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      4
+    ],
+    "movie_focus": [
+      4172,
+      4693,
+      4715,
+      7641,
+      9597
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 371,
+    "name": "Modern Network #371",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      24
+    ],
+    "movie_focus": [
+      5853,
+      6617,
+      8483,
+      9723
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 372,
+    "name": "Cinema Alliance #372",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      7,
+      21
+    ],
+    "movie_focus": [
+      4071,
+      7835
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 373,
+    "name": "Classic Enthusiasts #373",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      29
+    ],
+    "movie_focus": [
+      2347
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 374,
+    "name": "Global Lovers #374",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6
+    ],
+    "movie_focus": [
+      384,
+      6800,
+      8878
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 375,
+    "name": "Blockbuster Buffs #375",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      14
+    ],
+    "movie_focus": [
+      3371,
+      5390,
+      9238
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 376,
+    "name": "Retro Society #376",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6
+    ],
+    "movie_focus": [
+      181,
+      8515
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 377,
+    "name": "Film Collective #377",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      9
+    ],
+    "movie_focus": [
+      2957,
+      7370,
+      8753
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 378,
+    "name": "Cult Club #378",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11,
+      21
+    ],
+    "movie_focus": [
+      5063,
+      5455,
+      9263
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 379,
+    "name": "Visual Effects Circle #379",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5,
+      30
+    ],
+    "movie_focus": [
+      2719,
+      5396,
+      7088,
+      9691
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 380,
+    "name": "Indie Guild #380",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      27
+    ],
+    "movie_focus": [
+      2483,
+      5341,
+      5842,
+      6615,
+      9882
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 381,
+    "name": "Arthouse Fanatics #381",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      4
+    ],
+    "movie_focus": [
+      346,
+      722,
+      1241,
+      2029,
+      9907
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 382,
+    "name": "Movie Appreciators #382",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      4,
+      18,
+      23
+    ],
+    "movie_focus": [
+      4488,
+      5962,
+      8909
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 383,
+    "name": "Modern Network #383",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      23,
+      29,
+      30
+    ],
+    "movie_focus": [
+      1231,
+      3829
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 384,
+    "name": "Cinema Alliance #384",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      19,
+      21
+    ],
+    "movie_focus": [
+      2004,
+      2785,
+      8944
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 385,
+    "name": "Classic Enthusiasts #385",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      30
+    ],
+    "movie_focus": [
+      900,
+      8116
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 386,
+    "name": "Global Lovers #386",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8,
+      12,
+      14
+    ],
+    "movie_focus": [
+      1984,
+      3805,
+      6836,
+      7988
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 387,
+    "name": "Blockbuster Buffs #387",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      14,
+      18
+    ],
+    "movie_focus": [
+      784,
+      806,
+      5506,
+      6574,
+      9477
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 388,
+    "name": "Retro Society #388",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      26
+    ],
+    "movie_focus": [
+      6403,
+      8295,
+      8360,
+      9850
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 389,
+    "name": "Film Collective #389",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      29
+    ],
+    "movie_focus": [
+      134,
+      3645
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 390,
+    "name": "Cult Club #390",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5,
+      9,
+      12
+    ],
+    "movie_focus": [
+      351,
+      2453,
+      5429,
+      7005,
+      9671
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 391,
+    "name": "Visual Effects Circle #391",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      14
+    ],
+    "movie_focus": [
+      416,
+      6548,
+      8815
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 392,
+    "name": "Indie Guild #392",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9,
+      22,
+      27
+    ],
+    "movie_focus": [
+      2980,
+      7809,
+      9503,
+      9518
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 393,
+    "name": "Arthouse Fanatics #393",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      15,
+      30
+    ],
+    "movie_focus": [
+      1365,
+      4294,
+      4744,
+      6725
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 394,
+    "name": "Movie Appreciators #394",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      30
+    ],
+    "movie_focus": [
+      629,
+      1207,
+      2016,
+      6781
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 395,
+    "name": "Modern Network #395",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      10,
+      23
+    ],
+    "movie_focus": [
+      581,
+      3802,
+      7540
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 396,
+    "name": "Cinema Alliance #396",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      26
+    ],
+    "movie_focus": [
+      2209,
+      4945,
+      9734
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 397,
+    "name": "Classic Enthusiasts #397",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      18
+    ],
+    "movie_focus": [
+      1963,
+      5736
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 398,
+    "name": "Global Lovers #398",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      30
+    ],
+    "movie_focus": [
+      2594,
+      3504,
+      7516,
+      7731,
+      8020
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 399,
+    "name": "Blockbuster Buffs #399",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      21
+    ],
+    "movie_focus": [
+      7887
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 400,
+    "name": "Retro Society #400",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      10,
+      11
+    ],
+    "movie_focus": [
+      7473,
+      9059,
+      9538
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 401,
+    "name": "Film Collective #401",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11,
+      24
+    ],
+    "movie_focus": [
+      7478
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 402,
+    "name": "Cult Club #402",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11,
+      15,
+      28
+    ],
+    "movie_focus": [
+      5259,
+      6565,
+      8348
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 403,
+    "name": "Visual Effects Circle #403",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      30
+    ],
+    "movie_focus": [
+      7266,
+      8952
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 404,
+    "name": "Indie Guild #404",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8,
+      16,
+      19
+    ],
+    "movie_focus": [
+      3872,
+      6140,
+      7839,
+      8127,
+      8405
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 405,
+    "name": "Arthouse Fanatics #405",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      12,
+      30
+    ],
+    "movie_focus": [
+      5666,
+      9468
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 406,
+    "name": "Movie Appreciators #406",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      12,
+      20
+    ],
+    "movie_focus": [
+      1079,
+      7179,
+      9865
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 407,
+    "name": "Modern Network #407",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7,
+      9,
+      17
+    ],
+    "movie_focus": [
+      2800,
+      3524,
+      4946,
+      7566,
+      9587
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 408,
+    "name": "Cinema Alliance #408",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      17,
+      18
+    ],
+    "movie_focus": [
+      5097
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 409,
+    "name": "Classic Enthusiasts #409",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      28
+    ],
+    "movie_focus": [
+      472,
+      2598,
+      6679,
+      6740
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 410,
+    "name": "Global Lovers #410",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      5,
+      9
+    ],
+    "movie_focus": [
+      1032,
+      7206
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 411,
+    "name": "Blockbuster Buffs #411",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      12
+    ],
+    "movie_focus": [
+      593,
+      5161,
+      5236,
+      5687,
+      8447
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 412,
+    "name": "Retro Society #412",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      19
+    ],
+    "movie_focus": [
+      285,
+      1286
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 413,
+    "name": "Film Collective #413",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      10,
+      25
+    ],
+    "movie_focus": [
+      2604,
+      5366,
+      7876
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 414,
+    "name": "Cult Club #414",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      28
+    ],
+    "movie_focus": [
+      7595,
+      7833
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 415,
+    "name": "Visual Effects Circle #415",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8,
+      9,
+      19
+    ],
+    "movie_focus": [
+      2221,
+      2226,
+      3083,
+      4055,
+      6908
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 416,
+    "name": "Indie Guild #416",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      16,
+      21,
+      22
+    ],
+    "movie_focus": [
+      239,
+      3013
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 417,
+    "name": "Arthouse Fanatics #417",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      10,
+      12,
+      13
+    ],
+    "movie_focus": [
+      1254,
+      2980,
+      3072,
+      9287,
+      9832
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 418,
+    "name": "Movie Appreciators #418",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9,
+      21
+    ],
+    "movie_focus": [
+      453,
+      1318,
+      4741
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 419,
+    "name": "Modern Network #419",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      22
+    ],
+    "movie_focus": [
+      1718,
+      4295,
+      5240
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 420,
+    "name": "Cinema Alliance #420",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8
+    ],
+    "movie_focus": [
+      2322,
+      4347
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 421,
+    "name": "Classic Enthusiasts #421",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      26,
+      29
+    ],
+    "movie_focus": [
+      970,
+      3349,
+      4267,
+      4369,
+      7669
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 422,
+    "name": "Global Lovers #422",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      18
+    ],
+    "movie_focus": [
+      1283,
+      2156,
+      4065,
+      9048
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 423,
+    "name": "Blockbuster Buffs #423",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7,
+      9,
+      26
+    ],
+    "movie_focus": [
+      2798,
+      5312,
+      7350,
+      7994
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 424,
+    "name": "Retro Society #424",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      12,
+      30
+    ],
+    "movie_focus": [
+      1128,
+      2955,
+      3107,
+      3237,
+      5445
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 425,
+    "name": "Film Collective #425",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9,
+      22
+    ],
+    "movie_focus": [
+      9831
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 426,
+    "name": "Cult Club #426",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3
+    ],
+    "movie_focus": [
+      4662,
+      4805
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 427,
+    "name": "Visual Effects Circle #427",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      27
+    ],
+    "movie_focus": [
+      2123,
+      2886,
+      6468
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 428,
+    "name": "Indie Guild #428",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      10
+    ],
+    "movie_focus": [
+      4243
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 429,
+    "name": "Arthouse Fanatics #429",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      18,
+      22
+    ],
+    "movie_focus": [
+      669,
+      4124,
+      6141,
+      6810
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 430,
+    "name": "Movie Appreciators #430",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11,
+      24,
+      30
+    ],
+    "movie_focus": [
+      745,
+      7806,
+      9024,
+      9327
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 431,
+    "name": "Modern Network #431",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      15,
+      28
+    ],
+    "movie_focus": [
+      432,
+      1353,
+      2137,
+      7330
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 432,
+    "name": "Cinema Alliance #432",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      23
+    ],
+    "movie_focus": [
+      987
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 433,
+    "name": "Classic Enthusiasts #433",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      10
+    ],
+    "movie_focus": [
+      56,
+      4895
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 434,
+    "name": "Global Lovers #434",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      21
+    ],
+    "movie_focus": [
+      1224,
+      2281
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 435,
+    "name": "Blockbuster Buffs #435",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      11
+    ],
+    "movie_focus": [
+      1023,
+      1374,
+      4295,
+      7014
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 436,
+    "name": "Retro Society #436",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      7,
+      15
+    ],
+    "movie_focus": [
+      4317,
+      8706
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 437,
+    "name": "Film Collective #437",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      4
+    ],
+    "movie_focus": [
+      7459
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 438,
+    "name": "Cult Club #438",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      12
+    ],
+    "movie_focus": [
+      4320
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 439,
+    "name": "Visual Effects Circle #439",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      7,
+      9
+    ],
+    "movie_focus": [
+      4258,
+      6372,
+      8533,
+      8995,
+      9292
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 440,
+    "name": "Indie Guild #440",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      25,
+      29
+    ],
+    "movie_focus": [
+      81,
+      8377
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 441,
+    "name": "Arthouse Fanatics #441",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7
+    ],
+    "movie_focus": [
+      354,
+      721,
+      1937
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 442,
+    "name": "Movie Appreciators #442",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      11
+    ],
+    "movie_focus": [
+      6346,
+      9573
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 443,
+    "name": "Modern Network #443",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      22
+    ],
+    "movie_focus": [
+      2140,
+      8504
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 444,
+    "name": "Cinema Alliance #444",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      29
+    ],
+    "movie_focus": [
+      2948,
+      3700
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 445,
+    "name": "Classic Enthusiasts #445",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8
+    ],
+    "movie_focus": [
+      9232,
+      9407
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 446,
+    "name": "Global Lovers #446",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      4,
+      13,
+      15
+    ],
+    "movie_focus": [
+      7250
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 447,
+    "name": "Blockbuster Buffs #447",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      21,
+      23,
+      27
+    ],
+    "movie_focus": [
+      7853
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 448,
+    "name": "Retro Society #448",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      16,
+      21
+    ],
+    "movie_focus": [
+      5812,
+      9181,
+      9621
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 449,
+    "name": "Film Collective #449",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      24,
+      29
+    ],
+    "movie_focus": [
+      7156,
+      7717,
+      7753,
+      9784
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 450,
+    "name": "Cult Club #450",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      21
+    ],
+    "movie_focus": [
+      3011,
+      3389,
+      6156,
+      6996
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 451,
+    "name": "Visual Effects Circle #451",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      25
+    ],
+    "movie_focus": [
+      2931
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 452,
+    "name": "Indie Guild #452",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      10,
+      12,
+      19
+    ],
+    "movie_focus": [
+      882,
+      2910
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 453,
+    "name": "Arthouse Fanatics #453",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9,
+      17,
+      28
+    ],
+    "movie_focus": [
+      7279,
+      8249,
+      9570
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 454,
+    "name": "Movie Appreciators #454",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8
+    ],
+    "movie_focus": [
+      1101,
+      1654,
+      6543,
+      6789,
+      7031
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 455,
+    "name": "Modern Network #455",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      4,
+      29
+    ],
+    "movie_focus": [
+      2387,
+      2674,
+      3258,
+      6932,
+      7632
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 456,
+    "name": "Cinema Alliance #456",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      10,
+      22,
+      24
+    ],
+    "movie_focus": [
+      1267
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 457,
+    "name": "Classic Enthusiasts #457",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      14,
+      19,
+      28
+    ],
+    "movie_focus": [
+      676,
+      3614,
+      5291,
+      5440,
+      7526
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 458,
+    "name": "Global Lovers #458",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7,
+      18,
+      24
+    ],
+    "movie_focus": [
+      4240
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 459,
+    "name": "Blockbuster Buffs #459",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      13
+    ],
+    "movie_focus": [
+      6167
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 460,
+    "name": "Retro Society #460",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      24
+    ],
+    "movie_focus": [
+      1801,
+      2782,
+      3442,
+      7123,
+      7686
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 461,
+    "name": "Film Collective #461",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11
+    ],
+    "movie_focus": [
+      3856,
+      6989,
+      8535
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 462,
+    "name": "Cult Club #462",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      6
+    ],
+    "movie_focus": [
+      3795,
+      6592
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 463,
+    "name": "Visual Effects Circle #463",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7,
+      26,
+      27
+    ],
+    "movie_focus": [
+      1271,
+      3690,
+      4254,
+      5084,
+      8632
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 464,
+    "name": "Indie Guild #464",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8,
+      17,
+      25
+    ],
+    "movie_focus": [
+      1168,
+      2386,
+      6794,
+      8914
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 465,
+    "name": "Arthouse Fanatics #465",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9,
+      16
+    ],
+    "movie_focus": [
+      7953,
+      8733
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 466,
+    "name": "Movie Appreciators #466",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      18,
+      19
+    ],
+    "movie_focus": [
+      5523
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 467,
+    "name": "Modern Network #467",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      6
+    ],
+    "movie_focus": [
+      2015,
+      3692,
+      6843
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 468,
+    "name": "Cinema Alliance #468",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      13
+    ],
+    "movie_focus": [
+      5178,
+      9492
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 469,
+    "name": "Classic Enthusiasts #469",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      11,
+      13
+    ],
+    "movie_focus": [
+      774,
+      7205
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 470,
+    "name": "Global Lovers #470",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7,
+      17,
+      30
+    ],
+    "movie_focus": [
+      1394,
+      1597
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 471,
+    "name": "Blockbuster Buffs #471",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      16,
+      21
+    ],
+    "movie_focus": [
+      997,
+      1454,
+      4919,
+      7564
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 472,
+    "name": "Retro Society #472",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      21
+    ],
+    "movie_focus": [
+      1884,
+      5644,
+      7352,
+      8202
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 473,
+    "name": "Film Collective #473",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      4
+    ],
+    "movie_focus": [
+      8930
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 474,
+    "name": "Cult Club #474",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      29
+    ],
+    "movie_focus": [
+      4492,
+      7462,
+      8083,
+      8350
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 475,
+    "name": "Visual Effects Circle #475",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      16,
+      27
+    ],
+    "movie_focus": [
+      3857
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 476,
+    "name": "Indie Guild #476",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5,
+      18
+    ],
+    "movie_focus": [
+      3093,
+      4251,
+      6323
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 477,
+    "name": "Arthouse Fanatics #477",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      22
+    ],
+    "movie_focus": [
+      1881,
+      7168
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 478,
+    "name": "Movie Appreciators #478",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      12,
+      22
+    ],
+    "movie_focus": [
+      209,
+      3488,
+      5045,
+      8932
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 479,
+    "name": "Modern Network #479",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      10,
+      30
+    ],
+    "movie_focus": [
+      3217
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 480,
+    "name": "Cinema Alliance #480",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      21,
+      29
+    ],
+    "movie_focus": [
+      2398,
+      4830,
+      8446
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 481,
+    "name": "Classic Enthusiasts #481",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6,
+      29
+    ],
+    "movie_focus": [
+      4118,
+      7679,
+      7696
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 482,
+    "name": "Global Lovers #482",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      24
+    ],
+    "movie_focus": [
+      2013,
+      6976
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 483,
+    "name": "Blockbuster Buffs #483",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      1,
+      7,
+      26
+    ],
+    "movie_focus": [
+      6098,
+      6926
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 484,
+    "name": "Retro Society #484",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      2,
+      29
+    ],
+    "movie_focus": [
+      2030,
+      2560,
+      4953,
+      6673
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 485,
+    "name": "Film Collective #485",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3,
+      13
+    ],
+    "movie_focus": [
+      6884,
+      8345
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 486,
+    "name": "Cult Club #486",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      10,
+      22
+    ],
+    "movie_focus": [
+      1151
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 487,
+    "name": "Visual Effects Circle #487",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      8
+    ],
+    "movie_focus": [
+      1959,
+      3608,
+      4691,
+      7052
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 488,
+    "name": "Indie Guild #488",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5
+    ],
+    "movie_focus": [
+      2945,
+      3843,
+      9255
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 489,
+    "name": "Arthouse Fanatics #489",
+    "description": "A dedicated community for arthouse fanatics to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      9,
+      30
+    ],
+    "movie_focus": [
+      2546,
+      4045,
+      6210
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 490,
+    "name": "Movie Appreciators #490",
+    "description": "A dedicated community for movie appreciators to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      5,
+      27,
+      29
+    ],
+    "movie_focus": [
+      3324,
+      5282
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 491,
+    "name": "Modern Network #491",
+    "description": "A dedicated community for modern network to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      12,
+      18,
+      27
+    ],
+    "movie_focus": [
+      1356,
+      1539,
+      1821,
+      6638
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 492,
+    "name": "Cinema Alliance #492",
+    "description": "A dedicated community for cinema alliance to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      13,
+      27
+    ],
+    "movie_focus": [
+      3056,
+      4131,
+      5926
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 493,
+    "name": "Classic Enthusiasts #493",
+    "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      19
+    ],
+    "movie_focus": [
+      2291,
+      2400,
+      4058,
+      4340,
+      5357
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 494,
+    "name": "Global Lovers #494",
+    "description": "A dedicated community for global lovers to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      3
+    ],
+    "movie_focus": [
+      3832,
+      4796,
+      4833,
+      5293
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 495,
+    "name": "Blockbuster Buffs #495",
+    "description": "A dedicated community for blockbuster buffs to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      19,
+      23,
+      30
+    ],
+    "movie_focus": [
+      912,
+      1747,
+      2391,
+      7488
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 496,
+    "name": "Retro Society #496",
+    "description": "A dedicated community for retro society to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      6
+    ],
+    "movie_focus": [
+      214
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 497,
+    "name": "Film Collective #497",
+    "description": "A dedicated community for film collective to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      13,
+      30
+    ],
+    "movie_focus": [
+      8600,
+      9826
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 498,
+    "name": "Cult Club #498",
+    "description": "A dedicated community for cult club to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      7
+    ],
+    "movie_focus": [
+      334,
+      1125,
+      2595,
+      6019,
+      6517
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 499,
+    "name": "Visual Effects Circle #499",
+    "description": "A dedicated community for visual effects circle to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      22,
+      30
+    ],
+    "movie_focus": [
+      1534,
+      2516,
+      5963,
+      7053,
+      8323
+    ],
+    "member_count": 0
+  },
+  {
+    "id": 500,
+    "name": "Indie Guild #500",
+    "description": "A dedicated community for indie guild to discuss films, share reviews, and organize watch parties.",
+    "genre_focus": [
+      14
+    ],
+    "movie_focus": [
+      2326,
+      3032,
+      3138,
+      4924,
+      6244
+    ],
+    "member_count": 0
+  }
+]

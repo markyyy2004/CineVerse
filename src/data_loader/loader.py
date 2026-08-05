@@ -197,18 +197,27 @@ class DataLoader:
         return self.load_dataset("awards", validate=validate, force_reload=force_reload)
 
     def load_all(
-        self, validate: bool = True, force_reload: bool = False
+        self, validate: bool = True, force_reload: bool = False, ignore_missing: bool = False
     ) -> Dict[str, List[Dict[str, Any]]]:
         """Loads all available datasets into a dictionary mapped by entity key.
+
+        Args:
+            validate: Whether to run validation.
+            force_reload: Forces re-reading from disk bypassing cache.
+            ignore_missing: If True, skips files that do not exist on disk.
 
         Returns:
             Dict mapping dataset names to record lists.
         """
         logger.info("Loading all datasets into memory...")
         all_data = {}
-        for key in self.DATASET_FILENAMES:
+        for key, filename in self.DATASET_FILENAMES.items():
+            file_path = self.data_dir / filename
+            if ignore_missing and not file_path.exists():
+                logger.info(f"Skipping missing dataset '{key}' ({filename}).")
+                continue
             all_data[key] = self.load_dataset(key, validate=validate, force_reload=force_reload)
-        logger.info("All datasets loaded successfully.")
+        logger.info(f"Loaded {len(all_data)} datasets successfully.")
         return all_data
 
     def clear_cache(self) -> None:

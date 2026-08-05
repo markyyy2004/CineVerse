@@ -1,0 +1,602 @@
+[
+  {
+    "id": 1,
+    "name": "Academy Award for Best Picture (2025)",
+    "category": "Best Picture",
+    "year": 2025
+  },
+  {
+    "id": 2,
+    "name": "Palme d'Or (2025)",
+    "category": "Best Film",
+    "year": 2025
+  },
+  {
+    "id": 3,
+    "name": "Golden Globe Award for Best Motion Picture - Drama (2025)",
+    "category": "Best Picture",
+    "year": 2025
+  },
+  {
+    "id": 4,
+    "name": "BAFTA Award for Best Film (2025)",
+    "category": "Best Picture",
+    "year": 2025
+  },
+  {
+    "id": 5,
+    "name": "Venice Golden Lion (2025)",
+    "category": "Best Film",
+    "year": 2025
+  },
+  {
+    "id": 6,
+    "name": "Berlin Golden Bear (2025)",
+    "category": "Best Film",
+    "year": 2025
+  },
+  {
+    "id": 7,
+    "name": "Academy Award for Best Director (2025)",
+    "category": "Best Director",
+    "year": 2025
+  },
+  {
+    "id": 8,
+    "name": "Academy Award for Best Actor (2025)",
+    "category": "Best Actor",
+    "year": 2025
+  },
+  {
+    "id": 9,
+    "name": "Academy Award for Best Actress (2025)",
+    "category": "Best Actress",
+    "year": 2025
+  },
+  {
+    "id": 10,
+    "name": "Academy Award for Best Original Screenplay (2025)",
+    "category": "Best Screenplay",
+    "year": 2025
+  },
+  {
+    "id": 11,
+    "name": "Critics' Choice Movie Award for Best Picture (2025)",
+    "category": "Best Picture",
+    "year": 2025
+  },
+  {
+    "id": 12,
+    "name": "Sundance Grand Jury Prize (2025)",
+    "category": "Indie Cinema",
+    "year": 2025
+  },
+  {
+    "id": 13,
+    "name": "Screen Actors Guild Award for Outstanding Ensemble (2025)",
+    "category": "Best Cast",
+    "year": 2025
+  },
+  {
+    "id": 14,
+    "name": "Academy Award for Best Visual Effects (2025)",
+    "category": "Best Visual Effects",
+    "year": 2025
+  },
+  {
+    "id": 15,
+    "name": "Cannes Best Director Award (2025)",
+    "category": "Best Director",
+    "year": 2025
+  },
+  {
+    "id": 16,
+    "name": "Japan Academy Film Prize for Picture of the Year (2025)",
+    "category": "Best Picture",
+    "year": 2025
+  },
+  {
+    "id": 17,
+    "name": "Blue Dragon Film Award for Best Film (2025)",
+    "category": "Best Picture",
+    "year": 2025
+  },
+  {
+    "id": 18,
+    "name": "Saturn Award for Best Science Fiction Film (2025)",
+    "category": "Best Genre Film",
+    "year": 2025
+  },
+  {
+    "id": 19,
+    "name": "Gotham Independent Film Award (2025)",
+    "category": "Independent Cinema",
+    "year": 2025
+  },
+  {
+    "id": 20,
+    "name": "Independent Spirit Award for Best Feature (2025)",
+    "category": "Best Feature",
+    "year": 2025
+  },
+  {
+    "id": 21,
+    "name": "Academy Award for Best Picture (2024)",
+    "category": "Best Picture",
+    "year": 2024
+  },
+  {
+    "id": 22,
+    "name": "Palme d'Or (2024)",
+    "category": "Best Film",
+    "year": 2024
+  },
+  {
+    "id": 23,
+    "name": "Golden Globe Award for Best Motion Picture - Drama (2024)",
+    "category": "Best Picture",
+    "year": 2024
+  },
+  {
+    "id": 24,
+    "name": "BAFTA Award for Best Film (2024)",
+    "category": "Best Picture",
+    "year": 2024
+  },
+  {
+    "id": 25,
+    "name": "Venice Golden Lion (2024)",
+    "category": "Best Film",
+    "year": 2024
+  },
+  {
+    "id": 26,
+    "name": "Berlin Golden Bear (2024)",
+    "category": "Best Film",
+    "year": 2024
+  },
+  {
+    "id": 27,
+    "name": "Academy Award for Best Director (2024)",
+    "category": "Best Director",
+    "year": 2024
+  },
+  {
+    "id": 28,
+    "name": "Academy Award for Best Actor (2024)",
+    "category": "Best Actor",
+    "year": 2024
+  },
+  {
+    "id": 29,
+    "name": "Academy Award for Best Actress (2024)",
+    "category": "Best Actress",
+    "year": 2024
+  },
+  {
+    "id": 30,
+    "name": "Academy Award for Best Original Screenplay (2024)",
+    "category": "Best Screenplay",
+    "year": 2024
+  },
+  {
+    "id": 31,
+    "name": "Critics' Choice Movie Award for Best Picture (2024)",
+    "category": "Best Picture",
+    "year": 2024
+  },
+  {
+    "id": 32,
+    "name": "Sundance Grand Jury Prize (2024)",
+    "category": "Indie Cinema",
+    "year": 2024
+  },
+  {
+    "id": 33,
+    "name": "Screen Actors Guild Award for Outstanding Ensemble (2024)",
+    "category": "Best Cast",
+    "year": 2024
+  },
+  {
+    "id": 34,
+    "name": "Academy Award for Best Visual Effects (2024)",
+    "category": "Best Visual Effects",
+    "year": 2024
+  },
+  {
+    "id": 35,
+    "name": "Cannes Best Director Award (2024)",
+    "category": "Best Director",
+    "year": 2024
+  },
+  {
+    "id": 36,
+    "name": "Japan Academy Film Prize for Picture of the Year (2024)",
+    "category": "Best Picture",
+    "year": 2024
+  },
+  {
+    "id": 37,
+    "name": "Blue Dragon Film Award for Best Film (2024)",
+    "category": "Best Picture",
+    "year": 2024
+  },
+  {
+    "id": 38,
+    "name": "Saturn Award for Best Science Fiction Film (2024)",
+    "category": "Best Genre Film",
+    "year": 2024
+  },
+  {
+    "id": 39,
+    "name": "Gotham Independent Film Award (2024)",
+    "category": "Independent Cinema",
+    "year": 2024
+  },
+  {
+    "id": 40,
+    "name": "Independent Spirit Award for Best Feature (2024)",
+    "category": "Best Feature",
+    "year": 2024
+  },
+  {
+    "id": 41,
+    "name": "Academy Award for Best Picture (2023)",
+    "category": "Best Picture",
+    "year": 2023
+  },
+  {
+    "id": 42,
+    "name": "Palme d'Or (2023)",
+    "category": "Best Film",
+    "year": 2023
+  },
+  {
+    "id": 43,
+    "name": "Golden Globe Award for Best Motion Picture - Drama (2023)",
+    "category": "Best Picture",
+    "year": 2023
+  },
+  {
+    "id": 44,
+    "name": "BAFTA Award for Best Film (2023)",
+    "category": "Best Picture",
+    "year": 2023
+  },
+  {
+    "id": 45,
+    "name": "Venice Golden Lion (2023)",
+    "category": "Best Film",
+    "year": 2023
+  },
+  {
+    "id": 46,
+    "name": "Berlin Golden Bear (2023)",
+    "category": "Best Film",
+    "year": 2023
+  },
+  {
+    "id": 47,
+    "name": "Academy Award for Best Director (2023)",
+    "category": "Best Director",
+    "year": 2023
+  },
+  {
+    "id": 48,
+    "name": "Academy Award for Best Actor (2023)",
+    "category": "Best Actor",
+    "year": 2023
+  },
+  {
+    "id": 49,
+    "name": "Academy Award for Best Actress (2023)",
+    "category": "Best Actress",
+    "year": 2023
+  },
+  {
+    "id": 50,
+    "name": "Academy Award for Best Original Screenplay (2023)",
+    "category": "Best Screenplay",
+    "year": 2023
+  },
+  {
+    "id": 51,
+    "name": "Critics' Choice Movie Award for Best Picture (2023)",
+    "category": "Best Picture",
+    "year": 2023
+  },
+  {
+    "id": 52,
+    "name": "Sundance Grand Jury Prize (2023)",
+    "category": "Indie Cinema",
+    "year": 2023
+  },
+  {
+    "id": 53,
+    "name": "Screen Actors Guild Award for Outstanding Ensemble (2023)",
+    "category": "Best Cast",
+    "year": 2023
+  },
+  {
+    "id": 54,
+    "name": "Academy Award for Best Visual Effects (2023)",
+    "category": "Best Visual Effects",
+    "year": 2023
+  },
+  {
+    "id": 55,
+    "name": "Cannes Best Director Award (2023)",
+    "category": "Best Director",
+    "year": 2023
+  },
+  {
+    "id": 56,
+    "name": "Japan Academy Film Prize for Picture of the Year (2023)",
+    "category": "Best Picture",
+    "year": 2023
+  },
+  {
+    "id": 57,
+    "name": "Blue Dragon Film Award for Best Film (2023)",
+    "category": "Best Picture",
+    "year": 2023
+  },
+  {
+    "id": 58,
+    "name": "Saturn Award for Best Science Fiction Film (2023)",
+    "category": "Best Genre Film",
+    "year": 2023
+  },
+  {
+    "id": 59,
+    "name": "Gotham Independent Film Award (2023)",
+    "category": "Independent Cinema",
+    "year": 2023
+  },
+  {
+    "id": 60,
+    "name": "Independent Spirit Award for Best Feature (2023)",
+    "category": "Best Feature",
+    "year": 2023
+  },
+  {
+    "id": 61,
+    "name": "Academy Award for Best Picture (2022)",
+    "category": "Best Picture",
+    "year": 2022
+  },
+  {
+    "id": 62,
+    "name": "Palme d'Or (2022)",
+    "category": "Best Film",
+    "year": 2022
+  },
+  {
+    "id": 63,
+    "name": "Golden Globe Award for Best Motion Picture - Drama (2022)",
+    "category": "Best Picture",
+    "year": 2022
+  },
+  {
+    "id": 64,
+    "name": "BAFTA Award for Best Film (2022)",
+    "category": "Best Picture",
+    "year": 2022
+  },
+  {
+    "id": 65,
+    "name": "Venice Golden Lion (2022)",
+    "category": "Best Film",
+    "year": 2022
+  },
+  {
+    "id": 66,
+    "name": "Berlin Golden Bear (2022)",
+    "category": "Best Film",
+    "year": 2022
+  },
+  {
+    "id": 67,
+    "name": "Academy Award for Best Director (2022)",
+    "category": "Best Director",
+    "year": 2022
+  },
+  {
+    "id": 68,
+    "name": "Academy Award for Best Actor (2022)",
+    "category": "Best Actor",
+    "year": 2022
+  },
+  {
+    "id": 69,
+    "name": "Academy Award for Best Actress (2022)",
+    "category": "Best Actress",
+    "year": 2022
+  },
+  {
+    "id": 70,
+    "name": "Academy Award for Best Original Screenplay (2022)",
+    "category": "Best Screenplay",
+    "year": 2022
+  },
+  {
+    "id": 71,
+    "name": "Critics' Choice Movie Award for Best Picture (2022)",
+    "category": "Best Picture",
+    "year": 2022
+  },
+  {
+    "id": 72,
+    "name": "Sundance Grand Jury Prize (2022)",
+    "category": "Indie Cinema",
+    "year": 2022
+  },
+  {
+    "id": 73,
+    "name": "Screen Actors Guild Award for Outstanding Ensemble (2022)",
+    "category": "Best Cast",
+    "year": 2022
+  },
+  {
+    "id": 74,
+    "name": "Academy Award for Best Visual Effects (2022)",
+    "category": "Best Visual Effects",
+    "year": 2022
+  },
+  {
+    "id": 75,
+    "name": "Cannes Best Director Award (2022)",
+    "category": "Best Director",
+    "year": 2022
+  },
+  {
+    "id": 76,
+    "name": "Japan Academy Film Prize for Picture of the Year (2022)",
+    "category": "Best Picture",
+    "year": 2022
+  },
+  {
+    "id": 77,
+    "name": "Blue Dragon Film Award for Best Film (2022)",
+    "category": "Best Picture",
+    "year": 2022
+  },
+  {
+    "id": 78,
+    "name": "Saturn Award for Best Science Fiction Film (2022)",
+    "category": "Best Genre Film",
+    "year": 2022
+  },
+  {
+    "id": 79,
+    "name": "Gotham Independent Film Award (2022)",
+    "category": "Independent Cinema",
+    "year": 2022
+  },
+  {
+    "id": 80,
+    "name": "Independent Spirit Award for Best Feature (2022)",
+    "category": "Best Feature",
+    "year": 2022
+  },
+  {
+    "id": 81,
+    "name": "Academy Award for Best Picture (2021)",
+    "category": "Best Picture",
+    "year": 2021
+  },
+  {
+    "id": 82,
+    "name": "Palme d'Or (2021)",
+    "category": "Best Film",
+    "year": 2021
+  },
+  {
+    "id": 83,
+    "name": "Golden Globe Award for Best Motion Picture - Drama (2021)",
+    "category": "Best Picture",
+    "year": 2021
+  },
+  {
+    "id": 84,
+    "name": "BAFTA Award for Best Film (2021)",
+    "category": "Best Picture",
+    "year": 2021
+  },
+  {
+    "id": 85,
+    "name": "Venice Golden Lion (2021)",
+    "category": "Best Film",
+    "year": 2021
+  },
+  {
+    "id": 86,
+    "name": "Berlin Golden Bear (2021)",
+    "category": "Best Film",
+    "year": 2021
+  },
+  {
+    "id": 87,
+    "name": "Academy Award for Best Director (2021)",
+    "category": "Best Director",
+    "year": 2021
+  },
+  {
+    "id": 88,
+    "name": "Academy Award for Best Actor (2021)",
+    "category": "Best Actor",
+    "year": 2021
+  },
+  {
+    "id": 89,
+    "name": "Academy Award for Best Actress (2021)",
+    "category": "Best Actress",
+    "year": 2021
+  },
+  {
+    "id": 90,
+    "name": "Academy Award for Best Original Screenplay (2021)",
+    "category": "Best Screenplay",
+    "year": 2021
+  },
+  {
+    "id": 91,
+    "name": "Critics' Choice Movie Award for Best Picture (2021)",
+    "category": "Best Picture",
+    "year": 2021
+  },
+  {
+    "id": 92,
+    "name": "Sundance Grand Jury Prize (2021)",
+    "category": "Indie Cinema",
+    "year": 2021
+  },
+  {
+    "id": 93,
+    "name": "Screen Actors Guild Award for Outstanding Ensemble (2021)",
+    "category": "Best Cast",
+    "year": 2021
+  },
+  {
+    "id": 94,
+    "name": "Academy Award for Best Visual Effects (2021)",
+    "category": "Best Visual Effects",
+    "year": 2021
+  },
+  {
+    "id": 95,
+    "name": "Cannes Best Director Award (2021)",
+    "category": "Best Director",
+    "year": 2021
+  },
+  {
+    "id": 96,
+    "name": "Japan Academy Film Prize for Picture of the Year (2021)",
+    "category": "Best Picture",
+    "year": 2021
+  },
+  {
+    "id": 97,
+    "name": "Blue Dragon Film Award for Best Film (2021)",
+    "category": "Best Picture",
+    "year": 2021
+  },
+  {
+    "id": 98,
+    "name": "Saturn Award for Best Science Fiction Film (2021)",
+    "category": "Best Genre Film",
+    "year": 2021
+  },
+  {
+    "id": 99,
+    "name": "Gotham Independent Film Award (2021)",
+    "category": "Independent Cinema",
+    "year": 2021
+  },
+  {
+    "id": 100,
+    "name": "Independent Spirit Award for Best Feature (2021)",
+    "category": "Best Feature",
+    "year": 2021
+  }
+]

@@ -102,7 +102,16 @@ CineVerse/
 │   │   └── main.py
 │   ├── data_cleaning/       # Preprocessing, normalization, validation routines
 │   │   ├── __init__.py
-│   │   └── cleaner.py
+│   │   ├── cleaner.py       # Legacy cleaner wrapper
+│   │   ├── cleaner_utils.py # Helper functions & cleaning logger
+│   │   ├── cleaning_pipeline.py # Master cleaning orchestrator
+│   │   ├── duplicate_cleaner.py # Record & internal list deduplication
+│   │   ├── feature_engineering.py # Derived feature generator
+│   │   ├── missing_value_handler.py # Imputation & record dropping
+│   │   ├── normalizer.py    # String, name & title normalizer
+│   │   ├── relationship_validator.py # Foreign key integrity validator
+│   │   ├── report_generator.py # Markdown & JSON report generator
+│   │   └── statistics.py    # Cleaning statistics metrics tracker
 │   ├── data_loader/         # Reusable Data Access Layer (DAL)
 │   │   ├── __init__.py
 │   │   ├── cache.py         # In-memory cache manager
@@ -137,9 +146,14 @@ CineVerse/
 │   ├── test_data_cleaning.py
 │   ├── test_data_loader.py
 │   ├── test_dataset_generator.py
+│   ├── test_duplicate_cleaner.py
 │   ├── test_loader.py
+│   ├── test_missing_values.py
 │   ├── test_models.py
+│   ├── test_normalizer.py
+│   ├── test_pipeline.py
 │   ├── test_recommendation.py
+│   ├── test_relationships.py
 │   ├── test_search.py
 │   └── test_validator.py
 ├── .gitignore
@@ -147,6 +161,52 @@ CineVerse/
 ├── README.md
 └── requirements.txt
 ```
+
+---
+
+## 🧹 Data Cleaning & Preprocessing Engine (Phase 4)
+
+CineVerse features an automated preprocessing pipeline in `src/data_cleaning/` that transforms raw JSON datasets from `data/raw/` into sanitized, normalized, and feature-enriched datasets saved into `data/cleaned/`.
+
+### Preprocessing Workflow Flowchart
+
+```text
+Raw Dataset (data/raw/*.json)
+       │
+       ▼
+ 1. Ingestion via DataLoader
+       │
+       ▼
+ 2. Normalization (whitespace, casing, title names, genre mappings)
+       │
+       ▼
+ 3. Missing Value Handling (imputation / record dropping)
+       │
+       ▼
+ 4. Duplicate Removal (primary key, compound pair & internal list deduplication)
+       │
+       ▼
+ 5. Relationship Validation (purging broken foreign key references)
+       │
+       ▼
+ 6. Feature Engineering (activity_level, popularity_category, runtime_category, reviewer_level, social_score)
+       │
+       ▼
+ 7. Persistence (saving sanitized JSON datasets to data/cleaned/*.json)
+       │
+       ▼
+ 8. Report & Metrics Generation (reports/Cleaning_Report.md & reports/Cleaning_Report.json)
+```
+
+### Module Responsibilities
+
+* **`cleaning_pipeline.py`**: Master orchestrator controlling the end-to-end cleaning pipeline.
+* **`duplicate_cleaner.py`**: Removes duplicate primary IDs, compound pair keys (`(user_id, movie_id)`), and internal list duplicates (`friends`, `watched_movies`, `actor_ids`).
+* **`missing_value_handler.py`**: Imputes default values for missing usernames, bios, runtimes, and member counts or drops unrecoverable records.
+* **`relationship_validator.py`**: Enforces foreign key integrity across Users, Movies, Directors, Actors, Genres, Ratings, and Reviews.
+* **`normalizer.py`**: Standardizes whitespace, title-cases names/titles, and maps genre variations (e.g. `"sci fi"` -> `"Sci-Fi"`).
+* **`feature_engineering.py`**: Computes derived fields such as `runtime_category` (`Short`, `Medium`, `Long`), `popularity_category`, `activity_level`, `social_score`, and `reviewer_level`.
+* **`statistics.py` & `report_generator.py`**: Tracks execution counters and outputs markdown & JSON reports in `reports/`.
 
 ---
 
@@ -322,8 +382,10 @@ NUM_WATCHLISTS = 20000
   - Comprehensive schema and business rule validation (`DatasetValidator`)
   - Performance optimization via in-memory dataset caching (`CacheManager`)
   - Custom domain exception handling & structured logging (`logs/application.log`)
-- [ ] **Phase 4: Data Cleaning & Preprocessing Engine**
+- [x] **Phase 4: Data Cleaning & Preprocessing Engine**
   - Cleaning pipelines (deduplication, normalization, missing data handling)
+  - Feature engineering, cleaning statistics, and report generation (`reports/Cleaning_Report.md`)
+  - Saving sanitized datasets to `data/cleaned/`
 - [ ] **Phase 5: Search Engine & Analytics**
   - Full-text search and filtering across Movies, Actors, Users, and Communities
   - Statistical & trend analytics engine implementation
