@@ -120,26 +120,19 @@ CineVerse/
 │   │   ├── loader.py        # Main DataLoader DAL API interface
 │   │   ├── logger.py        # Structured logging configuration
 │   │   └── validators.py    # Entity validation engine
-│   ├── models/              # Strongly typed entity models
+│   ├─�│   ├── user_management/     # User profile CRUD, services, formatting, export & statistics
 │   │   ├── __init__.py
-│   │   ├── actor.py
-│   │   ├── community.py
-│   │   ├── director.py
-│   │   ├── movie.py
-│   │   ├── rating.py
-│   │   ├── review.py
-│   │   ├── user.py
-│   │   └── watchlist.py
-│   ├── recommendation/      # Collaborative & content recommendation engine
+│   │   ├── profile_exporter.py # Export profiles to JSON / TXT
+│   │   ├── profile_formatter.py # ASCII CLI card renderer
+│   │   ├── profile_manager.py  # User CRUD, indexing & search queries
+│   │   ├── profile_service.py  # Social actions (friends, watch history, reviews, ratings)
+│   │   ├── profile_statistics.py # Activity tier & social score calculator
+│   │   ├── profile_utils.py    # Profile logger & custom exceptions
+│   │   └── profile_validator.py # Username & age validator
+│   ├── utilities/           # Shared logging, formatters, and utility functions
 │   │   ├── __init__.py
-│   │   └── engine.py
-│   ├── search/              # Search & indexing engine
-│   │   ├── __init__.py
-│   │   └── engine.py
-│   └── utilities/           # Shared logging, formatters, and utility functions
-│       ├── __init__.py
-│       ├── helpers.py
-│       └── logger.py
+│   │   ├── helpers.py
+│   │   └── logger.py
 ├── tests/                   # Automated unit & integration tests
 │   ├── __init__.py
 │   ├── test_analytics.py
@@ -147,20 +140,62 @@ CineVerse/
 │   ├── test_data_loader.py
 │   ├── test_dataset_generator.py
 │   ├── test_duplicate_cleaner.py
+│   ├── test_formatter.py
 │   ├── test_loader.py
 │   ├── test_missing_values.py
 │   ├── test_models.py
 │   ├── test_normalizer.py
 │   ├── test_pipeline.py
+│   ├── test_profile.py
 │   ├── test_recommendation.py
 │   ├── test_relationships.py
 │   ├── test_search.py
+│   ├── test_service.py
+│   ├── test_statistics.py
 │   └── test_validator.py
 ├── .gitignore
 ├── LICENSE
 ├── README.md
 └── requirements.txt
 ```
+
+---
+
+## 👤 User Profile Management System (Phase 5)
+
+CineVerse features a domain-driven **User Profile Management System** (`src/user_management/`) acting as the social network backbone of the platform.
+
+### Architecture Data Flow
+
+```text
+Application Services (Search, CLI, Recommendations)
+          │
+          ▼
+   ProfileService (profile_service.py) ──► ProfileManager (profile_manager.py)
+          │                                         │
+          ▼                                         ▼
+   ProfileStatistics                       ProfileValidator & File Persistence
+   (activity_level & social_score)         (profile_validator.py & DataLoader)
+          │                                         │
+          ▼                                         ▼
+   ProfileFormatter & Exporter              User Dataclass Domain Model
+   (profile_formatter.py / exporter.py)     (src/models/user.py)
+```
+
+### Key Features & Subsystems
+
+* **Domain Model (`User`)**: Strongly typed dataclass encapsulating user attributes, watch histories, watchlists, favorite genres, actors, directors, joined communities, reviews, and ratings.
+* **Profile CRUD (`ProfileManager`)**: High-performance manager supporting `create_profile()`, `load_profile()`, `update_profile()`, `delete_profile()`, `save_profile()`, `find_users()`, and `search_users()`.
+* **Social Actions (`ProfileService`)**: Business logic for `add_friend()`, `remove_friend()`, `add_movie_to_watch_history()`, `add_to_watchlist()`, `join_community()`, `leave_community()`, `rate_movie()`, and `write_review()`.
+* **Activity Level Tiers**:
+  * `< 20` movies watched: `New User`
+  * `20 - 79` movies watched: `Casual Viewer`
+  * `80 - 199` movies watched: `Movie Buff`
+  * `>= 200` movies watched: `Cinephile`
+* **Social Score Formula**:
+  $$\text{Social Score} = (\text{Friends} \times 2) + (\text{Communities} \times 3) + (\text{Reviews} \times 5) + (\text{Ratings} \times 1)$$
+* **Validation Rules (`ProfileValidator`)**: Enforces username rules (3-30 chars, alphanumeric + underscores, unique) and age bounds (13 to 100).
+* **Export System (`ProfileExporter`)**: Exports full profile data to `exports/<username>_profile.json` and ASCII cards to `exports/<username>_profile.txt`.
 
 ---
 
@@ -383,6 +418,24 @@ NUM_WATCHLISTS = 20000
   - Performance optimization via in-memory dataset caching (`CacheManager`)
   - Custom domain exception handling & structured logging (`logs/application.log`)
 - [x] **Phase 4: Data Cleaning & Preprocessing Engine**
+  - Cleaning pipelines (deduplication, normalization, missing data handling)
+  - Feature engineering, cleaning statistics, and report generation (`reports/Cleaning_Report.md`)
+  - Saving sanitized datasets to `data/cleaned/`
+- [x] **Phase 5: User Profile Management System**
+  - Strongly typed `User` domain model & CRUD operations (`ProfileManager`)
+  - Social network services (`ProfileService`: friends, watchlists, reviews, ratings)
+  - Activity tiering, social score calculation, CLI ASCII card formatting & JSON/TXT export
+- [ ] **Phase 6: Search Engine & Analytics**
+  - Full-text search and filtering across Movies, Actors, Users, and Communities
+  - Statistical & trend analytics engine implementation
+- [ ] **Phase 7: Recommendation Engines**
+  - *People You May Know* (Graph-based mutual friends algorithm)
+  - *Movies You Might Like* (Hybrid collaborative + content filtering)
+  - *Communities You Might Like* (Interest & activity clustering)
+- [ ] **Phase 8: Interactive Command Line Interface (CLI)**
+  - Dynamic shell interface using `rich` for movie search, social feeds, and recommendation browsing
+- [ ] **Phase 9: Full Test Coverage & Production Hardening**
+  - Comprehensive unit & integration testing suitePreprocessing Engine**
   - Cleaning pipelines (deduplication, normalization, missing data handling)
   - Feature engineering, cleaning statistics, and report generation (`reports/Cleaning_Report.md`)
   - Saving sanitized datasets to `data/cleaned/`

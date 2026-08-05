@@ -95,5 +95,39 @@ class TestDatasetValidator(unittest.TestCase):
             DatasetValidator.validate_reviews(empty_review)
 
 
+
+class TestProfileValidator(unittest.TestCase):
+    """Test suite for ProfileValidator rules."""
+
+    def test_username_validation(self) -> None:
+        """Tests username constraints."""
+        from src.user_management.profile_utils import InvalidUsernameError
+        from src.user_management.profile_validator import ProfileValidator
+
+        self.assertTrue(ProfileValidator.validate_username("iron_man"))
+
+        with self.assertRaises(InvalidUsernameError):
+            ProfileValidator.validate_username("ab")  # Too short (<3)
+
+        with self.assertRaises(InvalidUsernameError):
+            ProfileValidator.validate_username("iron man")  # Spaces
+
+        with self.assertRaises(InvalidUsernameError):
+            ProfileValidator.validate_username("iron!man")  # Special char
+
+    def test_age_validation(self) -> None:
+        """Tests age constraints."""
+        from src.user_management.profile_utils import InvalidAgeError
+        from src.user_management.profile_validator import ProfileValidator
+
+        self.assertTrue(ProfileValidator.validate_age(25))
+
+        with self.assertRaises(InvalidAgeError):
+            ProfileValidator.validate_age(10)  # < 13
+
+        with self.assertRaises(InvalidAgeError):
+            ProfileValidator.validate_age(120)  # > 100
+
+
 if __name__ == "__main__":
     unittest.main()
