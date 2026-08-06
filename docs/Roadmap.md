@@ -50,10 +50,13 @@ Phase 7: Comprehensive Testing & Hardening ------------------- [PLANNED]
 - [x] Search query caching (`src/search/search_cache.py`) & autocomplete Trie (`src/search/autocomplete.py`)
 - [x] Search history logger (`src/search/search_history.py`) & analytics (`src/search/search_statistics.py`)
 
-### Phase 5: Recommendation Engines
-- [ ] Implement Collaborative Filtering & Content-Based Movie Recommendation Engine
-- [ ] Implement Graph-based Mutual Friend (*People You May Know*) Engine
-- [ ] Implement Community Recommendation Engine
+### Phase 7: Friend Recommendation Engine (COMPLETED)
+- [x] Implement multi-signal `SimilarityEngine` (mutual friends, shared genres, actors, directors, movies, communities, country, language)
+- [x] Implement `ScoringEngine` with configurable weights
+- [x] Implement `PeopleYouMayKnowEngine` with human-readable explanation generation
+- [x] Implement `RecommendationRankingEngine` with deterministic sorting keys
+- [x] Implement `RecommendationCache`, `RecommendationHistory`, and `RecommendationStatistics`
+- [x] Add logging to `logs/recommendation.log`
 
 ### Phase 6: Command Line Interface (CLI)
 - [ ] Build terminal menu system in `src/cli/main.py`
