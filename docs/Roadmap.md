@@ -50,14 +50,15 @@ Phase 7: Comprehensive Testing & Hardening ------------------- [PLANNED]
 - [x] Search query caching (`src/search/search_cache.py`) & autocomplete Trie (`src/search/autocomplete.py`)
 - [x] Search history logger (`src/search/search_history.py`) & analytics (`src/search/search_statistics.py`)
 
-### Phase 8: Hybrid Movie Recommendation Engine (COMPLETED)
-- [x] Implement User-based Collaborative Filtering (`collaborative_filtering.py`)
-- [x] Implement Content-Based Filtering (`content_based_filtering.py`)
-- [x] Implement Genre, Actor, Director, Community, Trending, Popularity, and Hidden Gems recommenders
-- [x] Multi-strategy score fusion & configurable weights (`recommendation_scoring.py`)
-- [x] Explainable AI statements generator (`recommendation_explainer.py`)
-- [x] Master controller `MovieRecommendationEngine` with caching, history tracking & statistics
-- [x] Add logging to `logs/movie_recommendation.log`
+### Phase 9: Community Intelligence & Social Recommendation System (COMPLETED)
+- [x] Implement Community CRUD operations & administrative management (`community_manager.py`)
+- [x] Multi-signal community similarity engine (`community_similarity.py`)
+- [x] Explainable community recommendation engine (`community_recommendation.py`)
+- [x] Discussion system with posts, comments, replies, and likes (`discussion_manager.py`, `post_manager.py`, `comment_manager.py`)
+- [x] Social Feed Engine generating timelines (`community_feed.py`)
+- [x] Notification Service for alerts (`notification_service.py`)
+- [x] Trending communities detection & community analytics (`trending_communities.py`, `community_analytics.py`)
+- [x] Dedicated logging to `logs/community.log`
 
 ### Phase 6: Command Line Interface (CLI)
 - [ ] Build terminal menu system in `src/cli/main.py`
