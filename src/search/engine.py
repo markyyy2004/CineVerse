@@ -1,81 +1,59 @@
-"""Search Engine for CineVerse catalog entity query and filtering."""
+"""Search Engine wrapper maintaining backward compatibility while powering search via UniversalSearchEngine."""
 
-from typing import List, Optional
-
+from typing import List, Optional, Dict, Any
 from src.models.movie import Movie
 from src.models.actor import Actor
 from src.models.director import Director
 from src.models.user import User
 from src.models.community import Community
-from src.utilities.logger import setup_logger
-
-logger = setup_logger(__name__)
+from src.search.search_engine import UniversalSearchEngine
 
 
 class SearchEngine:
-    """Provides full-text searching and filtering across movies, users, actors, and communities."""
+    """Provides high-performance search capabilities across movies, users, actors, directors, and communities."""
 
     def __init__(self):
-        """Initializes the search engine index structures."""
-        logger.info("SearchEngine initialized.")
+        """Initializes the backend search controller engine."""
+        self._universal_engine = UniversalSearchEngine()
+
+    def load_catalog(
+        self,
+        movies: Optional[List[Movie]] = None,
+        users: Optional[List[User]] = None,
+        actors: Optional[List[Actor]] = None,
+        directors: Optional[List[Director]] = None,
+        communities: Optional[List[Community]] = None,
+        genres: Optional[List[Dict[str, Any]]] = None,
+    ) -> None:
+        """Loads and indexes entities into search engine."""
+        self._universal_engine.load_catalog(
+            movies=movies,
+            users=users,
+            actors=actors,
+            directors=directors,
+            communities=communities,
+            genres=genres,
+        )
 
     def search_movies(self, query: str, genre_filter: Optional[str] = None) -> List[Movie]:
-        """Searches movies by title or synopsis with optional genre filtering.
+        """Searches movies by title or synopsis with optional genre filtering."""
+        from src.search.filters import MovieFilter
 
-        Args:
-            query: Search query string.
-            genre_filter: Optional genre ID to filter results.
-
-        Returns:
-            List[Movie]: List of matching Movie objects.
-        """
-        logger.info(f"Searching movies for query: '{query}', genre: '{genre_filter}' (Placeholder)")
-        return []
+        filters = MovieFilter(genre_id=genre_filter) if genre_filter else None
+        return self._universal_engine.search_movies(query, filters=filters)
 
     def search_actors(self, query: str) -> List[Actor]:
-        """Searches actors by name.
-
-        Args:
-            query: Search query string.
-
-        Returns:
-            List[Actor]: List of matching Actor objects.
-        """
-        logger.info(f"Searching actors for query: '{query}' (Placeholder)")
-        return []
+        """Searches actors by name."""
+        return self._universal_engine.search_actors(query)
 
     def search_directors(self, query: str) -> List[Director]:
-        """Searches directors by name.
-
-        Args:
-            query: Search query string.
-
-        Returns:
-            List[Director]: List of matching Director objects.
-        """
-        logger.info(f"Searching directors for query: '{query}' (Placeholder)")
-        return []
+        """Searches directors by name."""
+        return self._universal_engine.search_directors(query)
 
     def search_users(self, query: str) -> List[User]:
-        """Searches users by handle or full name.
-
-        Args:
-            query: Search query string.
-
-        Returns:
-            List[User]: List of matching User objects.
-        """
-        logger.info(f"Searching users for query: '{query}' (Placeholder)")
-        return []
+        """Searches users by handle or full name."""
+        return self._universal_engine.search_users(query)
 
     def search_communities(self, query: str) -> List[Community]:
-        """Searches communities by name or description.
-
-        Args:
-            query: Search query string.
-
-        Returns:
-            List[Community]: List of matching Community objects.
-        """
-        logger.info(f"Searching communities for query: '{query}' (Placeholder)")
-        return []
+        """Searches communities by name or description."""
+        return self._universal_engine.search_communities(query)

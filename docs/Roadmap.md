@@ -40,10 +40,15 @@ Phase 7: Comprehensive Testing & Hardening ------------------- [PLANNED]
 - [ ] Implement `src/data_cleaning/cleaner.py` for sanitization, deduplication, and handling missing fields
 - [ ] Store processed datasets into `data/cleaned/`
 
-### Phase 4: Search Engine & Analytics Engine
-- [ ] Implement multi-field indexer in `src/search/engine.py`
-- [ ] Enable fuzzy and exact searching for movies, actors, directors, users, communities
-- [ ] Implement metrics calculation in `src/analytics/engine.py` (trending movies, active users, top genres)
+### Phase 6: Universal Search Engine (COMPLETED)
+- [x] Implement universal search controller `src/search/search_engine.py`
+- [x] Entity-specific search modules (`movie_search.py`, `user_search.py`, `actor_search.py`, `director_search.py`, `community_search.py`, `genre_search.py`)
+- [x] Exact, partial, prefix, contains, and multi-keyword search modes
+- [x] Filtering criteria for Movies, Users, Actors, Directors, Communities
+- [x] Relevance Ranking Engine (+100 exact, +70 prefix, +40 contains, +20 popularity, +10 recency)
+- [x] In-memory inverted indexer (`src/search/indexing.py`)
+- [x] Search query caching (`src/search/search_cache.py`) & autocomplete Trie (`src/search/autocomplete.py`)
+- [x] Search history logger (`src/search/search_history.py`) & analytics (`src/search/search_statistics.py`)
 
 ### Phase 5: Recommendation Engines
 - [ ] Implement Collaborative Filtering & Content-Based Movie Recommendation Engine
