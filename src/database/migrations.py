@@ -51,6 +51,7 @@ CREATE TABLE IF NOT EXISTS users (
     id TEXT PRIMARY KEY,
     username TEXT UNIQUE NOT NULL,
     full_name TEXT NOT NULL,
+    password TEXT,
     age INTEGER,
     bio TEXT,
     country_id TEXT,
