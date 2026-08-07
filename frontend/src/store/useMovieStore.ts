@@ -43,7 +43,11 @@ export const useMovieStore = create<MovieState>((set, get) => ({
       const s = sort ?? get().sortBy;
       const res = await movieService.getMovies({ genre: g, sort: s });
       if (res.status === 'success') {
-        set({ movies: res.data, isLoading: false });
+        const raw = res.data as any;
+        const movieList = Array.isArray(raw) ? raw : (raw?.data || []);
+        set({ movies: movieList, isLoading: false });
+      } else {
+        set({ isLoading: false });
       }
     } catch (err: any) {
       set({ isLoading: false, error: err?.message || 'Failed to fetch movies' });
@@ -54,7 +58,9 @@ export const useMovieStore = create<MovieState>((set, get) => ({
     try {
       const res = await movieService.getTrendingMovies(8);
       if (res.status === 'success') {
-        set({ trendingMovies: res.data });
+        const raw = res.data as any;
+        const movieList = Array.isArray(raw) ? raw : (raw?.data || []);
+        set({ trendingMovies: movieList });
       }
     } catch (err: any) {
       console.error(err);
@@ -66,9 +72,15 @@ export const useMovieStore = create<MovieState>((set, get) => ({
     try {
       const movieRes = await movieService.getMovieById(id);
       const reviewsRes = await movieService.getMovieReviews(id);
+      const rawMovie = movieRes.data as any;
+      const movieData = rawMovie?.id ? rawMovie : (rawMovie?.data || rawMovie);
+
+      const rawReviews = reviewsRes.data as any;
+      const reviewList = Array.isArray(rawReviews) ? rawReviews : (rawReviews?.data || []);
+
       set({
-        selectedMovie: movieRes.data,
-        reviews: reviewsRes.data || [],
+        selectedMovie: movieData,
+        reviews: reviewList,
         isLoading: false,
       });
     } catch (err: any) {
@@ -80,7 +92,9 @@ export const useMovieStore = create<MovieState>((set, get) => ({
     try {
       const res = await movieService.getUserWatchlist(userId);
       if (res.status === 'success') {
-        set({ watchlist: res.data });
+        const raw = res.data as any;
+        const list = Array.isArray(raw) ? raw : (raw?.data || []);
+        set({ watchlist: list });
       }
     } catch (err: any) {
       console.error(err);

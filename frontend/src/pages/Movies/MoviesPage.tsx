@@ -14,9 +14,10 @@ export const MoviesPage: React.FC = () => {
     fetchMovies();
   }, [fetchMovies]);
 
-  const filtered = movies.filter((m) => {
-    const matchesGenre = selectedGenre === 'All' || m.genre.toLowerCase() === selectedGenre.toLowerCase();
-    const matchesSearch = !search || m.title.toLowerCase().includes(search.toLowerCase()) || m.director?.toLowerCase().includes(search.toLowerCase());
+  const movieArray = Array.isArray(movies) ? movies : [];
+  const filtered = movieArray.filter((m) => {
+    const matchesGenre = selectedGenre === 'All' || !m.genre || m.genre.toLowerCase() === selectedGenre.toLowerCase();
+    const matchesSearch = !search || m.title?.toLowerCase().includes(search.toLowerCase()) || m.director?.toLowerCase().includes(search.toLowerCase());
     return matchesGenre && matchesSearch;
   });
 
