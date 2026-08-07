@@ -800,3 +800,109 @@ Every API endpoint wraps response payloads into a predictable, type-safe JSON en
 ```bash
 uvicorn src.api.app:app --reload --host 0.0.0.0 --port 8000
 ```
+
+---
+
+## 🎨 Phase 13: Modern Frontend (React 19 + TypeScript + Tailwind CSS)
+
+Phase 13 delivers a state-of-the-art **React 19 + TypeScript + Vite** frontend that connects directly to the FastAPI backend, providing an exceptional, responsive, and visually stunning user experience inspired by **Netflix**, **IMDb**, **Letterboxd**, and **Spotify**.
+
+---
+
+### 🎨 Tech Stack
+
+| Technology | Purpose / Functionality |
+| :--- | :--- |
+| **React 19** | Modern component framework & hooks |
+| **TypeScript** | Type safety across models, API contracts, and state stores |
+| **Vite 8** | High-speed ESM bundler and dev server |
+| **Tailwind CSS v4** | Modern dark-mode styling, glassmorphism, glowing badges, and custom scrollbars |
+| **Zustand** | Lightweight global state management (Auth, Movies, Recommendations, Communities, Search, Theme) |
+| **TanStack Query v5** | API query caching, data fetching, and sync |
+| **Axios** | HTTP client with automatic JWT bearer injection interceptors and offline mock fallbacks |
+| **React Router v7** | Client-side routing with protected route guards |
+| **Framer Motion** | Micro-animations, page transitions, modal scale effects, and toast notifications |
+| **Recharts** | Interactive BI executive dashboard graphs (Area charts, Bar charts, Donut distribution) |
+| **Vitest & React Testing Library** | Unit & component testing for state stores, UI cards, and API service layers |
+
+---
+
+### 📁 Frontend Directory Architecture
+
+```text
+frontend/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── analytics/        # Recharts interactive graphs & KPI cards
+│   │   ├── auth/             # Login & Register forms
+│   │   ├── community/        # Community hubs & membership cards
+│   │   ├── layout/           # Navbar, Sidebar, Footer, MainLayout
+│   │   ├── movie/            # MovieCard, MovieGrid, ReviewModal, RatingModal
+│   │   ├── profile/          # User profile statistics & social graph cards
+│   │   ├── recommendation/   # AI-driven recommendation cards with reason tags
+│   │   ├── search/           # Multi-entity universal search results tabs
+│   │   ├── shared/           # ErrorBoundary, LoadingSkeleton, ToastNotification
+│   │   └── ui/               # Reusable primitives (Button, Input, Card, Badge, Avatar, Modal, Tabs, Skeleton)
+│   ├── hooks/                # Custom React hooks
+│   ├── pages/
+│   │   ├── ActorDetails/     # Actor profile & filmography
+│   │   ├── Analytics/        # Executive BI analytics dashboard
+│   │   ├── Communities/      # Community hubs & creation modal
+│   │   ├── Dashboard/        # Personalized user dashboard feed
+│   │   ├── DirectorDetails/  # Director profile & catalog
+│   │   ├── ForgotPassword/   # Password recovery request
+│   │   ├── Home/             # Netflix-inspired landing page
+│   │   ├── Login/            # JWT login page
+│   │   ├── MovieDetails/     # Full movie details, reviews, watchlist, ratings
+│   │   ├── Movies/           # Catalog grid, genre filters, and sorting
+│   │   ├── NotFound/         # 404 page
+│   │   ├── Profile/          # User profile, friends list, watch activity
+│   │   ├── Recommendations/  # Movies, People, and Communities recommendations
+│   │   ├── Register/         # Account creation page
+│   │   ├── ResetPassword/    # New password reset form
+│   │   ├── Search/           # Live universal cross-entity search
+│   │   └── Settings/         # Profile editing, theme toggles, notification settings
+│   ├── routes/
+│   │   ├── AppRoutes.tsx     # Router configuration
+│   │   └── ProtectedRoute.tsx# JWT authentication route guard
+│   ├── services/             # Axios API service modules & fallback mock engines
+│   ├── store/                # Zustand global stores
+│   ├── styles/               # Tailwind CSS v4 & custom design tokens
+│   ├── tests/                # Vitest & React Testing Library suites
+│   ├── types/                # TypeScript interface declarations
+│   ├── utils/                # Utility helpers (cn class merge, local storage)
+│   ├── App.tsx               # App root with QueryClientProvider & ErrorBoundary
+│   └── main.tsx              # DOM root mount
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
+```
+
+---
+
+### 🚀 Running the Frontend
+
+#### 1. Install Dependencies
+```bash
+cd frontend
+npm install
+```
+
+#### 2. Start Development Server
+```bash
+npm run dev
+```
+Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+#### 3. Run Test Suite
+```bash
+npx vitest run
+```
+
+#### 4. Build Production Bundle
+```bash
+npm run build
+```
+

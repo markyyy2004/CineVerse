@@ -1,0 +1,131 @@
+import { create } from 'zustand';
+import { Movie, WatchlistItem, Review } from '../types';
+import { movieService } from '../services/movieService';
+
+interface MovieState {
+  movies: Movie[];
+  trendingMovies: Movie[];
+  popularMovies: Movie[];
+  selectedMovie: Movie | null;
+  watchlist: WatchlistItem[];
+  reviews: Review[];
+  isLoading: boolean;
+  selectedGenre: string;
+  sortBy: string;
+  error: string | null;
+
+  fetchMovies: (genre?: string, sort?: string) => Promise<void>;
+  fetchTrending: () => Promise<void>;
+  fetchMovieById: (id: string) => Promise<void>;
+  fetchWatchlist: (userId: string) => Promise<void>;
+  toggleWatchlist: (userId: string, movieId: string) => Promise<boolean>;
+  addReview: (payload: { user_id: string; movie_id: string; review_text: string; rating?: number }) => Promise<boolean>;
+  setGenreFilter: (genre: string) => void;
+  setSortBy: (sort: string) => void;
+}
+
+export const useMovieStore = create<MovieState>((set, get) => ({
+  movies: [],
+  trendingMovies: [],
+  popularMovies: [],
+  selectedMovie: null,
+  watchlist: [],
+  reviews: [],
+  isLoading: false,
+  selectedGenre: 'All',
+  sortBy: 'rating',
+  error: null,
+
+  fetchMovies: async (genre, sort) => {
+    set({ isLoading: true, error: null });
+    try {
+      const g = genre ?? get().selectedGenre;
+      const s = sort ?? get().sortBy;
+      const res = await movieService.getMovies({ genre: g, sort: s });
+      if (res.status === 'success') {
+        set({ movies: res.data, isLoading: false });
+      }
+    } catch (err: any) {
+      set({ isLoading: false, error: err?.message || 'Failed to fetch movies' });
+    }
+  },
+
+  fetchTrending: async () => {
+    try {
+      const res = await movieService.getTrendingMovies(8);
+      if (res.status === 'success') {
+        set({ trendingMovies: res.data });
+      }
+    } catch (err: any) {
+      console.error(err);
+    }
+  },
+
+  fetchMovieById: async (id: string) => {
+    set({ isLoading: true, error: null });
+    try {
+      const movieRes = await movieService.getMovieById(id);
+      const reviewsRes = await movieService.getMovieReviews(id);
+      set({
+        selectedMovie: movieRes.data,
+        reviews: reviewsRes.data || [],
+        isLoading: false,
+      });
+    } catch (err: any) {
+      set({ isLoading: false, error: err?.message || 'Movie not found' });
+    }
+  },
+
+  fetchWatchlist: async (userId: string) => {
+    try {
+      const res = await movieService.getUserWatchlist(userId);
+      if (res.status === 'success') {
+        set({ watchlist: res.data });
+      }
+    } catch (err: any) {
+      console.error(err);
+    }
+  },
+
+  toggleWatchlist: async (userId: string, movieId: string) => {
+    const list = get().watchlist;
+    const exists = list.some((w) => w.movie_id === movieId);
+    try {
+      if (exists) {
+        await movieService.removeFromWatchlist({ user_id: userId, movie_id: movieId });
+        set({ watchlist: list.filter((w) => w.movie_id !== movieId) });
+      } else {
+        const res = await movieService.addToWatchlist({ user_id: userId, movie_id: movieId });
+        if (res.data) {
+          set({ watchlist: [...list, res.data] });
+        }
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  },
+
+  addReview: async (payload) => {
+    try {
+      const res = await movieService.createReview(payload);
+      if (res.status === 'success' && res.data) {
+        set({ reviews: [res.data, ...get().reviews] });
+        return true;
+      }
+      return false;
+    } catch {
+      return false;
+    }
+  },
+
+  setGenreFilter: (genre: string) => {
+    set({ selectedGenre: genre });
+    get().fetchMovies(genre, get().sortBy);
+  },
+
+  setSortBy: (sort: string) => {
+    set({ sortBy: sort });
+    get().fetchMovies(get().selectedGenre, sort);
+  },
+}));
