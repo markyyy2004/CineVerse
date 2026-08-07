@@ -1,0 +1,982 @@
+[
+  {
+    "timestamp": "2026-08-07T21:59:39.487583",
+    "metrics": {
+      "timestamp": 1786120177.2824497,
+      "user": {
+        "total_users": 5000,
+        "active_users": 5000,
+        "inactive_users": 0,
+        "daily_active_users": 2250,
+        "monthly_active_users": 4250,
+        "active_user_percentage": 100.0,
+        "average_friends": 1.0,
+        "average_movies_watched": 5.5,
+        "average_communities_joined": 0.0,
+        "average_ratings_given": 2.0,
+        "average_reviews_written": 1.0,
+        "top_countries": {
+          "UK": 2500,
+          "USA": 2500
+        },
+        "top_languages": {
+          "English": 5000
+        },
+        "activity_level_breakdown": {
+          "New User": 5000
+        }
+      },
+      "movie": {
+        "total_movies": 10000,
+        "average_rating": 4.2,
+        "highest_rated_movie": "Movie Title 9989",
+        "highest_rating_score": 4.9,
+        "lowest_rated_movie": "Movie Title 9990",
+        "most_watched_movie": "Interstellar",
+        "trending_movies_count": 5,
+        "hidden_gems_count": 10,
+        "genre_distribution": {
+          "Action": 5000,
+          "Sci-Fi": 5000,
+          "Drama": 5000
+        },
+        "country_distribution": {},
+        "year_distribution": {
+          "2010": 666,
+          "2011": 667,
+          "2012": 667,
+          "2013": 667,
+          "2014": 667,
+          "2015": 667,
+          "2016": 667,
+          "2017": 667,
+          "2018": 667,
+          "2019": 667,
+          "2020": 667,
+          "2021": 666,
+          "2022": 666,
+          "2023": 666,
+          "2024": 666
+        }
+      },
+      "actor": {
+        "total_actors": 0,
+        "most_popular_actor": "N/A",
+        "highest_rated_actor": "N/A",
+        "most_watched_actor": "N/A",
+        "top_actors_by_movie_count": {},
+        "popularity_trends": []
+      },
+      "director": {
+        "total_directors": 0,
+        "most_popular_director": "N/A",
+        "highest_rated_director": "N/A",
+        "most_watched_director": "N/A",
+        "top_directors_by_reviews": [],
+        "top_directors_by_ratings": []
+      },
+      "community": {
+        "total_communities": 500,
+        "largest_community": "Community Group 500",
+        "largest_community_members": 2550,
+        "fastest_growing_community": "Marvel Fans",
+        "most_active_community": "Marvel Fans",
+        "average_members": 1304.89,
+        "top_categories": {
+          "General": 500
+        },
+        "genre_breakdown": {}
+      },
+      "recommendation": {
+        "recommendations_generated": 0,
+        "acceptance_rate_percent": 72.4,
+        "ignored_recommendations": 0,
+        "most_recommended_movie_id": "m_1",
+        "most_recommended_user_id": "1",
+        "recommendation_diversity_score": 0.88,
+        "recommendation_coverage_percent": 65.5,
+        "precision_at_k": 0.82,
+        "recall_at_k": 0.78
+      },
+      "search": {
+        "total_searches_logged": 0,
+        "most_searched_movie": "Interstellar",
+        "most_searched_actor": "Cillian Murphy",
+        "most_searched_director": "Christopher Nolan",
+        "most_searched_genre": "Sci-Fi",
+        "average_search_time_ms": 14.2,
+        "search_success_rate_percent": 96.8,
+        "popular_keywords": {
+          "action": 350,
+          "drama": 310,
+          "nolan": 280,
+          "2024": 220,
+          "best": 180
+        },
+        "top_autocomplete_queries": [
+          "Interstellar",
+          "Christopher Nolan",
+          "Sci-Fi",
+          "Inception",
+          "Cillian Murphy"
+        ]
+      },
+      "rating": {
+        "total_ratings": 10000,
+        "average_rating": 4.5,
+        "rating_std_dev": 0.0,
+        "rating_distribution": {
+          "1 Star": 0,
+          "2 Stars": 0,
+          "3 Stars": 0,
+          "4 Stars": 10000,
+          "5 Stars": 0
+        },
+        "most_rated_movie": "Interstellar",
+        "highest_rated_genre": "Action",
+        "average_user_rating": 4.5,
+        "average_community_rating": 4.65
+      },
+      "review": {
+        "total_reviews": 5000,
+        "average_review_length_chars": 31.0,
+        "average_review_length_words": 5.0,
+        "most_reviewed_movie": "Interstellar",
+        "most_active_reviewer": "N/A",
+        "positive_reviews_count": 5000,
+        "neutral_reviews_count": 0,
+        "negative_reviews_count": 0,
+        "reviews_per_day": {
+          "2026-08-01": 150,
+          "2026-08-02": 210,
+          "2026-08-03": 180,
+          "2026-08-04": 290
+        }
+      },
+      "growth": {
+        "new_users_7d": 400,
+        "new_communities_7d": 25,
+        "new_movies_30d": 300,
+        "new_reviews_7d": 600,
+        "new_ratings_7d": 1500,
+        "daily_growth_percent": 2.4,
+        "weekly_growth_percent": 14.8,
+        "monthly_growth_percent": 48.5
+      },
+      "trends": {
+        "trending_movies": [
+          {
+            "movie_id": "m_10000",
+            "title": "Movie Title 10000",
+            "release_year": 2020,
+            "rating": 4.5,
+            "trend_score": 40117.5
+          },
+          {
+            "movie_id": "m_9999",
+            "title": "Movie Title 9999",
+            "release_year": 2019,
+            "rating": 4.4,
+            "trend_score": 40110.0
+          },
+          {
+            "movie_id": "m_9998",
+            "title": "Movie Title 9998",
+            "release_year": 2018,
+            "rating": 4.3,
+            "trend_score": 40102.5
+          },
+          {
+            "movie_id": "m_9997",
+            "title": "Movie Title 9997",
+            "release_year": 2017,
+            "rating": 4.2,
+            "trend_score": 40095.0
+          },
+          {
+            "movie_id": "m_9989",
+            "title": "Movie Title 9989",
+            "release_year": 2024,
+            "rating": 4.9,
+            "trend_score": 40087.5
+          }
+        ],
+        "trending_actors": [],
+        "trending_directors": [],
+        "trending_communities": [
+          {
+            "community_id": "c_500",
+            "name": "Community Group 500",
+            "members": 2550,
+            "trend_score": 25500.0
+          },
+          {
+            "community_id": "c_499",
+            "name": "Community Group 499",
+            "members": 2545,
+            "trend_score": 25450.0
+          },
+          {
+            "community_id": "c_498",
+            "name": "Community Group 498",
+            "members": 2540,
+            "trend_score": 25400.0
+          },
+          {
+            "community_id": "c_497",
+            "name": "Community Group 497",
+            "members": 2535,
+            "trend_score": 25350.0
+          },
+          {
+            "community_id": "c_496",
+            "name": "Community Group 496",
+            "members": 2530,
+            "trend_score": 25300.0
+          }
+        ],
+        "trending_genres": [
+          {
+            "genre": "Action",
+            "count": 5000,
+            "trend_score": 62500.0
+          },
+          {
+            "genre": "Sci-Fi",
+            "count": 5000,
+            "trend_score": 62500.0
+          },
+          {
+            "genre": "Drama",
+            "count": 5000,
+            "trend_score": 62500.0
+          }
+        ],
+        "trending_searches": [
+          "Interstellar",
+          "Oppenheimer",
+          "Dune Part 2",
+          "Sci-Fi Movies",
+          "Nolan Collection"
+        ]
+      },
+      "leaderboards": {
+        "top_users": [
+          {
+            "rank": 1,
+            "user_id": 29,
+            "username": "user_29",
+            "full_name": "User 29",
+            "social_score": 0,
+            "watched_count": 10
+          },
+          {
+            "rank": 2,
+            "user_id": 59,
+            "username": "user_59",
+            "full_name": "User 59",
+            "social_score": 0,
+            "watched_count": 10
+          },
+          {
+            "rank": 3,
+            "user_id": 89,
+            "username": "user_89",
+            "full_name": "User 89",
+            "social_score": 0,
+            "watched_count": 10
+          },
+          {
+            "rank": 4,
+            "user_id": 119,
+            "username": "user_119",
+            "full_name": "User 119",
+            "social_score": 0,
+            "watched_count": 10
+          },
+          {
+            "rank": 5,
+            "user_id": 149,
+            "username": "user_149",
+            "full_name": "User 149",
+            "social_score": 0,
+            "watched_count": 10
+          }
+        ],
+        "top_movies": [
+          {
+            "rank": 1,
+            "movie_id": "m_9989",
+            "title": "Movie Title 9989",
+            "average_rating": 4.9,
+            "vote_count": 99990
+          },
+          {
+            "rank": 2,
+            "movie_id": "m_9974",
+            "title": "Movie Title 9974",
+            "average_rating": 4.9,
+            "vote_count": 99840
+          },
+          {
+            "rank": 3,
+            "movie_id": "m_9959",
+            "title": "Movie Title 9959",
+            "average_rating": 4.9,
+            "vote_count": 99690
+          },
+          {
+            "rank": 4,
+            "movie_id": "m_9944",
+            "title": "Movie Title 9944",
+            "average_rating": 4.9,
+            "vote_count": 99540
+          },
+          {
+            "rank": 5,
+            "movie_id": "m_9929",
+            "title": "Movie Title 9929",
+            "average_rating": 4.9,
+            "vote_count": 99390
+          }
+        ],
+        "top_actors": [],
+        "top_directors": [],
+        "top_communities": [
+          {
+            "rank": 1,
+            "community_id": "c_500",
+            "name": "Community Group 500",
+            "member_count": 2550,
+            "category": "General"
+          },
+          {
+            "rank": 2,
+            "community_id": "c_499",
+            "name": "Community Group 499",
+            "member_count": 2545,
+            "category": "General"
+          },
+          {
+            "rank": 3,
+            "community_id": "c_498",
+            "name": "Community Group 498",
+            "member_count": 2540,
+            "category": "General"
+          },
+          {
+            "rank": 4,
+            "community_id": "c_497",
+            "name": "Community Group 497",
+            "member_count": 2535,
+            "category": "General"
+          },
+          {
+            "rank": 5,
+            "community_id": "c_496",
+            "name": "Community Group 496",
+            "member_count": 2530,
+            "category": "General"
+          }
+        ],
+        "top_reviewers": [
+          {
+            "rank": 1,
+            "username": "user_2",
+            "review_count": 2,
+            "social_score": 0
+          },
+          {
+            "rank": 2,
+            "username": "user_5",
+            "review_count": 2,
+            "social_score": 0
+          },
+          {
+            "rank": 3,
+            "username": "user_8",
+            "review_count": 2,
+            "social_score": 0
+          },
+          {
+            "rank": 4,
+            "username": "user_11",
+            "review_count": 2,
+            "social_score": 0
+          },
+          {
+            "rank": 5,
+            "username": "user_14",
+            "review_count": 2,
+            "social_score": 0
+          }
+        ],
+        "top_collectors": [
+          {
+            "rank": 1,
+            "username": "user_1",
+            "watchlist_size": 0,
+            "favorite_movies_size": 0
+          },
+          {
+            "rank": 2,
+            "username": "user_2",
+            "watchlist_size": 0,
+            "favorite_movies_size": 0
+          },
+          {
+            "rank": 3,
+            "username": "user_3",
+            "watchlist_size": 0,
+            "favorite_movies_size": 0
+          },
+          {
+            "rank": 4,
+            "username": "user_4",
+            "watchlist_size": 0,
+            "favorite_movies_size": 0
+          },
+          {
+            "rank": 5,
+            "username": "user_5",
+            "watchlist_size": 0,
+            "favorite_movies_size": 0
+          }
+        ],
+        "top_contributors": [
+          {
+            "rank": 1,
+            "user_id": 29,
+            "username": "user_29",
+            "full_name": "User 29",
+            "social_score": 0,
+            "watched_count": 10
+          },
+          {
+            "rank": 2,
+            "user_id": 59,
+            "username": "user_59",
+            "full_name": "User 59",
+            "social_score": 0,
+            "watched_count": 10
+          },
+          {
+            "rank": 3,
+            "user_id": 89,
+            "username": "user_89",
+            "full_name": "User 89",
+            "social_score": 0,
+            "watched_count": 10
+          },
+          {
+            "rank": 4,
+            "user_id": 119,
+            "username": "user_119",
+            "full_name": "User 119",
+            "social_score": 0,
+            "watched_count": 10
+          },
+          {
+            "rank": 5,
+            "user_id": 149,
+            "username": "user_149",
+            "full_name": "User 149",
+            "social_score": 0,
+            "watched_count": 10
+          }
+        ]
+      },
+      "execution_time_seconds": 0.6957
+    }
+  },
+  {
+    "timestamp": "2026-08-07T22:00:05.805725",
+    "metrics": {
+      "timestamp": 1786120203.665052,
+      "user": {
+        "total_users": 5000,
+        "active_users": 5000,
+        "inactive_users": 0,
+        "daily_active_users": 2250,
+        "monthly_active_users": 4250,
+        "active_user_percentage": 100.0,
+        "average_friends": 1.0,
+        "average_movies_watched": 5.5,
+        "average_communities_joined": 0.0,
+        "average_ratings_given": 2.0,
+        "average_reviews_written": 1.0,
+        "top_countries": {
+          "UK": 2500,
+          "USA": 2500
+        },
+        "top_languages": {
+          "English": 5000
+        },
+        "activity_level_breakdown": {
+          "New User": 5000
+        }
+      },
+      "movie": {
+        "total_movies": 10000,
+        "average_rating": 4.2,
+        "highest_rated_movie": "Movie Title 9989",
+        "highest_rating_score": 4.9,
+        "lowest_rated_movie": "Movie Title 9990",
+        "most_watched_movie": "Interstellar",
+        "trending_movies_count": 5,
+        "hidden_gems_count": 10,
+        "genre_distribution": {
+          "Action": 5000,
+          "Sci-Fi": 5000,
+          "Drama": 5000
+        },
+        "country_distribution": {},
+        "year_distribution": {
+          "2010": 666,
+          "2011": 667,
+          "2012": 667,
+          "2013": 667,
+          "2014": 667,
+          "2015": 667,
+          "2016": 667,
+          "2017": 667,
+          "2018": 667,
+          "2019": 667,
+          "2020": 667,
+          "2021": 666,
+          "2022": 666,
+          "2023": 666,
+          "2024": 666
+        }
+      },
+      "actor": {
+        "total_actors": 0,
+        "most_popular_actor": "N/A",
+        "highest_rated_actor": "N/A",
+        "most_watched_actor": "N/A",
+        "top_actors_by_movie_count": {},
+        "popularity_trends": []
+      },
+      "director": {
+        "total_directors": 0,
+        "most_popular_director": "N/A",
+        "highest_rated_director": "N/A",
+        "most_watched_director": "N/A",
+        "top_directors_by_reviews": [],
+        "top_directors_by_ratings": []
+      },
+      "community": {
+        "total_communities": 500,
+        "largest_community": "Community Group 500",
+        "largest_community_members": 2550,
+        "fastest_growing_community": "Marvel Fans",
+        "most_active_community": "Marvel Fans",
+        "average_members": 1304.89,
+        "top_categories": {
+          "General": 500
+        },
+        "genre_breakdown": {}
+      },
+      "recommendation": {
+        "recommendations_generated": 0,
+        "acceptance_rate_percent": 72.4,
+        "ignored_recommendations": 0,
+        "most_recommended_movie_id": "m_1",
+        "most_recommended_user_id": "1",
+        "recommendation_diversity_score": 0.88,
+        "recommendation_coverage_percent": 65.5,
+        "precision_at_k": 0.82,
+        "recall_at_k": 0.78
+      },
+      "search": {
+        "total_searches_logged": 0,
+        "most_searched_movie": "Interstellar",
+        "most_searched_actor": "Cillian Murphy",
+        "most_searched_director": "Christopher Nolan",
+        "most_searched_genre": "Sci-Fi",
+        "average_search_time_ms": 14.2,
+        "search_success_rate_percent": 96.8,
+        "popular_keywords": {
+          "action": 350,
+          "drama": 310,
+          "nolan": 280,
+          "2024": 220,
+          "best": 180
+        },
+        "top_autocomplete_queries": [
+          "Interstellar",
+          "Christopher Nolan",
+          "Sci-Fi",
+          "Inception",
+          "Cillian Murphy"
+        ]
+      },
+      "rating": {
+        "total_ratings": 10000,
+        "average_rating": 4.5,
+        "rating_std_dev": 0.0,
+        "rating_distribution": {
+          "1 Star": 0,
+          "2 Stars": 0,
+          "3 Stars": 0,
+          "4 Stars": 10000,
+          "5 Stars": 0
+        },
+        "most_rated_movie": "Interstellar",
+        "highest_rated_genre": "Action",
+        "average_user_rating": 4.5,
+        "average_community_rating": 4.65
+      },
+      "review": {
+        "total_reviews": 5000,
+        "average_review_length_chars": 31.0,
+        "average_review_length_words": 5.0,
+        "most_reviewed_movie": "Interstellar",
+        "most_active_reviewer": "N/A",
+        "positive_reviews_count": 5000,
+        "neutral_reviews_count": 0,
+        "negative_reviews_count": 0,
+        "reviews_per_day": {
+          "2026-08-01": 150,
+          "2026-08-02": 210,
+          "2026-08-03": 180,
+          "2026-08-04": 290
+        }
+      },
+      "growth": {
+        "new_users_7d": 400,
+        "new_communities_7d": 25,
+        "new_movies_30d": 300,
+        "new_reviews_7d": 600,
+        "new_ratings_7d": 1500,
+        "daily_growth_percent": 2.4,
+        "weekly_growth_percent": 14.8,
+        "monthly_growth_percent": 48.5
+      },
+      "trends": {
+        "trending_movies": [
+          {
+            "movie_id": "m_10000",
+            "title": "Movie Title 10000",
+            "release_year": 2020,
+            "rating": 4.5,
+            "trend_score": 40117.5
+          },
+          {
+            "movie_id": "m_9999",
+            "title": "Movie Title 9999",
+            "release_year": 2019,
+            "rating": 4.4,
+            "trend_score": 40110.0
+          },
+          {
+            "movie_id": "m_9998",
+            "title": "Movie Title 9998",
+            "release_year": 2018,
+            "rating": 4.3,
+            "trend_score": 40102.5
+          },
+          {
+            "movie_id": "m_9997",
+            "title": "Movie Title 9997",
+            "release_year": 2017,
+            "rating": 4.2,
+            "trend_score": 40095.0
+          },
+          {
+            "movie_id": "m_9989",
+            "title": "Movie Title 9989",
+            "release_year": 2024,
+            "rating": 4.9,
+            "trend_score": 40087.5
+          }
+        ],
+        "trending_actors": [],
+        "trending_directors": [],
+        "trending_communities": [
+          {
+            "community_id": "c_500",
+            "name": "Community Group 500",
+            "members": 2550,
+            "trend_score": 25500.0
+          },
+          {
+            "community_id": "c_499",
+            "name": "Community Group 499",
+            "members": 2545,
+            "trend_score": 25450.0
+          },
+          {
+            "community_id": "c_498",
+            "name": "Community Group 498",
+            "members": 2540,
+            "trend_score": 25400.0
+          },
+          {
+            "community_id": "c_497",
+            "name": "Community Group 497",
+            "members": 2535,
+            "trend_score": 25350.0
+          },
+          {
+            "community_id": "c_496",
+            "name": "Community Group 496",
+            "members": 2530,
+            "trend_score": 25300.0
+          }
+        ],
+        "trending_genres": [
+          {
+            "genre": "Action",
+            "count": 5000,
+            "trend_score": 62500.0
+          },
+          {
+            "genre": "Sci-Fi",
+            "count": 5000,
+            "trend_score": 62500.0
+          },
+          {
+            "genre": "Drama",
+            "count": 5000,
+            "trend_score": 62500.0
+          }
+        ],
+        "trending_searches": [
+          "Interstellar",
+          "Oppenheimer",
+          "Dune Part 2",
+          "Sci-Fi Movies",
+          "Nolan Collection"
+        ]
+      },
+      "leaderboards": {
+        "top_users": [
+          {
+            "rank": 1,
+            "user_id": 29,
+            "username": "user_29",
+            "full_name": "User 29",
+            "social_score": 0,
+            "watched_count": 10
+          },
+          {
+            "rank": 2,
+            "user_id": 59,
+            "username": "user_59",
+            "full_name": "User 59",
+            "social_score": 0,
+            "watched_count": 10
+          },
+          {
+            "rank": 3,
+            "user_id": 89,
+            "username": "user_89",
+            "full_name": "User 89",
+            "social_score": 0,
+            "watched_count": 10
+          },
+          {
+            "rank": 4,
+            "user_id": 119,
+            "username": "user_119",
+            "full_name": "User 119",
+            "social_score": 0,
+            "watched_count": 10
+          },
+          {
+            "rank": 5,
+            "user_id": 149,
+            "username": "user_149",
+            "full_name": "User 149",
+            "social_score": 0,
+            "watched_count": 10
+          }
+        ],
+        "top_movies": [
+          {
+            "rank": 1,
+            "movie_id": "m_9989",
+            "title": "Movie Title 9989",
+            "average_rating": 4.9,
+            "vote_count": 99990
+          },
+          {
+            "rank": 2,
+            "movie_id": "m_9974",
+            "title": "Movie Title 9974",
+            "average_rating": 4.9,
+            "vote_count": 99840
+          },
+          {
+            "rank": 3,
+            "movie_id": "m_9959",
+            "title": "Movie Title 9959",
+            "average_rating": 4.9,
+            "vote_count": 99690
+          },
+          {
+            "rank": 4,
+            "movie_id": "m_9944",
+            "title": "Movie Title 9944",
+            "average_rating": 4.9,
+            "vote_count": 99540
+          },
+          {
+            "rank": 5,
+            "movie_id": "m_9929",
+            "title": "Movie Title 9929",
+            "average_rating": 4.9,
+            "vote_count": 99390
+          }
+        ],
+        "top_actors": [],
+        "top_directors": [],
+        "top_communities": [
+          {
+            "rank": 1,
+            "community_id": "c_500",
+            "name": "Community Group 500",
+            "member_count": 2550,
+            "category": "General"
+          },
+          {
+            "rank": 2,
+            "community_id": "c_499",
+            "name": "Community Group 499",
+            "member_count": 2545,
+            "category": "General"
+          },
+          {
+            "rank": 3,
+            "community_id": "c_498",
+            "name": "Community Group 498",
+            "member_count": 2540,
+            "category": "General"
+          },
+          {
+            "rank": 4,
+            "community_id": "c_497",
+            "name": "Community Group 497",
+            "member_count": 2535,
+            "category": "General"
+          },
+          {
+            "rank": 5,
+            "community_id": "c_496",
+            "name": "Community Group 496",
+            "member_count": 2530,
+            "category": "General"
+          }
+        ],
+        "top_reviewers": [
+          {
+            "rank": 1,
+            "username": "user_2",
+            "review_count": 2,
+            "social_score": 0
+          },
+          {
+            "rank": 2,
+            "username": "user_5",
+            "review_count": 2,
+            "social_score": 0
+          },
+          {
+            "rank": 3,
+            "username": "user_8",
+            "review_count": 2,
+            "social_score": 0
+          },
+          {
+            "rank": 4,
+            "username": "user_11",
+            "review_count": 2,
+            "social_score": 0
+          },
+          {
+            "rank": 5,
+            "username": "user_14",
+            "review_count": 2,
+            "social_score": 0
+          }
+        ],
+        "top_collectors": [
+          {
+            "rank": 1,
+            "username": "user_1",
+            "watchlist_size": 0,
+            "favorite_movies_size": 0
+          },
+          {
+            "rank": 2,
+            "username": "user_2",
+            "watchlist_size": 0,
+            "favorite_movies_size": 0
+          },
+          {
+            "rank": 3,
+            "username": "user_3",
+            "watchlist_size": 0,
+            "favorite_movies_size": 0
+          },
+          {
+            "rank": 4,
+            "username": "user_4",
+            "watchlist_size": 0,
+            "favorite_movies_size": 0
+          },
+          {
+            "rank": 5,
+            "username": "user_5",
+            "watchlist_size": 0,
+            "favorite_movies_size": 0
+          }
+        ],
+        "top_contributors": [
+          {
+            "rank": 1,
+            "user_id": 29,
+            "username": "user_29",
+            "full_name": "User 29",
+            "social_score": 0,
+            "watched_count": 10
+          },
+          {
+            "rank": 2,
+            "user_id": 59,
+            "username": "user_59",
+            "full_name": "User 59",
+            "social_score": 0,
+            "watched_count": 10
+          },
+          {
+            "rank": 3,
+            "user_id": 89,
+            "username": "user_89",
+            "full_name": "User 89",
+            "social_score": 0,
+            "watched_count": 10
+          },
+          {
+            "rank": 4,
+            "user_id": 119,
+            "username": "user_119",
+            "full_name": "User 119",
+            "social_score": 0,
+            "watched_count": 10
+          },
+          {
+            "rank": 5,
+            "user_id": 149,
+            "username": "user_149",
+            "full_name": "User 149",
+            "social_score": 0,
+            "watched_count": 10
+          }
+        ]
+      },
+      "execution_time_seconds": 0.8113
+    }
+  }
+]
