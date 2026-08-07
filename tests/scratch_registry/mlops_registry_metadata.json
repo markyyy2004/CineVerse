@@ -1,0 +1,28 @@
+{
+  "dummy_hybrid": [
+    {
+      "model_name": "dummy_hybrid",
+      "version": "v1.0.0",
+      "filename": "dummy_hybrid_v1.0.0.pkl",
+      "path": "tests\\scratch_registry\\dummy_hybrid_v1.0.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.85
+      },
+      "parameters": {},
+      "registered_at": "2026-08-08T03:09:51.948704"
+    },
+    {
+      "model_name": "dummy_hybrid",
+      "version": "v1.0.0",
+      "filename": "dummy_hybrid_v1.0.0.pkl",
+      "path": "tests\\scratch_registry\\dummy_hybrid_v1.0.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.85
+      },
+      "parameters": {},
+      "registered_at": "2026-08-08T03:10:09.562779"
+    }
+  ]
+}

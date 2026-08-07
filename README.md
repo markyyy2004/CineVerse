@@ -1114,5 +1114,76 @@ python evaluate.py
 python inference.py --user-id u1 --top-n 10 --model-type hybrid
 ```
 
+---
+
+## ⚙️ Phase 16: MLOps, Model Serving & AI Infrastructure
+
+Phase 16 transforms CineVerse into a production **AI Infrastructure & MLOps Platform** with automated feature pipelines, feature store, stage-gated model registry, hot-reloading model server, data drift detection, automated retraining, and REST API serving endpoints inspired by **Netflix ML Platform**, **Spotify ML Infrastructure**, and **Uber Michelangelo**.
+
+---
+
+### 🌐 MLOps Platform Architecture
+
+```text
+               React 19 Frontend
+                       │
+                       ▼
+               FastAPI REST API
+           (/api/v1/ml/predict, /train, /drift)
+                       │
+                       ▼
+               MLOps Model Server
+         (Zero-Downtime Hot Reloading)
+                       │
+         ┌─────────────┼─────────────┐
+         ▼             ▼             ▼
+   Feature Store  Model Registry  MLflow Tracking
+   (Online User   (Staging ->     (Params, Runs,
+    & Movie Feats) Production)    & Artifacts)
+         │             │             │
+         └─────────────┼─────────────┘
+                       ▼
+            Automated Retraining Pipeline
+            (Quality Gates & Auto-Rollback)
+                       │
+                       ▼
+           Data & Concept Drift Monitor
+           (Kolmogorov-Smirnov & PSI Tests)
+```
+
+---
+
+### 🛠️ Key MLOps Platform Components
+
+1. **Feature Store**: High-performance online/offline feature store managing reusable user feature vectors (activity score, watch frequency, rating mean/std) and movie feature vectors (popularity, rating average, vote count).
+2. **Model Registry & Versioning**: Version control (`v1.0.0`, `v1.1.0`) with lifecycle stages (`Experimental`, `Staging`, `Production`, `Archived`) and blue-green promotion.
+3. **MLflow Experiment Tracking**: Tracks hyperparameters, training duration, and evaluation metrics (`Precision@10`, `RMSE`, `NDCG@10`).
+4. **Online & Batch Model Serving**: High-throughput online inference server (<100ms SLA response) and nightly batch inference engine.
+5. **Data & Concept Drift Detection**: Statistical drift monitoring (Kolmogorov-Smirnov test) detecting user rating distribution shifts and triggering automated retraining signals.
+6. **Automated Retraining & Rollback**: Continuous training pipeline validating candidate models against quality gates (`Precision@10 >= 0.70`) before deployment, with emergency automated rollback.
+
+---
+
+### 🔌 MLOps REST API Endpoints
+
+* `POST /api/v1/ml/predict`: Real-time online ML recommendation predictions (<100ms response).
+* `POST /api/v1/ml/train`: Triggers automated background model retraining and quality validation.
+* `GET /api/v1/ml/models`: Returns registered model catalog, active production versions, and lifecycle stages.
+* `GET /api/v1/ml/metrics`: Returns MLOps operational SLAs, latency distribution (p95), error rates, and cache hit rates.
+* `GET /api/v1/ml/drift`: Generates real-time statistical data drift and concept shift report.
+
+---
+
+### ⚡ CLI Commands
+
+```bash
+# Execute Master MLOps Pipeline Cycle
+python -m src.mlops.pipeline
+
+# Execute MLOps Batch Inference Pipeline
+python -m src.mlops.batch_inference --top-n 20
+```
+
+
 
 

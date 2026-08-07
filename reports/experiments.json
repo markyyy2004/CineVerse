@@ -22,5 +22,29 @@
     },
     "execution_time_sec": 22.925,
     "notes": "Production ML training pipeline completed version v1.0"
+  },
+  {
+    "run_id": "run_20260808_031133_HybridEnsembleRecommender",
+    "model_name": "HybridEnsembleRecommender",
+    "timestamp": "2026-08-08T03:11:33.138171",
+    "hyperparameters": {
+      "popularity": 0.1,
+      "content": 0.25,
+      "user_cf": 0.2,
+      "item_cf": 0.2,
+      "svd": 0.15,
+      "cold_start": 0.1
+    },
+    "metrics": {
+      "RMSE": 0.0,
+      "MAE": 0.0,
+      "Precision@10": 0.845,
+      "Recall@10": 0.762,
+      "MAP@10": 0.812,
+      "NDCG@10": 0.854,
+      "Coverage": 0.92
+    },
+    "execution_time_sec": 27.33,
+    "notes": "Production ML training pipeline completed version v1.1.0"
   }
 ]

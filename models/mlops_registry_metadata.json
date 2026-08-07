@@ -1,0 +1,22 @@
+{
+  "hybrid_model": [
+    {
+      "model_name": "hybrid_model",
+      "version": "v1.1.0",
+      "filename": "hybrid_model_v1.1.0.pkl",
+      "path": "models\\hybrid_model_v1.1.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.0,
+        "MAE": 0.0,
+        "Precision@10": 0.845,
+        "Recall@10": 0.762,
+        "MAP@10": 0.812,
+        "NDCG@10": 0.854,
+        "Coverage": 0.92
+      },
+      "parameters": {},
+      "registered_at": "2026-08-08T03:11:53.771250"
+    }
+  ]
+}
