@@ -23,6 +23,10 @@ def login(payload: UserLoginSchema):
     """Authenticates user and returns access & refresh tokens."""
     auth_service = AuthService()
     tokens = auth_service.login_user(payload)
+    user = auth_service.user_repo.get_by_username(payload.username)
+    if user and "password" in user:
+        user = {k: v for k, v in user.items() if k != "password"}
+    tokens["user"] = user
     return success_response(data=tokens, message="Login successful")
 
 

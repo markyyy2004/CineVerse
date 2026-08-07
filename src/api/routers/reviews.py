@@ -37,8 +37,27 @@ def create_review(payload: ReviewCreateSchema):
 def get_movie_reviews(movie_id: str):
     """Retrieves reviews written for specified movie."""
     repo = ReviewRepository()
-    reviews = repo.get_reviews_for_movie(movie_id)
-    return success_response(data=reviews, message="Movie reviews retrieved")
+    sql = """
+        SELECT r.*, u.username as user_name, u.full_name, rat.score as rating
+        FROM reviews r
+        LEFT JOIN users u ON r.user_id = u.id
+        LEFT JOIN ratings rat ON r.user_id = rat.user_id AND r.movie_id = rat.movie_id
+        WHERE r.movie_id = ?
+        LIMIT 20;
+    """
+    reviews = repo.db.fetch_all(sql, (movie_id,))
+    if not reviews:
+        reviews = repo.get_reviews_for_movie(movie_id)
+    
+    formatted = []
+    for r in reviews:
+        item = dict(r)
+        item["user_name"] = item.get("full_name") or item.get("user_name") or "CineVerse Reviewer"
+        item["user_avatar"] = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80"
+        item["rating"] = float(item.get("rating") or 4.5)
+        formatted.append(item)
+        
+    return success_response(data=formatted, message="Movie reviews retrieved")
 
 
 @router.delete("/{review_id}", summary="Delete a review")
