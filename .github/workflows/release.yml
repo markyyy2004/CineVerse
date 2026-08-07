@@ -1,0 +1,58 @@
+name: CineVerse Release Pipeline
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  release:
+    name: Build & Create Tagged GitHub Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Build Release Bundle Tarball
+        run: |
+          mkdir -p release_dist
+          tar -czf release_dist/cineverse-${{ github.ref_name }}.tar.gz \
+            --exclude='.git' \
+            --exclude='node_modules' \
+            --exclude='__pycache__' \
+            --exclude='.pytest_cache' \
+            .
+
+      - name: Generate Release Notes & Changelog
+        id: release_notes
+        run: |
+          echo "## CineVerse Production Release ${{ github.ref_name }}" > RELEASE_NOTES.md
+          echo "" >> RELEASE_NOTES.md
+          echo "### Highlights" >> RELEASE_NOTES.md
+          echo "- Full-stack Dockerized container architecture with Nginx reverse proxy" >> RELEASE_NOTES.md
+          echo "- PostgreSQL & Redis production caching engine" >> RELEASE_NOTES.md
+          echo "- Integrated Prometheus telemetry and Grafana dashboards" >> RELEASE_NOTES.md
+          echo "- Continuous Integration & Deployment via GitHub Actions" >> RELEASE_NOTES.md
+          echo "" >> RELEASE_NOTES.md
+          echo "### Recent Commits" >> RELEASE_NOTES.md
+          git log $(git describe --tags --abbrev=0 HEAD^ 2>/dev/null || echo "")..HEAD --oneline | sed 's/^/* /' >> RELEASE_NOTES.md
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v1
+        with:
+          body_path: RELEASE_NOTES.md
+          files: release_dist/cineverse-${{ github.ref_name }}.tar.gz
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -59,13 +59,18 @@ class BackupManager:
         target_path = self.backup_dir / dump_name
 
         with self.db.connection_manager.get_connection() as conn:
-            with open(target_path, "w", encoding="utf-8") as f:
-                if hasattr(conn, "iterdump"):
-                    for line in conn.iterdump():
-                        f.write(f"{line}\n")
-                else:
-                    # Fallback schema export
-                    f.write("-- SQL Dump Backup\n")
+            orig_factory = getattr(conn, "row_factory", None)
+            conn.row_factory = None
+            try:
+                with open(target_path, "w", encoding="utf-8") as f:
+                    if hasattr(conn, "iterdump"):
+                        for line in conn.iterdump():
+                            f.write(f"{line}\n")
+                    else:
+                        # Fallback schema export
+                        f.write("-- SQL Dump Backup\n")
+            finally:
+                conn.row_factory = orig_factory
 
         logger.info(f"Database SQL script dump created: {target_path}")
         return target_path

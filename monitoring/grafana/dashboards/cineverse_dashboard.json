@@ -1,0 +1,59 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "title": "API Request Rate (req/sec)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "rate(cineverse_http_requests_total[1m])",
+          "legendFormat": "{{handler}}"
+        }
+      ]
+    },
+    {
+      "title": "Active DB Pool Connections",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "cineverse_db_connections_active"
+        }
+      ]
+    },
+    {
+      "title": "API Latency (p90 / p99)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 8 },
+      "targets": [
+        {
+          "expr": "cineverse_api_response_time_seconds{quantile='0.9'}",
+          "legendFormat": "p90"
+        },
+        {
+          "expr": "cineverse_api_response_time_seconds{quantile='0.99'}",
+          "legendFormat": "p99"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": ["cineverse", "production", "fastapi"],
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "title": "CineVerse Platform System Overview",
+  "uid": "cineverse-overview"
+}

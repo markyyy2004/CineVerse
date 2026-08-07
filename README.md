@@ -906,3 +906,140 @@ npx vitest run
 npm run build
 ```
 
+---
+
+## 🐳 Phase 14: DevOps, Docker, CI/CD & Cloud Deployment
+
+Phase 14 transforms CineVerse into a production-grade, deployable, scalable, and maintainable cloud application with automated container builds, reverse proxy routing, multi-environment Docker Compose orchestration, telemetry monitoring, and GitHub Actions CI/CD pipelines.
+
+---
+
+### 🚀 Quick Start with Single Command
+
+Anyone can clone the repository and run the complete full-stack CineVerse platform (Frontend + Backend + PostgreSQL + Redis + Nginx + Prometheus + Grafana) with a single command:
+
+```bash
+docker compose up --build -d
+```
+
+Access services:
+* **Frontend Application**: [http://localhost](http://localhost)
+* **Backend REST API & OpenAPI Docs**: [http://localhost/docs](http://localhost/docs)
+* **API Health Status**: [http://localhost/health](http://localhost/health)
+* **Prometheus Metrics**: [http://localhost:9090](http://localhost:9090)
+* **Grafana Monitoring Dashboards**: [http://localhost:3000](http://localhost:3000) (User: `admin`, Password: `cineverse_grafana_admin_2026`)
+
+---
+
+### 📁 DevOps & Deployment Architecture Structure
+
+```text
+CineVerse/
+├── docker/
+│   ├── backend.Dockerfile     # Multi-stage Python 3.10 production build
+│   ├── frontend.Dockerfile    # Multi-stage Node 20 & Nginx static server build
+│   ├── nginx.conf             # Production Nginx reverse proxy, caching & security headers
+│   ├── docker-compose.yml     # Multi-container orchestration (Local/Dev)
+│   ├── docker-compose.prod.yml# Production overrides, limits, logging & SSL mounts
+│   ├── .env.example           # Environment variables template
+│   ├── healthcheck.sh         # Container readiness health script
+│   └── wait-for-db.sh         # Database & Redis dependency wait script
+├── .github/
+│   └── workflows/
+│       ├── ci.yml             # Continuous Integration: Linting, Unit Tests & Docker build check
+│       ├── deploy.yml         # Continuous Deployment: GHCR Push & Cloud webhook deployment
+│       └── release.yml        # Release automation: Tagged tarball & GitHub release notes
+├── deployment/
+│   ├── aws/                   # AWS EC2 & ECS Fargate deployment guide & Task Defs
+│   ├── render/                # Render Blueprint (render.yaml) & guide
+│   ├── railway/               # Railway deployment config & guide
+│   ├── digitalocean/          # DigitalOcean App Platform spec & Droplet guide
+│   ├── nginx/                 # HTTPS SSL Nginx production config
+│   └── ssl/                   # Let's Encrypt Certbot setup & auto-renewal script
+└── monitoring/
+    ├── prometheus.yml         # Metrics scraping configuration
+    └── grafana/
+        ├── provisioning/      # Automated datasources & dashboard provider setup
+        └── dashboards/        # CineVerse system overview Grafana dashboard JSON
+```
+
+---
+
+### 🌐 System Architecture Topology
+
+```text
+                           Internet
+                              │
+                              ▼
+                     Cloudflare (Optional)
+                              │
+                              ▼
+                     Nginx Reverse Proxy
+                     (Port 80 / Port 443)
+                      /               \
+                     /                 \
+                    v                   v
+           React 19 Frontend      FastAPI Backend
+           (Static SPA Build)     (Python API Service)
+                                       │
+                         ┌─────────────┴─────────────┐
+                         ▼                           ▼
+                 PostgreSQL 15                 Redis 7
+              (Persistent Storage)       (Caching & Rate Limits)
+                         │                           │
+                         └─────────────┬─────────────┘
+                                       ▼
+                             Monitoring & Backups
+                         (Prometheus / Grafana / DB Backup)
+```
+
+---
+
+### ☁️ Cloud Deployment Options
+
+CineVerse provides pre-configured deployment manifests and guides for major cloud providers:
+
+1. **Render**: Automatically deploy managed Postgres, Redis, FastAPI backend, and React frontend using `deployment/render/render.yaml`.
+2. **Railway**: One-click deployment using `deployment/railway/railway.json`.
+3. **AWS EC2 / ECS Fargate**: Deploy containerized stack using `deployment/aws/aws-ecs-guide.md` and `dockerrun.aws.json`.
+4. **DigitalOcean App Platform / Droplet**: Import `deployment/digitalocean/app-spec.yaml` or run Docker Compose on a Droplet.
+
+---
+
+### 📊 Monitoring & Telemetry (Prometheus & Grafana)
+
+CineVerse exposes real-time telemetry metrics via `/api/v1/metrics`.
+- **Prometheus** scrapes metrics every 15 seconds.
+- **Grafana** automatically provisions datasources and pre-configures key dashboards tracking:
+  - API Request Throughput (req/sec) & Endpoint breakdown
+  - Active PostgreSQL connection pool state
+  - Latency distribution (p50, p90, p99)
+  - Memory & CPU resource utilization
+
+---
+
+### 💾 Backup & Disaster Recovery
+
+Run automated database backup and restore operations via CLI scripts:
+
+```bash
+# Create SQL Dump Backup
+python scripts/backup_db.py --type sql --output-dir backups
+
+# Restore Database from Backup
+python scripts/restore_db.py --backup-file backups/backup_2026_08_08.sql
+```
+
+---
+
+### 📋 Production Checklist
+
+- [x] Multi-stage Dockerfiles built for Backend and Frontend.
+- [x] Docker Compose configured with PostgreSQL, Redis, Nginx, Prometheus, and Grafana.
+- [x] Nginx configured with reverse proxy, static asset caching, Gzip compression, and rate limiting.
+- [x] GitHub Actions CI, CD, and Release workflows implemented.
+- [x] Health checks (`/health`, `/ready`, `/live`) implemented.
+- [x] Backup and restore scripts verified.
+- [x] All unit and integration tests passing.
+
+

@@ -1,0 +1,162 @@
+version: '3.8'
+
+services:
+  # -------------------------------------------------------------
+  # 1. PostgreSQL Database Service
+  # -------------------------------------------------------------
+  postgres:
+    image: postgres:15-alpine
+    container_name: cineverse-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cineverse_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cineverse_secure_password_2026}
+      POSTGRES_DB: ${POSTGRES_DB:-cineverse_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cineverse_user} -d ${POSTGRES_DB:-cineverse_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - cineverse-network
+
+  # -------------------------------------------------------------
+  # 2. Redis Cache Service
+  # -------------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: cineverse-redis
+    restart: unless-stopped
+    command: redis-server --save 60 1 --loglevel notice --requirepass ${REDIS_PASSWORD:-cineverse_redis_secret_2026}
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-cineverse_redis_secret_2026}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - cineverse-network
+
+  # -------------------------------------------------------------
+  # 3. FastAPI Backend Service
+  # -------------------------------------------------------------
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/backend.Dockerfile
+    container_name: cineverse-backend
+    restart: unless-stopped
+    environment:
+      - DB_TYPE=postgres
+      - POSTGRES_USER=${POSTGRES_USER:-cineverse_user}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-cineverse_secure_password_2026}
+      - POSTGRES_DB=${POSTGRES_DB:-cineverse_db}
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-cineverse_redis_secret_2026}
+      - CINEVERSE_SECRET_KEY=${SECRET_KEY:-cineverse_super_secret_jwt_key_2026_production}
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend_logs:/app/logs
+      - backend_data:/app/data
+      - backend_backups:/app/backups
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks:
+      - cineverse-network
+
+  # -------------------------------------------------------------
+  # 4. React Frontend & Nginx Static Web Server
+  # -------------------------------------------------------------
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/frontend.Dockerfile
+    container_name: cineverse-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost/"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+    networks:
+      - cineverse-network
+
+  # -------------------------------------------------------------
+  # 5. Prometheus Monitoring Service
+  # -------------------------------------------------------------
+  prometheus:
+    image: prom/prometheus:v2.50.1
+    container_name: cineverse-prometheus
+    restart: unless-stopped
+    volumes:
+      - ../monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - cineverse-network
+
+  # -------------------------------------------------------------
+  # 6. Grafana Dashboard Service
+  # -------------------------------------------------------------
+  grafana:
+    image: grafana/grafana:10.3.3
+    container_name: cineverse-grafana
+    restart: unless-stopped
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-cineverse_grafana_admin_2026}
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - ../monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ../monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+    networks:
+      - cineverse-network
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  backend_logs:
+    driver: local
+  backend_data:
+    driver: local
+  backend_backups:
+    driver: local
+  prometheus_data:
+    driver: local
+  grafana_data:
+    driver: local
+
+networks:
+  cineverse-network:
+    driver: bridge

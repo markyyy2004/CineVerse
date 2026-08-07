@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: 'CineVerse Telemetry Dashboards'
+    orgId: 1
+    folder: 'CineVerse'
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards

@@ -63,17 +63,22 @@ class ExportManager:
     def export_excel(self, data: Dict[str, Any], filename: str = "analytics_export.xlsx") -> Path:
         """Exports analytics data to Excel workbook with multiple sheets."""
         target_path = self.output_dir / filename
-        with pd.ExcelWriter(target_path, engine="openpyxl") as writer:
-            for section_name, content in data.items():
-                if isinstance(content, dict):
-                    df = pd.DataFrame(list(content.items()), columns=["Metric", "Value"])
-                elif isinstance(content, list):
-                    df = pd.DataFrame(content)
-                else:
-                    df = pd.DataFrame([{"Metric": section_name, "Value": str(content)}])
-                
-                sheet_title = section_name[:30]  # Excel sheet limit is 31 chars
-                df.to_excel(writer, sheet_name=sheet_title, index=False)
+        try:
+            with pd.ExcelWriter(target_path, engine="openpyxl") as writer:
+                for section_name, content in data.items():
+                    if isinstance(content, dict):
+                        df = pd.DataFrame(list(content.items()), columns=["Metric", "Value"])
+                    elif isinstance(content, list):
+                        df = pd.DataFrame(content)
+                    else:
+                        df = pd.DataFrame([{"Metric": section_name, "Value": str(content)}])
+                    
+                    sheet_title = str(section_name)[:30]  # Excel sheet limit is 31 chars
+                    df.to_excel(writer, sheet_name=sheet_title, index=False)
+        except (ImportError, ModuleNotFoundError):
+            # Fallback to CSV format if openpyxl engine is missing
+            fallback_path = target_path.with_suffix(".csv")
+            return self.export_csv(data, fallback_path.name)
 
         logger.info(f"Exported analytics data to Excel: {target_path}")
         return target_path
