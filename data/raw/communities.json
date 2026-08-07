@@ -1,5 +1,93 @@
 [
   {
+    "id": 511,
+    "name": "Movie Memes & Popcorn Club",
+    "description": "Pop culture movie memes, Barbenheimer, cinema reactions, and weekend binge recommendations.",
+    "category": "Interest",
+    "member_count": 112000,
+    "creator_id": 1
+  },
+  {
+    "id": 510,
+    "name": "Oscar & Awards Predictors",
+    "description": "Academy Awards predictions, Golden Globes, BAFTA, Cannes Film Festival reviews.",
+    "category": "Interest",
+    "member_count": 31200,
+    "creator_id": 1
+  },
+  {
+    "id": 509,
+    "name": "John Wick & Action Junkies",
+    "description": "High-octane choreography, John Wick Chapter 4, Fast & Furious, Mission Impossible.",
+    "category": "Genre",
+    "member_count": 45600,
+    "creator_id": 1
+  },
+  {
+    "id": 508,
+    "name": "Horror & Slashers Club",
+    "description": "The Conjuring Universe, IT, Smile, M3GAN, Scream, A24 psychological horror.",
+    "category": "Genre",
+    "member_count": 38400,
+    "creator_id": 1
+  },
+  {
+    "id": 507,
+    "name": "Anime & Ghibli Headquarters",
+    "description": "Makoto Shinkai films, Studio Ghibli, Demon Slayer, Jujutsu Kaisen 0, and anime OSTs.",
+    "category": "Genre",
+    "member_count": 91500,
+    "creator_id": 1
+  },
+  {
+    "id": 506,
+    "name": "Denis Villeneuve Society",
+    "description": "Visual storytelling, Arrival, Blade Runner 2049, Dune, and atmospheric cinema.",
+    "category": "Director",
+    "member_count": 41200,
+    "creator_id": 1
+  },
+  {
+    "id": 505,
+    "name": "Christopher Nolan Fan Club",
+    "description": "IMAX cinema, Oppenheimer, Interstellar, Inception, non-linear storytelling.",
+    "category": "Director",
+    "member_count": 79400,
+    "creator_id": 1
+  },
+  {
+    "id": 504,
+    "name": "Dune Arrakis Spice Guild",
+    "description": "Denis Villeneuve's Dune sci-fi masterpiece discussion, book lore, and Paul Atreides.",
+    "category": "Franchise",
+    "member_count": 48900,
+    "creator_id": 1
+  },
+  {
+    "id": 503,
+    "name": "DC Universe & Elseworlds",
+    "description": "James Gunn's DCU, Christopher Nolan's Dark Knight, and Matt Reeves' The Batman.",
+    "category": "Franchise",
+    "member_count": 52100,
+    "creator_id": 1
+  },
+  {
+    "id": 502,
+    "name": "Spider-Verse Alliance",
+    "description": "Home for Miles Morales, Peter Parker, Spider-Gwen, and Spider-Man 2099 fans.",
+    "category": "Franchise",
+    "member_count": 67300,
+    "creator_id": 1
+  },
+  {
+    "id": 501,
+    "name": "Marvel Universe Fandom",
+    "description": "Discussing MCU Phase 5 & 6, Multiverse theories, Avengers Secret Wars, and easter eggs.",
+    "category": "Franchise",
+    "member_count": 84200,
+    "creator_id": 1
+  },
+  {
     "id": 1,
     "name": "Classic Enthusiasts #1",
     "description": "A dedicated community for classic enthusiasts to discuss films, share reviews, and organize watch parties.",

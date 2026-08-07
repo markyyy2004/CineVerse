@@ -1,5 +1,592 @@
 [
   {
+    "id": 10017,
+    "title": "The Conjuring",
+    "release_year": 2013,
+    "genre_ids": [
+      1,
+      2,
+      3
+    ],
+    "director_id": 1,
+    "actor_ids": [],
+    "studio_id": 1,
+    "language_id": 1,
+    "country_id": 1,
+    "runtime": 112,
+    "imdb_rating": 7.5,
+    "box_office": 319500000,
+    "overview": "Paranormal investigators Ed and Lorraine Warren work to help a family terrorized by a dark presence in their farmhouse.",
+    "franchise": "The Conjuring Universe",
+    "saga": null,
+    "avengers_phase": null,
+    "timeline_order": null,
+    "composer": "Joseph Bishara",
+    "theme_song": "Family Theme",
+    "spotify_playlist": "https://open.spotify.com/album/conjuring_ost",
+    "youtube_trailer": "https://www.youtube.com/watch?v=k10ETZ41q5o",
+    "streaming_platforms": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": 10016,
+    "title": "The Super Mario Bros. Movie",
+    "release_year": 2023,
+    "genre_ids": [
+      1,
+      2,
+      3
+    ],
+    "director_id": 1,
+    "actor_ids": [
+      2019
+    ],
+    "studio_id": 1,
+    "language_id": 1,
+    "country_id": 1,
+    "runtime": 92,
+    "imdb_rating": 7.0,
+    "box_office": 1361992475,
+    "overview": "A Brooklyn plumber named Mario travels through the Mushroom Kingdom with princess Peach to find his brother Luigi.",
+    "franchise": "Gaming Adaptations",
+    "saga": null,
+    "avengers_phase": null,
+    "timeline_order": null,
+    "composer": "Brian Tyler & Koji Kondo",
+    "theme_song": "Peaches - Jack Black",
+    "spotify_playlist": "https://open.spotify.com/album/super_mario_ost",
+    "youtube_trailer": "https://www.youtube.com/watch?v=TnGl01FkMMU",
+    "streaming_platforms": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": 10015,
+    "title": "Demon Slayer: Mugen Train",
+    "release_year": 2020,
+    "genre_ids": [
+      1,
+      2,
+      3
+    ],
+    "director_id": 1,
+    "actor_ids": [],
+    "studio_id": 1,
+    "language_id": 1,
+    "country_id": 1,
+    "runtime": 117,
+    "imdb_rating": 8.2,
+    "box_office": 507127293,
+    "overview": "Tanjiro and the Demon Slayer Corps join Flame Hashira Rengoku to face a deadly demon aboard the Mugen Train.",
+    "franchise": "Demon Slayer",
+    "saga": null,
+    "avengers_phase": null,
+    "timeline_order": null,
+    "composer": "Yuki Kajiura & Go Shiina",
+    "theme_song": "Homura - LiSA",
+    "spotify_playlist": "https://open.spotify.com/album/mugen_train_ost",
+    "youtube_trailer": "https://www.youtube.com/watch?v=ATJYac_dORw",
+    "streaming_platforms": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": 10014,
+    "title": "Your Name (Kimi no Na wa)",
+    "release_year": 2016,
+    "genre_ids": [
+      1,
+      2,
+      3
+    ],
+    "director_id": 817,
+    "actor_ids": [],
+    "studio_id": 1,
+    "language_id": 1,
+    "country_id": 1,
+    "runtime": 106,
+    "imdb_rating": 8.4,
+    "box_office": 380140500,
+    "overview": "Two teenagers share a profound, magical connection upon discovering they are swapping bodies across space and time.",
+    "franchise": "Anime Masterpieces",
+    "saga": null,
+    "avengers_phase": null,
+    "timeline_order": null,
+    "composer": "RADWIMPS",
+    "theme_song": "Nandemonaiya - RADWIMPS",
+    "spotify_playlist": "https://open.spotify.com/album/your_name_ost",
+    "youtube_trailer": "https://www.youtube.com/watch?v=xU47nhruN-Q",
+    "streaming_platforms": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": 10013,
+    "title": "Top Gun: Maverick",
+    "release_year": 2022,
+    "genre_ids": [
+      1,
+      2,
+      3
+    ],
+    "director_id": 1,
+    "actor_ids": [
+      2010
+    ],
+    "studio_id": 1,
+    "language_id": 1,
+    "country_id": 1,
+    "runtime": 130,
+    "imdb_rating": 8.3,
+    "box_office": 1495696000,
+    "overview": "After thirty years, Maverick is still pushing the envelope as a top naval aviator, confronting the ghosts of his past.",
+    "franchise": "Top Gun",
+    "saga": null,
+    "avengers_phase": null,
+    "timeline_order": null,
+    "composer": "Hans Zimmer & Harold Faltermeyer",
+    "theme_song": "Hold My Hand - Lady Gaga",
+    "spotify_playlist": "https://open.spotify.com/album/top_gun_maverick",
+    "youtube_trailer": "https://www.youtube.com/watch?v=giXco2jaZ_4",
+    "streaming_platforms": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": 10012,
+    "title": "John Wick: Chapter 4",
+    "release_year": 2023,
+    "genre_ids": [
+      1,
+      2,
+      3
+    ],
+    "director_id": 1,
+    "actor_ids": [
+      2009
+    ],
+    "studio_id": 1,
+    "language_id": 1,
+    "country_id": 1,
+    "runtime": 169,
+    "imdb_rating": 7.7,
+    "box_office": 440100000,
+    "overview": "John Wick uncovers a path to defeating The High Table, but must face off against a new enemy with powerful global alliances.",
+    "franchise": "John Wick",
+    "saga": null,
+    "avengers_phase": null,
+    "timeline_order": null,
+    "composer": "Tyler Bates & Joel J. Richard",
+    "theme_song": "Got Me Looking Like This",
+    "spotify_playlist": "https://open.spotify.com/album/john_wick_4",
+    "youtube_trailer": "https://www.youtube.com/watch?v=qEVUtrk8_B4",
+    "streaming_platforms": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": 10011,
+    "title": "Barbie",
+    "release_year": 2023,
+    "genre_ids": [
+      1,
+      2,
+      3
+    ],
+    "director_id": 808,
+    "actor_ids": [
+      2015,
+      2007,
+      2016,
+      2021
+    ],
+    "studio_id": 1,
+    "language_id": 1,
+    "country_id": 1,
+    "runtime": 114,
+    "imdb_rating": 7.3,
+    "box_office": 1445638421,
+    "overview": "Barbie and Ken leave Barbieland to discover the joy and perils of living among humans in the real world.",
+    "franchise": "Pop Culture Icons",
+    "saga": null,
+    "avengers_phase": null,
+    "timeline_order": null,
+    "composer": "Mark Ronson & Andrew Wyatt",
+    "theme_song": "Dance The Night - Dua Lipa",
+    "spotify_playlist": "https://open.spotify.com/album/barbie_album",
+    "youtube_trailer": "https://www.youtube.com/watch?v=pBk4NYhWNMM",
+    "streaming_platforms": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": 10010,
+    "title": "Interstellar",
+    "release_year": 2014,
+    "genre_ids": [
+      1,
+      2,
+      3
+    ],
+    "director_id": 801,
+    "actor_ids": [
+      2013
+    ],
+    "studio_id": 1,
+    "language_id": 1,
+    "country_id": 1,
+    "runtime": 169,
+    "imdb_rating": 8.7,
+    "box_office": 773800000,
+    "overview": "When Earth becomes uninhabitable, a team of ex-pilots travels through a wormhole near Saturn in search of a new home.",
+    "franchise": "Nolan Sci-Fi",
+    "saga": null,
+    "avengers_phase": null,
+    "timeline_order": null,
+    "composer": "Hans Zimmer",
+    "theme_song": "Cornfield Chase",
+    "spotify_playlist": "https://open.spotify.com/album/interstellar_ost",
+    "youtube_trailer": "https://www.youtube.com/watch?v=zSWdZVtXT7E",
+    "streaming_platforms": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": 10009,
+    "title": "Oppenheimer",
+    "release_year": 2023,
+    "genre_ids": [
+      1,
+      2,
+      3
+    ],
+    "director_id": 801,
+    "actor_ids": [
+      2012,
+      2001,
+      2014
+    ],
+    "studio_id": 1,
+    "language_id": 1,
+    "country_id": 1,
+    "runtime": 180,
+    "imdb_rating": 8.9,
+    "box_office": 957000000,
+    "overview": "The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb during WWII.",
+    "franchise": "Nolan Classics",
+    "saga": null,
+    "avengers_phase": null,
+    "timeline_order": null,
+    "composer": "Ludwig G\u00f6ransson",
+    "theme_song": "Can You Hear The Music",
+    "spotify_playlist": "https://open.spotify.com/album/oppenheimer_ost",
+    "youtube_trailer": "https://www.youtube.com/watch?v=uYPbbksJxIg",
+    "streaming_platforms": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": 10008,
+    "title": "Dune: Part One",
+    "release_year": 2021,
+    "genre_ids": [
+      1,
+      2,
+      3
+    ],
+    "director_id": 802,
+    "actor_ids": [
+      2013,
+      2006
+    ],
+    "studio_id": 1,
+    "language_id": 1,
+    "country_id": 1,
+    "runtime": 155,
+    "imdb_rating": 8.0,
+    "box_office": 402000000,
+    "overview": "A noble family becomes embroiled in a war for control over the galaxy's most valuable asset on desert planet Arrakis.",
+    "franchise": "Dune Universe",
+    "saga": null,
+    "avengers_phase": null,
+    "timeline_order": null,
+    "composer": "Hans Zimmer",
+    "theme_song": "Paul's Dream",
+    "spotify_playlist": "https://open.spotify.com/album/dune_part_one",
+    "youtube_trailer": "https://www.youtube.com/watch?v=n9xhJrPfyas",
+    "streaming_platforms": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": 10007,
+    "title": "Dune: Part Two",
+    "release_year": 2024,
+    "genre_ids": [
+      1,
+      2,
+      3
+    ],
+    "director_id": 802,
+    "actor_ids": [
+      2013,
+      2006,
+      2014,
+      2023,
+      2019
+    ],
+    "studio_id": 1,
+    "language_id": 1,
+    "country_id": 1,
+    "runtime": 166,
+    "imdb_rating": 8.5,
+    "box_office": 711844358,
+    "overview": "Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.",
+    "franchise": "Dune Universe",
+    "saga": null,
+    "avengers_phase": null,
+    "timeline_order": null,
+    "composer": "Hans Zimmer",
+    "theme_song": "A Time of Quiet Between the Storms",
+    "spotify_playlist": "https://open.spotify.com/album/dune_part_two",
+    "youtube_trailer": "https://www.youtube.com/watch?v=Way9Dexny3w",
+    "streaming_platforms": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": 10006,
+    "title": "Spider-Man: Across the Spider-Verse",
+    "release_year": 2023,
+    "genre_ids": [
+      1,
+      2,
+      3
+    ],
+    "director_id": 1,
+    "actor_ids": [],
+    "studio_id": 1,
+    "language_id": 1,
+    "country_id": 1,
+    "runtime": 140,
+    "imdb_rating": 8.6,
+    "box_office": 690900000,
+    "overview": "Miles Morales catapults across the Multiverse, encountering a team of Spider-People charged with protecting its existence.",
+    "franchise": "Spider-Verse",
+    "saga": null,
+    "avengers_phase": null,
+    "timeline_order": null,
+    "composer": "Daniel Pemberton",
+    "theme_song": "Am I Dreaming - Metro Boomin",
+    "spotify_playlist": "https://open.spotify.com/album/across_spider_verse",
+    "youtube_trailer": "https://www.youtube.com/watch?v=cqGjhVJWtEg",
+    "streaming_platforms": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": 10005,
+    "title": "Spider-Man: Into the Spider-Verse",
+    "release_year": 2018,
+    "genre_ids": [
+      1,
+      2,
+      3
+    ],
+    "director_id": 1,
+    "actor_ids": [],
+    "studio_id": 1,
+    "language_id": 1,
+    "country_id": 1,
+    "runtime": 117,
+    "imdb_rating": 8.4,
+    "box_office": 384300000,
+    "overview": "Teen Miles Morales becomes the Spider-Man of his universe and joins alternate Spider-heroes to stop Kingpin.",
+    "franchise": "Spider-Verse",
+    "saga": null,
+    "avengers_phase": null,
+    "timeline_order": null,
+    "composer": "Daniel Pemberton",
+    "theme_song": "Sunflower - Post Malone & Swae Lee",
+    "spotify_playlist": "https://open.spotify.com/album/into_spider_verse",
+    "youtube_trailer": "https://www.youtube.com/watch?v=g4Hbz2jLxvQ",
+    "streaming_platforms": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": 10004,
+    "title": "Spider-Man: No Way Home",
+    "release_year": 2021,
+    "genre_ids": [
+      1,
+      2,
+      3
+    ],
+    "director_id": 1,
+    "actor_ids": [
+      2005,
+      2006,
+      2014
+    ],
+    "studio_id": 1,
+    "language_id": 1,
+    "country_id": 1,
+    "runtime": 148,
+    "imdb_rating": 8.2,
+    "box_office": 1921847111,
+    "overview": "With Spider-Man's identity revealed, Peter asks Doctor Strange for help, triggering multiverse villains to cross into his world.",
+    "franchise": "Spider-Man Universe",
+    "saga": "Multiverse Saga",
+    "avengers_phase": "Phase 4",
+    "timeline_order": 27,
+    "composer": "Michael Giacchino",
+    "theme_song": "Arachnoverture",
+    "spotify_playlist": "https://open.spotify.com/album/spiderman_nowayhome",
+    "youtube_trailer": "https://www.youtube.com/watch?v=JfVOs4VSpmA",
+    "streaming_platforms": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": 10003,
+    "title": "Deadpool & Wolverine",
+    "release_year": 2024,
+    "genre_ids": [
+      1,
+      2,
+      3
+    ],
+    "director_id": 1,
+    "actor_ids": [
+      2007,
+      2008
+    ],
+    "studio_id": 1,
+    "language_id": 1,
+    "country_id": 1,
+    "runtime": 128,
+    "imdb_rating": 7.8,
+    "box_office": 1337000000,
+    "overview": "Deadpool is offered a place in the Marvel Cinematic Universe by the TVA, but instead recruits Wolverine to save his universe.",
+    "franchise": "Marvel Cinematic Universe",
+    "saga": "Multiverse Saga",
+    "avengers_phase": "Phase 5",
+    "timeline_order": 34,
+    "composer": "Rob Simonsen",
+    "theme_song": "Bye Bye Bye - NSYNC",
+    "spotify_playlist": "https://open.spotify.com/album/deadpool_wolverine",
+    "youtube_trailer": "https://www.youtube.com/watch?v=73_1biulkYk",
+    "streaming_platforms": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": 10002,
+    "title": "Avengers: Infinity War",
+    "release_year": 2018,
+    "genre_ids": [
+      1,
+      2,
+      3
+    ],
+    "director_id": 818,
+    "actor_ids": [
+      2001,
+      2003,
+      2005,
+      2006
+    ],
+    "studio_id": 1,
+    "language_id": 1,
+    "country_id": 1,
+    "runtime": 149,
+    "imdb_rating": 8.4,
+    "box_office": 2048359754,
+    "overview": "The Avengers and their allies must sacrifice all in an attempt to defeat the powerful Thanos.",
+    "franchise": "Marvel Cinematic Universe",
+    "saga": "Infinity Saga",
+    "avengers_phase": "Phase 3",
+    "timeline_order": 19,
+    "composer": "Alan Silvestri",
+    "theme_song": "The Porch",
+    "spotify_playlist": "https://open.spotify.com/album/infinity_war",
+    "youtube_trailer": "https://www.youtube.com/watch?v=6ZfuNTqbHE8",
+    "streaming_platforms": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": 10001,
+    "title": "Avengers: Endgame",
+    "release_year": 2019,
+    "genre_ids": [
+      1,
+      2,
+      3
+    ],
+    "director_id": 818,
+    "actor_ids": [
+      2001,
+      2002,
+      2003,
+      2004
+    ],
+    "studio_id": 1,
+    "language_id": 1,
+    "country_id": 1,
+    "runtime": 181,
+    "imdb_rating": 8.4,
+    "box_office": 2799439100,
+    "overview": "After the devastating events of Infinity War, the Avengers assemble once more to reverse Thanos' actions.",
+    "franchise": "Marvel Cinematic Universe",
+    "saga": "Infinity Saga",
+    "avengers_phase": "Phase 3",
+    "timeline_order": 22,
+    "composer": "Alan Silvestri",
+    "theme_song": "Main Title (Avengers Assemble)",
+    "spotify_playlist": "https://open.spotify.com/album/43Nupn2j9cK2x123",
+    "youtube_trailer": "https://www.youtube.com/watch?v=TcMBFSGVi1c",
+    "streaming_platforms": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
     "id": 1,
     "title": "The Dark Labyrinth",
     "release_year": 1996,
