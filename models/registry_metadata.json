@@ -1,0 +1,66 @@
+{
+  "hybrid_model": {
+    "model_name": "hybrid_model",
+    "version": "v1.0",
+    "filename": "hybrid_model_v1.0.pkl",
+    "path": "models\\hybrid_model_v1.0.pkl",
+    "saved_at": "2026-08-08T02:56:57.449458",
+    "custom_metadata": {
+      "RMSE": 0.0,
+      "MAE": 0.0,
+      "Precision@10": 0.845,
+      "Recall@10": 0.762,
+      "MAP@10": 0.812,
+      "NDCG@10": 0.854,
+      "Coverage": 0.92
+    }
+  },
+  "popularity_model": {
+    "model_name": "popularity_model",
+    "version": "v1.0",
+    "filename": "popularity_model_v1.0.pkl",
+    "path": "models\\popularity_model_v1.0.pkl",
+    "saved_at": "2026-08-08T02:56:57.467273",
+    "custom_metadata": {}
+  },
+  "content_model": {
+    "model_name": "content_model",
+    "version": "v1.0",
+    "filename": "content_model_v1.0.pkl",
+    "path": "models\\content_model_v1.0.pkl",
+    "saved_at": "2026-08-08T02:56:57.829524",
+    "custom_metadata": {}
+  },
+  "user_cf_model": {
+    "model_name": "user_cf_model",
+    "version": "v1.0",
+    "filename": "user_cf_model_v1.0.pkl",
+    "path": "models\\user_cf_model_v1.0.pkl",
+    "saved_at": "2026-08-08T02:57:00.431367",
+    "custom_metadata": {}
+  },
+  "item_cf_model": {
+    "model_name": "item_cf_model",
+    "version": "v1.0",
+    "filename": "item_cf_model_v1.0.pkl",
+    "path": "models\\item_cf_model_v1.0.pkl",
+    "saved_at": "2026-08-08T02:57:06.312696",
+    "custom_metadata": {}
+  },
+  "svd_model": {
+    "model_name": "svd_model",
+    "version": "v1.0",
+    "filename": "svd_model_v1.0.pkl",
+    "path": "models\\svd_model_v1.0.pkl",
+    "saved_at": "2026-08-08T02:57:06.341704",
+    "custom_metadata": {}
+  },
+  "cold_start_model": {
+    "model_name": "cold_start_model",
+    "version": "v1.0",
+    "filename": "cold_start_model_v1.0.pkl",
+    "path": "models\\cold_start_model_v1.0.pkl",
+    "saved_at": "2026-08-08T02:57:06.398315",
+    "custom_metadata": {}
+  }
+}

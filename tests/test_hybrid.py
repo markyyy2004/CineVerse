@@ -1,39 +1,35 @@
-"""Unit tests for HybridRecommender and MovieRecommendationEngine."""
+"""Unit tests for Hybrid Ensemble Recommendation Model."""
 
 import unittest
-from src.models.user import User
-from src.models.movie import Movie
-from src.recommendation.movie_recommendation.movie_recommendation_engine import MovieRecommendationEngine
+import pandas as pd
+from src.ml.models.hybrid_model import HybridModel
 
 
-class TestHybridRecommendation(unittest.TestCase):
-    """Test suite covering hybrid movie recommendation pipeline."""
+class TestHybridModel(unittest.TestCase):
+    """Test suite for HybridModel."""
 
     def setUp(self):
-        self.movie1 = Movie("M101", "Interstellar", 2014, 169, "", "DIR-1", genre_ids=["Sci-Fi"], average_rating=8.7)
-        self.movie2 = Movie("M102", "Inception", 2010, 148, "", "DIR-1", genre_ids=["Sci-Fi"], average_rating=8.8)
-        self.movie3 = Movie("M103", "The Dark Knight", 2008, 152, "", "DIR-1", genre_ids=["Action"], average_rating=9.0)
-        self.movies = [self.movie1, self.movie2, self.movie3]
+        self.users_df = pd.DataFrame([{"user_id": "u1"}, {"user_id": "u2"}])
+        self.movies_df = pd.DataFrame([
+            {"id": "m1", "title": "Inception", "genres": ["Sci-Fi"]},
+            {"id": "m2", "title": "Interstellar", "genres": ["Sci-Fi"]},
+            {"id": "m3", "title": "Dunkirk", "genres": ["War"]},
+        ])
+        self.ratings_df = pd.DataFrame([
+            {"user_id": "u1", "movie_id": "m1", "rating": 5.0},
+            {"user_id": "u2", "movie_id": "m2", "rating": 4.5},
+        ])
 
-        self.user = User(
-            id="U1",
-            username="tony",
-            watched_movies=["M101"],
-            favorite_genres=["Sci-Fi"],
-            favorite_directors=["DIR-1"],
-        )
-        self.users = [self.user]
+        self.model = HybridModel()
 
-    def test_hybrid_movie_recommendations_and_explanations(self):
-        """Tests end-to-end hybrid movie recommendation and reason generation."""
-        engine = MovieRecommendationEngine(users=self.users, movies=self.movies)
-        recs = engine.recommend_movies_for_user("U1", limit=10)
+    def test_fit_and_hybrid_recommend(self):
+        self.model.fit(self.users_df, self.movies_df, self.ratings_df)
+        self.assertTrue(self.model.is_fitted)
 
-        self.assertTrue(len(recs) >= 1)
-        top_rec = recs[0]
-        self.assertNotEqual(top_rec.movie.movie_id, "M101")  # Watched movie excluded
-        self.assertGreater(top_rec.score, 0.0)
-        self.assertTrue(len(top_rec.reasons) > 0)
+        recs = self.model.recommend(user_id="u1", top_n=2, exclude_ids=["m1"])
+        self.assertGreater(len(recs), 0)
+        self.assertIn("reason", recs[0])
+        self.assertIn("confidence", recs[0])
 
 
 if __name__ == "__main__":

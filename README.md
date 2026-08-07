@@ -1042,4 +1042,77 @@ python scripts/restore_db.py --backup-file backups/backup_2026_08_08.sql
 - [x] Backup and restore scripts verified.
 - [x] All unit and integration tests passing.
 
+---
+
+## 🤖 Phase 15: AI & Machine Learning Recommendation System
+
+Phase 15 transforms CineVerse into a genuine **AI/Data Science Recommendation System** inspired by industry platforms like **Netflix**, **Spotify**, and **MovieLens**.
+
+---
+
+### 🧠 Machine Learning Architecture
+
+```text
+              React 19 Frontend
+                      │
+                      ▼
+              FastAPI REST API
+                      │
+                      ▼
+            ML Recommendation Service
+                      │
+        ┌─────────────┼─────────────┐
+        ▼             ▼             ▼
+  Content-Based   Collaborative  Matrix Factorization
+   (TF-IDF &      (User & Item      (SVD Biased
+   Cosine Sim)        CF)          Latent Factors)
+        │             │             │
+        └─────────────┼─────────────┘
+                      ▼
+            Hybrid Ensemble Engine
+            (Configurable Weights & Explainability)
+                      │
+                      ▼
+            Model Registry & Cache
+            (models/*.pkl & Redis Prediction Cache)
+```
+
+---
+
+### 🤖 Recommendation Algorithms Implemented
+
+1. **Popularity Baseline Model**: Calculates Bayesian Weighted Rating ($WR = \frac{v}{v+m}R + \frac{m}{v+m}C$).
+2. **Content-Based Filtering**: Builds movie TF-IDF text features across genres, directors, actors, overview text, country, and language. Computes user interest profiles using cosine similarity.
+3. **User-Based Collaborative Filtering (User-CF)**: User-User similarity matrix with K-Nearest Neighbors (KNN) to predict ratings from similar users.
+4. **Item-Based Collaborative Filtering (Item-Item CF)**: Item-Item similarity matrix based on user co-rating history.
+5. **Matrix Factorization (SVD)**: Biased latent factor SVD model ($\hat{r}_{u,i} = \mu + b_u + b_i + P_u \cdot Q_i^T$) trained via Stochastic Gradient Descent (SGD).
+6. **Cold-Start Strategy**: Onboarding preference matching (favorite genres/directors) for brand new users without rating history.
+7. **Hybrid Ensemble Recommender**: Combines predictions from all 6 models with configurable weights (`Popularity: 10%`, `Content: 25%`, `User-CF: 20%`, `Item-CF: 20%`, `SVD: 15%`, `Cold-Start: 10%`), producing explainable recommendation tags.
+
+---
+
+### 📊 Offline Evaluation Metrics
+
+Calculates 9 offline evaluation metrics across rating accuracy and top-N ranking performance:
+
+* **Rating Prediction Accuracy**: RMSE (Root Mean Squared Error), MAE (Mean Absolute Error).
+* **Ranking Quality**: Precision@K, Recall@K, MAP@K (Mean Average Precision), NDCG@K (Normalized Discounted Cumulative Gain).
+* **Catalog Coverage & Diversity**: Catalog Coverage (%), Intra-List Diversity, Novelty index.
+
+---
+
+### ⚡ CLI Commands (Training, Evaluation & Inference)
+
+```bash
+# 1. Train All ML Models & Register in Model Registry
+python train.py
+
+# 2. Run Offline Evaluation Pipeline
+python evaluate.py
+
+# 3. Generate Inference Recommendations for a User
+python inference.py --user-id u1 --top-n 10 --model-type hybrid
+```
+
+
 
