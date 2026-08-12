@@ -167,3 +167,7 @@ data/generated/*.json
 data/*.db
 backups/*.sql
 !backups/.gitkeep
+
+# Large trained ML model artifacts
+models/*.pkl
+models/*.joblib
