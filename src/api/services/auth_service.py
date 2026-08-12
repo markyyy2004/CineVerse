@@ -49,12 +49,15 @@ class AuthService:
             "language_id": language_id,
             "activity_level": "New User",
             "social_score": 10,
+            "role": "USER",
+            "is_active": 1,
             "join_date": "2026-08-07",
         }
         self.user_repo.create(user_dict)
         return user_dict
 
-    def login_user(self, payload: UserLoginSchema) -> Dict[str, str]:
+
+    def login_user(self, payload: UserLoginSchema) -> Dict[str, Any]:
         """Authenticates user login and returns access & refresh tokens."""
         user = self.auth_manager.authenticate_user(payload.username, payload.password)
         if not user:

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Film, Home, ArrowLeft } from 'lucide-react';
+import { Film, Home } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 
 export const NotFoundPage: React.FC = () => {

@@ -38,7 +38,7 @@ export class ErrorBoundary extends Component<Props, State> {
           </div>
           <h2 className="text-2xl font-bold text-slate-100 font-heading mb-2">Something went wrong</h2>
           <p className="text-slate-400 max-w-md text-sm mb-6">
-            {this.state.error?.message || 'An unexpected rendering error occurred in this view.'}
+            Unable to load this section right now. Please try again.
           </p>
           <Button onClick={this.handleReset} variant="primary" leftIcon={<RefreshCw className="w-4 h-4" />}>
             Reload Component

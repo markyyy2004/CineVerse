@@ -2,6 +2,7 @@
 
 import time
 import argparse
+import numpy as np
 from typing import Dict, Any
 
 from src.ml.data_pipeline import MLDataPipeline
@@ -45,8 +46,8 @@ def run_training_pipeline(version: str = "v1.0") -> Dict[str, Any]:
     test_ratings = ratings_df.sample(frac=0.2, random_state=42) if not ratings_df.empty else ratings_df
 
     # SVD Evaluation
-    y_true = test_ratings["rating"].values if not test_ratings.empty else [4.0]
-    y_pred = [hybrid.svd.predict_rating(r.user_id, r.movie_id) for _, r in test_ratings.iterrows()] if not test_ratings.empty else [4.0]
+    y_true = np.array(test_ratings["rating"].values if not test_ratings.empty else [4.0])
+    y_pred = np.array([hybrid.svd.predict_rating(r.user_id, r.movie_id) for _, r in test_ratings.iterrows()] if not test_ratings.empty else [4.0])
 
     rmse = Evaluator.calculate_rmse(y_true, y_pred)
     mae = Evaluator.calculate_mae(y_true, y_pred)

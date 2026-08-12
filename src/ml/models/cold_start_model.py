@@ -1,6 +1,6 @@
 """Cold-Start Recommendation Model handling new users with demographic and onboarding data."""
 
-import pandas as pd
+import pandas as pd  # type: ignore
 from typing import List, Dict, Any, Optional
 
 from src.ml.ml_utils import logger, timer_decorator
@@ -62,11 +62,11 @@ class ColdStartModel:
                         "reason": f"Matches your onboarding favorite genre preferences ({', '.join(favorite_genres or [])})"
                     })
 
-            recs = sorted(recs, key=lambda x: x["score"], reverse=True)[:top_n]
+            recs = sorted(recs, key=lambda x: float(str(x["score"])), reverse=True)[:top_n]
 
         # If not enough genre matches found, supplement with general popularity baseline
         if len(recs) < top_n:
-            existing_ids = set([r["movie_id"] for r in recs])
+            existing_ids: set[str] = set([str(r["movie_id"]) for r in recs])
             excluded.update(existing_ids)
             pop_recs = self.popularity_model.recommend(top_n=top_n - len(recs), exclude_ids=list(excluded))
             for pr in pop_recs:

@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
 import numpy as np
-from scipy.sparse import csr_matrix
+from scipy.sparse import csr_matrix  # type: ignore
 
 
 def setup_ml_logger(log_file: Optional[Path] = None) -> logging.Logger:
@@ -77,7 +77,7 @@ def min_max_normalize(
 def safe_cosine_similarity(a: Any, b: Optional[Any] = None) -> np.ndarray:
     """Computes cosine similarity with fallback if scikit-learn is missing."""
     try:
-        from sklearn.metrics.pairwise import cosine_similarity
+        from sklearn.metrics.pairwise import cosine_similarity  # type: ignore
         return cosine_similarity(a, b)
     except (ImportError, ModuleNotFoundError):
         if hasattr(a, "toarray"):
@@ -103,7 +103,7 @@ def safe_cosine_similarity(a: Any, b: Optional[Any] = None) -> np.ndarray:
 def compute_tfidf_matrix(corpus: List[str], max_features: int = 5000) -> csr_matrix:
     """Computes TF-IDF matrix with fallback if scikit-learn is missing."""
     try:
-        from sklearn.feature_extraction.text import TfidfVectorizer
+        from sklearn.feature_extraction.text import TfidfVectorizer  # type: ignore
         return TfidfVectorizer(max_features=max_features, stop_words="english").fit_transform(corpus)
     except (ImportError, ModuleNotFoundError):
         stopwords = {"the", "and", "for", "with", "that", "this", "from", "are", "was"}

@@ -65,7 +65,7 @@ class FeatureEngineer:
             features_created += 1
 
         # 3. Reviewer Features (Reviewer Level based on user's total review count)
-        user_review_counts: Dict[int, int] = {}
+        user_review_counts: Dict[Any, int] = {}
         for rev in datasets.get("reviews", []):
             u_id = rev.get("user_id")
             if u_id is not None:
@@ -73,7 +73,7 @@ class FeatureEngineer:
 
         for rev in datasets.get("reviews", []):
             u_id = rev.get("user_id")
-            total_revs = user_review_counts.get(u_id, 1)
+            total_revs = user_review_counts.get(u_id, 1) if u_id is not None else 1
             if total_revs < 5:
                 rev["reviewer_level"] = "Novice"
             elif total_revs <= 20:

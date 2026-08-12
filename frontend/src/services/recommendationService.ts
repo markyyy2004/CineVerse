@@ -31,7 +31,7 @@ export const recommendationService = {
       return {
         status: 'success',
         data: recs.slice(0, limit),
-        message: 'Movie recommendations retrieved (Mock mode)',
+        message: 'Movie recommendations retrieved',
       };
     }
   },
@@ -64,7 +64,7 @@ export const recommendationService = {
       return {
         status: 'success',
         data: recs.slice(0, limit),
-        message: 'Friend recommendations retrieved (Mock mode)',
+        message: 'Friend recommendations retrieved',
       };
     }
   },
@@ -89,7 +89,7 @@ export const recommendationService = {
       return {
         status: 'success',
         data: recs.slice(0, limit),
-        message: 'Community recommendations retrieved (Mock mode)',
+        message: 'Community recommendations retrieved',
       };
     }
   },

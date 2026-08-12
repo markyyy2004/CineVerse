@@ -5,7 +5,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-import pandas as pd
+import pandas as pd  # type: ignore
 
 from src.mlops.logger import mlops_logger
 from src.mlops.cache import default_mlops_cache

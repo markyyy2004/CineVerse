@@ -11,6 +11,7 @@ import { MovieDetailsPage } from '../pages/MovieDetails/MovieDetailsPage';
 import { ActorDetailsPage } from '../pages/ActorDetails/ActorDetailsPage';
 import { DirectorDetailsPage } from '../pages/DirectorDetails/DirectorDetailsPage';
 import { ProfilePage } from '../pages/Profile/ProfilePage';
+import { WatchlistPage } from '../pages/Watchlist/WatchlistPage';
 import { CommunitiesPage } from '../pages/Communities/CommunitiesPage';
 import { RecommendationsPage } from '../pages/Recommendations/RecommendationsPage';
 import { SearchPage } from '../pages/Search/SearchPage';
@@ -18,6 +19,15 @@ import { AnalyticsPage } from '../pages/Analytics/AnalyticsPage';
 import { SettingsPage } from '../pages/Settings/SettingsPage';
 import { NotFoundPage } from '../pages/NotFound/NotFoundPage';
 import { ProtectedRoute } from './ProtectedRoute';
+
+import { AdminDashboardPage } from '../pages/Admin/AdminDashboardPage';
+
+import { AdminMoviesPage } from '../pages/Admin/AdminMoviesPage';
+import { AdminMovieEditorPage } from '../pages/Admin/AdminMovieEditorPage';
+import { AdminUsersPage } from '../pages/Admin/AdminUsersPage';
+import { AdminReviewsPage } from '../pages/Admin/AdminReviewsPage';
+import { AdminAnalyticsPage } from '../pages/Admin/AdminAnalyticsPage';
+import { AdminLogsPage } from '../pages/Admin/AdminLogsPage';
 
 export const AppRoutes: React.FC = () => {
   return (
@@ -35,12 +45,20 @@ export const AppRoutes: React.FC = () => {
       <Route path="/search" element={<SearchPage />} />
       <Route path="/settings" element={<SettingsPage />} />
 
-      {/* Protected Routes */}
+      {/* Protected Normal User Routes */}
       <Route
         path="/dashboard"
         element={
           <ProtectedRoute>
             <DashboardPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/watchlist"
+        element={
+          <ProtectedRoute>
+            <WatchlistPage />
           </ProtectedRoute>
         }
       />
@@ -85,8 +103,83 @@ export const AppRoutes: React.FC = () => {
         }
       />
 
+      {/* Protected Admin Only Routes */}
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute adminOnly>
+            <AdminDashboardPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/dashboard"
+        element={
+          <ProtectedRoute adminOnly>
+            <AdminDashboardPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/movies"
+        element={
+          <ProtectedRoute adminOnly>
+            <AdminMoviesPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/movies/new"
+        element={
+          <ProtectedRoute adminOnly>
+            <AdminMovieEditorPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/movies/:id/edit"
+        element={
+          <ProtectedRoute adminOnly>
+            <AdminMovieEditorPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/users"
+        element={
+          <ProtectedRoute adminOnly>
+            <AdminUsersPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/reviews"
+        element={
+          <ProtectedRoute adminOnly>
+            <AdminReviewsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/analytics"
+        element={
+          <ProtectedRoute adminOnly>
+            <AdminAnalyticsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/logs"
+        element={
+          <ProtectedRoute adminOnly>
+            <AdminLogsPage />
+          </ProtectedRoute>
+        }
+      />
+
       {/* 404 Route */}
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 };
+

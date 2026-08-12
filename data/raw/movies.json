@@ -9,7 +9,13 @@
       3
     ],
     "director_id": 1,
-    "actor_ids": [],
+    "actor_ids": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
     "studio_id": 1,
     "language_id": 1,
     "country_id": 1,
@@ -42,7 +48,11 @@
     ],
     "director_id": 1,
     "actor_ids": [
-      2019
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "studio_id": 1,
     "language_id": 1,
@@ -75,7 +85,13 @@
       3
     ],
     "director_id": 1,
-    "actor_ids": [],
+    "actor_ids": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
     "studio_id": 1,
     "language_id": 1,
     "country_id": 1,
@@ -107,7 +123,13 @@
       3
     ],
     "director_id": 817,
-    "actor_ids": [],
+    "actor_ids": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
     "studio_id": 1,
     "language_id": 1,
     "country_id": 1,
@@ -140,7 +162,11 @@
     ],
     "director_id": 1,
     "actor_ids": [
-      2010
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "studio_id": 1,
     "language_id": 1,
@@ -174,7 +200,11 @@
     ],
     "director_id": 1,
     "actor_ids": [
-      2009
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "studio_id": 1,
     "language_id": 1,
@@ -208,10 +238,11 @@
     ],
     "director_id": 808,
     "actor_ids": [
-      2015,
-      2007,
-      2016,
-      2021
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "studio_id": 1,
     "language_id": 1,
@@ -245,7 +276,11 @@
     ],
     "director_id": 801,
     "actor_ids": [
-      2013
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "studio_id": 1,
     "language_id": 1,
@@ -279,9 +314,11 @@
     ],
     "director_id": 801,
     "actor_ids": [
-      2012,
-      2001,
-      2014
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "studio_id": 1,
     "language_id": 1,
@@ -315,8 +352,11 @@
     ],
     "director_id": 802,
     "actor_ids": [
-      2013,
-      2006
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "studio_id": 1,
     "language_id": 1,
@@ -387,7 +427,13 @@
       3
     ],
     "director_id": 1,
-    "actor_ids": [],
+    "actor_ids": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
     "studio_id": 1,
     "language_id": 1,
     "country_id": 1,
@@ -419,7 +465,13 @@
       3
     ],
     "director_id": 1,
-    "actor_ids": [],
+    "actor_ids": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
     "studio_id": 1,
     "language_id": 1,
     "country_id": 1,
@@ -452,9 +504,11 @@
     ],
     "director_id": 1,
     "actor_ids": [
-      2005,
-      2006,
-      2014
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "studio_id": 1,
     "language_id": 1,
@@ -488,8 +542,11 @@
     ],
     "director_id": 1,
     "actor_ids": [
-      2007,
-      2008
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "studio_id": 1,
     "language_id": 1,
@@ -523,10 +580,11 @@
     ],
     "director_id": 818,
     "actor_ids": [
-      2001,
-      2003,
-      2005,
-      2006
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "studio_id": 1,
     "language_id": 1,
@@ -560,10 +618,11 @@
     ],
     "director_id": 818,
     "actor_ids": [
-      2001,
-      2002,
-      2003,
-      2004
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "studio_id": 1,
     "language_id": 1,
@@ -407401,703 +407460,5 @@
       11
     ],
     "award_ids": []
-  },
-  {
-    "id": 9984,
-    "title": "The Crimson Protocol: Chapter 357",
-    "release_year": 2011,
-    "genre_ids": [
-      3,
-      18,
-      28
-    ],
-    "director_id": 27,
-    "actor_ids": [
-      16,
-      18,
-      263,
-      289,
-      450,
-      511,
-      563,
-      684,
-      702,
-      1050,
-      1055,
-      1107,
-      1122,
-      1132,
-      1363,
-      1529,
-      1553,
-      1657,
-      1740,
-      1878
-    ],
-    "studio_id": 286,
-    "language_id": 17,
-    "country_id": 75,
-    "runtime": 121,
-    "imdb_rating": 7.1,
-    "box_office": 1005330838,
-    "streaming_platforms": [
-      13
-    ],
-    "award_ids": [
-      29,
-      58
-    ]
-  },
-  {
-    "id": 9985,
-    "title": "Agents of Mirage: Chapter 357",
-    "release_year": 1970,
-    "genre_ids": [
-      8,
-      16,
-      23
-    ],
-    "director_id": 35,
-    "actor_ids": [
-      129,
-      136,
-      223,
-      547,
-      581,
-      755,
-      943,
-      1257,
-      1397,
-      1798,
-      1838,
-      1938
-    ],
-    "studio_id": 204,
-    "language_id": 18,
-    "country_id": 27,
-    "runtime": 104,
-    "imdb_rating": 8.8,
-    "box_office": 372888481,
-    "streaming_platforms": [
-      3,
-      10,
-      14,
-      15
-    ],
-    "award_ids": [
-      12,
-      34,
-      36,
-      60,
-      81
-    ]
-  },
-  {
-    "id": 9986,
-    "title": "Fugitive from Valhalla: Chapter 357",
-    "release_year": 1980,
-    "genre_ids": [
-      12,
-      27,
-      29
-    ],
-    "director_id": 370,
-    "actor_ids": [
-      85,
-      171,
-      512,
-      948,
-      1008,
-      1449,
-      1553,
-      1650
-    ],
-    "studio_id": 255,
-    "language_id": 19,
-    "country_id": 18,
-    "runtime": 106,
-    "imdb_rating": 6.3,
-    "box_office": 499135317,
-    "streaming_platforms": [
-      2,
-      3,
-      8,
-      9,
-      10
-    ],
-    "award_ids": [
-      25,
-      56,
-      73
-    ]
-  },
-  {
-    "id": 9987,
-    "title": "Escape to Dawn: Chapter 357",
-    "release_year": 1984,
-    "genre_ids": [
-      6,
-      10,
-      14,
-      23
-    ],
-    "director_id": 758,
-    "actor_ids": [
-      181,
-      363,
-      571,
-      718,
-      844,
-      902,
-      1096,
-      1098,
-      1255,
-      1324,
-      1541,
-      1681,
-      1724
-    ],
-    "studio_id": 126,
-    "language_id": 7,
-    "country_id": 62,
-    "runtime": 207,
-    "imdb_rating": 6.3,
-    "box_office": 281271757,
-    "streaming_platforms": [
-      1
-    ],
-    "award_ids": [
-      66
-    ]
-  },
-  {
-    "id": 9988,
-    "title": "The Forgotten Odyssey: Chapter 357",
-    "release_year": 1991,
-    "genre_ids": [
-      1,
-      6
-    ],
-    "director_id": 687,
-    "actor_ids": [
-      3,
-      150,
-      208,
-      237,
-      413,
-      821,
-      850,
-      940,
-      988,
-      1023,
-      1112,
-      1221,
-      1502,
-      1555,
-      1781,
-      1808,
-      1828
-    ],
-    "studio_id": 248,
-    "language_id": 3,
-    "country_id": 28,
-    "runtime": 186,
-    "imdb_rating": 7.8,
-    "box_office": 726287549,
-    "streaming_platforms": [
-      1,
-      10
-    ],
-    "award_ids": [
-      11,
-      19,
-      68
-    ]
-  },
-  {
-    "id": 9989,
-    "title": "Guardians of Paradox: Chapter 357",
-    "release_year": 1992,
-    "genre_ids": [
-      3,
-      11,
-      21
-    ],
-    "director_id": 61,
-    "actor_ids": [
-      8,
-      47,
-      336,
-      724,
-      806,
-      1003,
-      1092,
-      1258,
-      1260,
-      1507,
-      1656,
-      1769,
-      1806,
-      1894,
-      1919
-    ],
-    "studio_id": 258,
-    "language_id": 22,
-    "country_id": 8,
-    "runtime": 154,
-    "imdb_rating": 6.4,
-    "box_office": 1049080375,
-    "streaming_platforms": [
-      2,
-      14
-    ],
-    "award_ids": [
-      5,
-      8,
-      32,
-      52
-    ]
-  },
-  {
-    "id": 9990,
-    "title": "Journey to Sanctuary: Chapter 357",
-    "release_year": 2025,
-    "genre_ids": [
-      15,
-      18,
-      21
-    ],
-    "director_id": 68,
-    "actor_ids": [
-      66,
-      115,
-      1228,
-      1335,
-      1337,
-      1832
-    ],
-    "studio_id": 294,
-    "language_id": 20,
-    "country_id": 1,
-    "runtime": 166,
-    "imdb_rating": 4.2,
-    "box_office": 1414612017,
-    "streaming_platforms": [
-      1,
-      2,
-      3,
-      14
-    ],
-    "award_ids": [
-      31
-    ]
-  },
-  {
-    "id": 9991,
-    "title": "The Dark Empire: Chapter 357",
-    "release_year": 1984,
-    "genre_ids": [
-      5,
-      16,
-      20,
-      30
-    ],
-    "director_id": 462,
-    "actor_ids": [
-      120,
-      298,
-      312,
-      682,
-      721,
-      1069,
-      1319,
-      1829
-    ],
-    "studio_id": 237,
-    "language_id": 9,
-    "country_id": 59,
-    "runtime": 102,
-    "imdb_rating": 7.9,
-    "box_office": 456289641,
-    "streaming_platforms": [
-      8
-    ],
-    "award_ids": [
-      9,
-      16,
-      63,
-      86
-    ]
-  },
-  {
-    "id": 9992,
-    "title": "Eternal Sentinel: Chapter 357",
-    "release_year": 1984,
-    "genre_ids": [
-      4,
-      14,
-      18,
-      20
-    ],
-    "director_id": 448,
-    "actor_ids": [
-      143,
-      344,
-      443,
-      721,
-      1055,
-      1297,
-      1916
-    ],
-    "studio_id": 156,
-    "language_id": 2,
-    "country_id": 74,
-    "runtime": 191,
-    "imdb_rating": 7.7,
-    "box_office": 888928032,
-    "streaming_platforms": [
-      7,
-      12
-    ],
-    "award_ids": [
-      12,
-      15,
-      50,
-      90
-    ]
-  },
-  {
-    "id": 9993,
-    "title": "Shadow of Illusion: Chapter 357",
-    "release_year": 1988,
-    "genre_ids": [
-      10,
-      21
-    ],
-    "director_id": 223,
-    "actor_ids": [
-      13,
-      35,
-      38,
-      196,
-      409,
-      597,
-      628,
-      705,
-      832,
-      870,
-      1108,
-      1152,
-      1322,
-      1352,
-      1438,
-      1528,
-      1701,
-      1887,
-      1928,
-      1998
-    ],
-    "studio_id": 115,
-    "language_id": 1,
-    "country_id": 61,
-    "runtime": 80,
-    "imdb_rating": 7.1,
-    "box_office": 1239129764,
-    "streaming_platforms": [
-      4,
-      10,
-      12,
-      13
-    ],
-    "award_ids": [
-      8,
-      27
-    ]
-  },
-  {
-    "id": 9994,
-    "title": "Return to Requiem: Chapter 357",
-    "release_year": 2023,
-    "genre_ids": [
-      15,
-      23,
-      24
-    ],
-    "director_id": 398,
-    "actor_ids": [
-      73,
-      149,
-      475,
-      651,
-      755,
-      1000,
-      1354,
-      1520,
-      1666,
-      1755,
-      1807,
-      1812,
-      1907,
-      1967
-    ],
-    "studio_id": 33,
-    "language_id": 23,
-    "country_id": 80,
-    "runtime": 120,
-    "imdb_rating": 7.7,
-    "box_office": 177386840,
-    "streaming_platforms": [
-      2,
-      12
-    ],
-    "award_ids": [
-      88
-    ]
-  },
-  {
-    "id": 9995,
-    "title": "Chronicles of Symphony: Chapter 357",
-    "release_year": 2001,
-    "genre_ids": [
-      8,
-      11,
-      21,
-      27
-    ],
-    "director_id": 325,
-    "actor_ids": [
-      16,
-      23,
-      383,
-      996,
-      1530,
-      1607,
-      1853,
-      1950
-    ],
-    "studio_id": 235,
-    "language_id": 15,
-    "country_id": 35,
-    "runtime": 139,
-    "imdb_rating": 8.4,
-    "box_office": 1419157628,
-    "streaming_platforms": [
-      4
-    ],
-    "award_ids": [
-      10,
-      59,
-      73
-    ]
-  },
-  {
-    "id": 9996,
-    "title": "The Last Horizon: Chapter 358",
-    "release_year": 1998,
-    "genre_ids": [
-      13,
-      26
-    ],
-    "director_id": 600,
-    "actor_ids": [
-      143,
-      209,
-      338,
-      486,
-      785
-    ],
-    "studio_id": 117,
-    "language_id": 23,
-    "country_id": 46,
-    "runtime": 113,
-    "imdb_rating": 7.8,
-    "box_office": 525290327,
-    "streaming_platforms": [
-      2,
-      3,
-      8,
-      10
-    ],
-    "award_ids": [
-      17,
-      69,
-      76,
-      78,
-      83
-    ]
-  },
-  {
-    "id": 9997,
-    "title": "Beyond the Labyrinth: Chapter 358",
-    "release_year": 2017,
-    "genre_ids": [
-      8,
-      18,
-      26,
-      30
-    ],
-    "director_id": 644,
-    "actor_ids": [
-      73,
-      171,
-      186,
-      594,
-      610,
-      625,
-      1198,
-      1421,
-      1732,
-      1763,
-      1798
-    ],
-    "studio_id": 124,
-    "language_id": 20,
-    "country_id": 55,
-    "runtime": 162,
-    "imdb_rating": 5.7,
-    "box_office": 869842487,
-    "streaming_platforms": [
-      11
-    ],
-    "award_ids": []
-  },
-  {
-    "id": 9998,
-    "title": "Whispers in Reckoning: Chapter 358",
-    "release_year": 1995,
-    "genre_ids": [
-      1,
-      26
-    ],
-    "director_id": 607,
-    "actor_ids": [
-      273,
-      566,
-      623,
-      625,
-      671,
-      900,
-      985,
-      1261,
-      1266,
-      1308,
-      1370,
-      1439,
-      1708,
-      1724,
-      1725,
-      1847,
-      1853,
-      1883,
-      1916,
-      1970
-    ],
-    "studio_id": 207,
-    "language_id": 18,
-    "country_id": 57,
-    "runtime": 162,
-    "imdb_rating": 6.2,
-    "box_office": 951545225,
-    "streaming_platforms": [
-      5,
-      6,
-      15
-    ],
-    "award_ids": [
-      45,
-      56,
-      71
-    ]
-  },
-  {
-    "id": 9999,
-    "title": "The Lost Eclipse: Chapter 358",
-    "release_year": 2021,
-    "genre_ids": [
-      13,
-      17,
-      21
-    ],
-    "director_id": 149,
-    "actor_ids": [
-      455,
-      542,
-      719,
-      733,
-      779,
-      945,
-      1057,
-      1068,
-      1081,
-      1325,
-      1486,
-      1511,
-      1537,
-      1691,
-      1800,
-      1840,
-      1936,
-      1953,
-      1963
-    ],
-    "studio_id": 160,
-    "language_id": 4,
-    "country_id": 76,
-    "runtime": 160,
-    "imdb_rating": 4.8,
-    "box_office": 538828462,
-    "streaming_platforms": [
-      9,
-      14
-    ],
-    "award_ids": [
-      11,
-      69
-    ]
-  },
-  {
-    "id": 10000,
-    "title": "Secrets of Cipher: Chapter 358",
-    "release_year": 1991,
-    "genre_ids": [
-      1,
-      6,
-      18,
-      30
-    ],
-    "director_id": 543,
-    "actor_ids": [
-      85,
-      143,
-      286,
-      293,
-      338,
-      501,
-      966,
-      1134,
-      1536,
-      1591,
-      1599,
-      1613,
-      1662,
-      1779,
-      1835,
-      1869,
-      1901
-    ],
-    "studio_id": 248,
-    "language_id": 15,
-    "country_id": 15,
-    "runtime": 203,
-    "imdb_rating": 4.9,
-    "box_office": 409681140,
-    "streaming_platforms": [
-      5,
-      8,
-      13
-    ],
-    "award_ids": [
-      21
-    ]
   }
 ]

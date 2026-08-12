@@ -64,7 +64,7 @@ class MovieAnalytics:
 
     def get_most_watched_movie(self) -> Optional[Movie]:
         """Identifies most watched movie across user watch histories or vote count."""
-        watch_counter = Counter()
+        watch_counter: Counter[str] = Counter()
         for u in self.users:
             for m_id in u.watched_movies:
                 watch_counter[str(m_id)] += 1
@@ -91,7 +91,7 @@ class MovieAnalytics:
 
     def get_most_liked_movie(self) -> Optional[Movie]:
         """Identifies movie with highest favorite additions across user profiles."""
-        fav_counter = Counter()
+        fav_counter: Counter[str] = Counter()
         for u in self.users:
             for m_id in u.favorite_movies:
                 fav_counter[str(m_id)] += 1
@@ -129,7 +129,7 @@ class MovieAnalytics:
 
     def get_distribution_by_genre(self) -> Dict[str, int]:
         """Returns distribution count of movies per genre."""
-        counter = Counter()
+        counter: Counter[str] = Counter()
         for m in self.movies:
             for g in m.genre_ids:
                 counter[str(g)] += 1

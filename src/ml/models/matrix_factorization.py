@@ -1,7 +1,7 @@
 """Matrix Factorization Recommendation Model using Singular Value Decomposition (SVD) and Biased Latent Factors."""
 
 import numpy as np
-import pandas as pd
+import pandas as pd  # type: ignore
 from typing import List, Dict, Any, Optional, Tuple
 
 from src.ml.ml_utils import logger, timer_decorator, set_seed
@@ -76,7 +76,7 @@ class MatrixFactorizationModel:
         u_idx = self.preprocessor.user2idx.get(str(user_id))
         i_idx = self.preprocessor.movie2idx.get(str(movie_id))
 
-        if u_idx is None or i_idx is None:
+        if u_idx is None or i_idx is None or self.P is None or self.Q is None or self.user_biases is None or self.item_biases is None:
             return self.global_mean
 
         pred = self.global_mean + self.user_biases[u_idx] + self.item_biases[i_idx] + np.dot(self.P[u_idx], self.Q[i_idx])
@@ -84,7 +84,7 @@ class MatrixFactorizationModel:
 
     def recommend(self, user_id: str, top_n: int = 10, exclude_ids: Optional[List[str]] = None) -> List[Dict[str, Any]]:
         """Recommends top-N movies with highest predicted matrix factorization ratings."""
-        if not self.is_fitted or self.P is None or self.Q is None:
+        if not self.is_fitted or self.P is None or self.Q is None or self.user_biases is None or self.item_biases is None:
             return []
 
         u_idx = self.preprocessor.user2idx.get(str(user_id))

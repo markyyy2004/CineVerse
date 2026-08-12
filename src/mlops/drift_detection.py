@@ -1,7 +1,7 @@
 """Data and Concept Drift Detection module identifying rating and feature distribution shifts."""
 
 import numpy as np
-import pandas as pd
+import pandas as pd  # type: ignore
 from typing import Dict, Any, Optional
 
 from src.ml.data_pipeline import MLDataPipeline
@@ -44,7 +44,7 @@ class DriftDetector:
         mean_shift = float(abs(current_mean - baseline_mean))
 
         # Check statistical drift
-        from scipy.stats import ks_2samp
+        from scipy.stats import ks_2samp  # type: ignore
         ks_stat, p_value = ks_2samp(baseline_ratings, current_ratings)
 
         drift_detected = bool(p_value < self.drift_threshold or mean_shift > 0.25)

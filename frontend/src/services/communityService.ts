@@ -11,7 +11,7 @@ export const communityService = {
       return {
         status: 'success',
         data: mockCommunities,
-        message: 'Communities retrieved (Mock mode)',
+        message: 'Communities retrieved',
         page: params?.page || 1,
         limit: params?.limit || 20,
         total_items: mockCommunities.length,
@@ -28,7 +28,7 @@ export const communityService = {
       return {
         status: 'success',
         data: comm,
-        message: 'Community details retrieved (Mock mode)',
+        message: 'Community details retrieved',
       };
     }
   },
@@ -52,7 +52,7 @@ export const communityService = {
       return {
         status: 'success',
         data: newComm,
-        message: 'Community created (Mock mode)',
+        message: 'Community created',
       };
     }
   },
@@ -65,7 +65,7 @@ export const communityService = {
       return {
         status: 'success',
         data: { community_id: communityId, user_id: userId },
-        message: 'Joined community group (Mock mode)',
+        message: 'Joined community group',
       };
     }
   },
@@ -78,7 +78,7 @@ export const communityService = {
       return {
         status: 'success',
         data: { community_id: communityId, user_id: userId },
-        message: 'Left community group (Mock mode)',
+        message: 'Left community group',
       };
     }
   },

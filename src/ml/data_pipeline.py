@@ -1,6 +1,6 @@
 """Data Loading and Ingestion Pipeline for CineVerse Machine Learning Subsystem."""
 
-import pandas as pd
+import pandas as pd  # type: ignore
 from typing import Dict, Any, Tuple, Optional
 from pathlib import Path
 

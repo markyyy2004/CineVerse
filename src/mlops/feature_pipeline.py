@@ -1,6 +1,6 @@
 """Feature Pipeline computing and writing user and movie features into Feature Store."""
 
-import pandas as pd
+import pandas as pd  # type: ignore
 from typing import Dict, Any, Optional
 
 from src.ml.data_pipeline import MLDataPipeline

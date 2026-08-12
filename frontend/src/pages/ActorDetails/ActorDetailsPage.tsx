@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Clapperboard, Award, Film } from 'lucide-react';
+import { ArrowLeft, Clapperboard, Film } from 'lucide-react';
 import { Actor } from '../../types';
 import { movieService } from '../../services/movieService';
 import { Card } from '../../components/ui/Card';

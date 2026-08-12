@@ -36,6 +36,7 @@ class DatabaseConnection:
             database: PostgreSQL database name.
         """
         self.db_type = db_type.lower()
+        self.db_path: Union[Path, str]
         if db_path is None:
             self.db_path = Path("data/cineverse.db")
         else:
@@ -71,8 +72,8 @@ class DatabaseConnection:
             return conn
         elif self.db_type in ("postgres", "postgresql"):
             try:
-                import psycopg2
-                import psycopg2.extras
+                import psycopg2  # type: ignore
+                import psycopg2.extras  # type: ignore
 
                 conn = psycopg2.connect(
                     host=self.host,

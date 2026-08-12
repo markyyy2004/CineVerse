@@ -13,7 +13,7 @@ export interface MovieCardProps {
   onRate?: (movie: Movie) => void;
 }
 
-export const MovieCard: React.FC<MovieCardProps> = ({ movie, onShare, onRate }) => {
+export const MovieCard: React.FC<MovieCardProps> = ({ movie, onShare, onRate: _onRate }) => {
   const { user, isAuthenticated } = useAuthStore();
   const { watchlist, toggleWatchlist } = useMovieStore();
 

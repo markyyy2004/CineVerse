@@ -25,7 +25,7 @@ export const useCommunityStore = create<CommunityState>((set, get) => ({
     set({ isLoading: true, error: null });
     try {
       const res = await communityService.getCommunities();
-      if (res.status === 'success') {
+      if (res.status === 'success' || res.success) {
         set({ communities: res.data, isLoading: false });
       }
     } catch (err: any) {
@@ -37,7 +37,7 @@ export const useCommunityStore = create<CommunityState>((set, get) => ({
     set({ isLoading: true, error: null });
     try {
       const res = await communityService.getCommunityById(id);
-      if (res.status === 'success') {
+      if (res.status === 'success' || res.success) {
         set({ selectedCommunity: res.data, isLoading: false });
       }
     } catch (err: any) {
@@ -48,7 +48,7 @@ export const useCommunityStore = create<CommunityState>((set, get) => ({
   createCommunity: async (payload) => {
     try {
       const res = await communityService.createCommunity(payload);
-      if (res.status === 'success' && res.data) {
+      if ((res.status === 'success' || res.success) && res.data) {
         set({ communities: [res.data, ...get().communities] });
         return true;
       }
@@ -61,7 +61,7 @@ export const useCommunityStore = create<CommunityState>((set, get) => ({
   joinCommunity: async (communityId: string, userId: string) => {
     try {
       const res = await communityService.joinCommunity(communityId, userId);
-      if (res.status === 'success') {
+      if (res.status === 'success' || res.success) {
         set({
           communities: get().communities.map((c) => (c.id === communityId ? { ...c, is_member: true, member_count: c.member_count + 1 } : c)),
           selectedCommunity:
@@ -80,7 +80,7 @@ export const useCommunityStore = create<CommunityState>((set, get) => ({
   leaveCommunity: async (communityId: string, userId: string) => {
     try {
       const res = await communityService.leaveCommunity(communityId, userId);
-      if (res.status === 'success') {
+      if (res.status === 'success' || res.success) {
         set({
           communities: get().communities.map((c) => (c.id === communityId ? { ...c, is_member: false, member_count: Math.max(1, c.member_count - 1) } : c)),
           selectedCommunity:

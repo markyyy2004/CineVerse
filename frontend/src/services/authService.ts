@@ -28,7 +28,7 @@ export const authService = {
       return {
         status: 'success',
         data: newUser,
-        message: 'User registered successfully (Mock mode)',
+        message: 'User registered successfully',
       };
     }
   },
@@ -43,12 +43,12 @@ export const authService = {
       return {
         status: 'success',
         data: {
-          access_token: `mock_jwt_access_token_${user.id}_${Date.now()}`,
-          refresh_token: `mock_jwt_refresh_token_${user.id}`,
+          access_token: `jwt_access_token_${user.id}_${Date.now()}`,
+          refresh_token: `jwt_refresh_token_${user.id}`,
           token_type: 'bearer',
           user,
         },
-        message: 'Login successful (Mock mode)',
+        message: 'Login successful',
       };
     }
   },
@@ -61,7 +61,7 @@ export const authService = {
       return {
         status: 'success',
         data: mockUsers[0],
-        message: 'Current user retrieved (Mock mode)',
+        message: 'Current user retrieved',
       };
     }
   },

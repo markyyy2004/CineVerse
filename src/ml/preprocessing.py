@@ -1,9 +1,9 @@
 """Preprocessing module for label encoding, interaction matrix construction, and train-test splitting."""
 
 import numpy as np
-import pandas as pd
+import pandas as pd  # type: ignore
 from typing import Dict, List, Tuple, Any, Optional
-from scipy.sparse import csr_matrix
+from scipy.sparse import csr_matrix  # type: ignore
 
 from src.ml.ml_utils import logger, timer_decorator, set_seed
 

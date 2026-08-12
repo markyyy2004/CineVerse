@@ -10,14 +10,35 @@ export interface Movie {
   poster_url?: string;
   backdrop_url?: string;
   description?: string;
+  synopsis?: string;
+  overview?: string;
   director?: string;
+
   director_id?: string;
   actors?: string[];
-  cast?: { id: string; name: string; role: string }[];
+  cast?: { id: string; name: string; role: string; profile_path?: string }[];
   streaming_platforms?: string[];
   review_count?: number;
   vote_count?: number;
   likes_count?: number;
+  tmdb_id?: string;
+  original_title?: string;
+  poster_path?: string;
+  backdrop_path?: string;
+  popularity?: number;
+  original_language?: string;
+  tagline?: string;
+  youtube_video_id?: string;
+  youtube_trailer_url?: string;
+  trailer_url?: string;
+  imdb_rating?: number;
+  imdb_vote_count?: number;
+  imdb_url?: string;
+  cineverse_rating?: number;
+  cineverse_vote_count?: number;
+  featured?: boolean;
+  trending?: boolean;
+  is_active?: boolean;
 }
 
 export interface User {
@@ -25,6 +46,8 @@ export interface User {
   username: string;
   full_name: string;
   email?: string;
+  role?: 'USER' | 'ADMIN' | string;
+  is_active?: boolean;
   age?: number;
   bio?: string;
   country?: string;
@@ -37,6 +60,7 @@ export interface User {
   activity_score?: number;
   created_at?: string;
 }
+
 
 export interface Community {
   id: string;
@@ -159,7 +183,8 @@ export interface AnalyticsSummary {
 }
 
 export interface ApiResponse<T> {
-  status: string;
+  status?: string;
+  success?: boolean;
   data: T;
   message: string;
   page?: number;

@@ -17,9 +17,15 @@ export const LoginPage: React.FC = () => {
     if (!username.trim()) return;
     const success = await login({ username, password });
     if (success) {
-      navigate('/dashboard');
+      const loggedInUser = useAuthStore.getState().user;
+      if (loggedInUser?.role?.toUpperCase() === 'ADMIN') {
+        navigate('/admin/dashboard');
+      } else {
+        navigate('/dashboard');
+      }
     }
   };
+
 
   return (
     <div className="min-h-[75vh] flex items-center justify-center py-12 px-4">

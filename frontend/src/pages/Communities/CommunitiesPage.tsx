@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Users, Plus, TrendingUp, MessageSquare, Sparkles } from 'lucide-react';
+import { Users, Plus } from 'lucide-react';
 import { useCommunityStore } from '../../store/useCommunityStore';
 import { useAuthStore } from '../../store/useAuthStore';
 import { CommunityCard } from '../../components/community/CommunityCard';

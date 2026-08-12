@@ -16,6 +16,8 @@ from src.api.routers.reviews import router as reviews_router
 from src.api.routers.watchlists import router as watchlists_router
 from src.api.routers.friendships import router as friendships_router
 from src.api.routers.mlops import router as mlops_router
+from src.api.routers.moderation import router as moderation_router
+from src.api.routers.admin import router as admin_router
 
 all_routers = [
     health_router,
@@ -34,4 +36,7 @@ all_routers = [
     watchlists_router,
     friendships_router,
     mlops_router,
+    moderation_router,
+    admin_router,
 ]
+

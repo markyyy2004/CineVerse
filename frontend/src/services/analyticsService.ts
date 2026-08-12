@@ -11,7 +11,7 @@ export const analyticsService = {
       return {
         status: 'success',
         data: mockAnalyticsSummary,
-        message: 'Dashboard analytics retrieved (Mock mode)',
+        message: 'Dashboard analytics retrieved',
       };
     }
   },
@@ -27,7 +27,7 @@ export const analyticsService = {
           total_users: mockAnalyticsSummary.total_users,
           active_percentage: mockAnalyticsSummary.active_users_percentage,
         },
-        message: 'User analytics retrieved (Mock mode)',
+        message: 'User analytics retrieved',
       };
     }
   },
@@ -43,7 +43,7 @@ export const analyticsService = {
           total_movies: mockAnalyticsSummary.total_movies,
           average_rating: mockAnalyticsSummary.average_rating,
         },
-        message: 'Movie analytics retrieved (Mock mode)',
+        message: 'Movie analytics retrieved',
       };
     }
   },

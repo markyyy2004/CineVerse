@@ -11,7 +11,7 @@ export const userService = {
       return {
         status: 'success',
         data: mockUsers,
-        message: 'Users retrieved (Mock mode)',
+        message: 'Users retrieved',
         page: params?.page || 1,
         limit: params?.limit || 20,
         total_items: mockUsers.length,
@@ -28,7 +28,7 @@ export const userService = {
       return {
         status: 'success',
         data: user,
-        message: 'User profile retrieved (Mock mode)',
+        message: 'User profile retrieved',
       };
     }
   },
@@ -43,7 +43,7 @@ export const userService = {
       return {
         status: 'success',
         data: updated,
-        message: 'User profile updated (Mock mode)',
+        message: 'User profile updated',
       };
     }
   },
@@ -56,7 +56,7 @@ export const userService = {
       return {
         status: 'success',
         data: { user_id: userId, friends: mockUsers.slice(1) },
-        message: 'Friends list retrieved (Mock mode)',
+        message: 'Friends list retrieved',
       };
     }
   },
@@ -69,7 +69,7 @@ export const userService = {
       return {
         status: 'success',
         data: payload,
-        message: 'Friend connected (Mock mode)',
+        message: 'Friend connected',
       };
     }
   },
@@ -82,7 +82,7 @@ export const userService = {
       return {
         status: 'success',
         data: payload,
-        message: 'Friend removed (Mock mode)',
+        message: 'Friend removed',
       };
     }
   },

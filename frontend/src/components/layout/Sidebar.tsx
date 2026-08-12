@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Film, Compass, Users, BarChart3, Search, Settings, Heart, Home, X } from 'lucide-react';
+import { LayoutDashboard, Film, Compass, Users, BarChart3, Search, Settings, Heart, Home, X, ShieldCheck } from 'lucide-react';
 import { useAuthStore } from '../../store/useAuthStore';
 import { useMovieStore } from '../../store/useMovieStore';
 import { cn } from '../../utils/cn';
@@ -11,19 +11,23 @@ export interface SidebarProps {
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => {
-  const { isAuthenticated } = useAuthStore();
+  const { isAuthenticated, user } = useAuthStore();
   const { watchlist } = useMovieStore();
+  const isAdmin = user?.role?.toUpperCase() === 'ADMIN';
 
   const navItems = [
     { label: 'Home', path: '/', icon: Home, public: true },
+    ...(isAdmin ? [{ label: 'Admin Panel', path: '/admin/dashboard', icon: ShieldCheck, public: false, adminOnly: true }] : []),
     { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard, public: false },
     { label: 'Movies', path: '/movies', icon: Film, public: true },
     { label: 'Recommendations', path: '/recommendations', icon: Compass, public: false },
+    { label: 'My Watchlist', path: '/watchlist', icon: Heart, public: false },
     { label: 'Communities', path: '/communities', icon: Users, public: false },
-    { label: 'Universal Search', path: '/search', icon: Search, public: true },
-    { label: 'Analytics BI', path: '/analytics', icon: BarChart3, public: false },
+    { label: 'Search', path: '/search', icon: Search, public: true },
+    { label: 'Analytics', path: '/analytics', icon: BarChart3, public: false },
     { label: 'Settings', path: '/settings', icon: Settings, public: true },
   ];
+
 
   return (
     <>
@@ -51,9 +55,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
           </div>
 
           <div className="mb-6 px-3 py-2 bg-gradient-to-r from-rose-950/40 via-slate-900 to-purple-950/30 rounded-2xl border border-rose-500/20">
-            <p className="text-xs uppercase tracking-wider font-semibold text-rose-400">Phase 13 Active</p>
-            <p className="text-xs text-slate-400 font-medium mt-0.5">FastAPI + React 19 Frontend</p>
+            <p className="text-xs uppercase tracking-wider font-semibold text-rose-400">CineVerse Platform</p>
+            <p className="text-xs text-slate-400 font-medium mt-0.5">Discover Movies You'll Love</p>
           </div>
+
 
           <nav className="space-y-1.5">
             {navItems.map((item) => {
@@ -83,20 +88,24 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
 
         {/* Watchlist Counter */}
         {isAuthenticated && (
-          <div className="p-3 bg-slate-900/90 border border-slate-800 rounded-2xl flex items-center justify-between">
+          <NavLink
+            to="/watchlist"
+            onClick={onClose}
+            className="p-3 bg-slate-900/90 hover:bg-slate-900 border border-slate-800 rounded-2xl flex items-center justify-between transition-colors group cursor-pointer"
+          >
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center">
-                <Heart className="w-4 h-4" />
+              <div className="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <Heart className="w-4 h-4 fill-rose-500/30" />
               </div>
               <div className="text-left">
-                <p className="text-xs font-bold text-slate-200">Watchlist</p>
+                <p className="text-xs font-bold text-slate-200 group-hover:text-rose-400 transition-colors">Watchlist</p>
                 <p className="text-[10px] text-slate-400">{watchlist.length} saved movies</p>
               </div>
             </div>
             <span className="text-xs font-black text-rose-400 bg-rose-500/15 px-2 py-0.5 rounded-full border border-rose-500/30">
               {watchlist.length}
             </span>
-          </div>
+          </NavLink>
         )}
       </aside>
     </>

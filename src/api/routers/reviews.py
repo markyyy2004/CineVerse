@@ -60,6 +60,16 @@ def get_movie_reviews(movie_id: str):
     return success_response(data=formatted, message="Movie reviews retrieved")
 
 
+@router.get("/insights/{movie_id}", summary="Get NLP Review Intelligence & Aspect Insights")
+def get_review_insights(movie_id: str):
+    """Computes NLP sentiment analysis, topic extraction, and aspect insights for a movie."""
+    from src.analytics.review_nlp import default_nlp_service
+    repo = ReviewRepository()
+    reviews = repo.get_reviews_for_movie(movie_id)
+    insights = default_nlp_service.analyze_movie_reviews(reviews)
+    return success_response(data=insights, message=f"Review NLP insights computed for movie '{movie_id}'")
+
+
 @router.delete("/{review_id}", summary="Delete a review")
 def delete_review(review_id: str):
     """Deletes a review."""

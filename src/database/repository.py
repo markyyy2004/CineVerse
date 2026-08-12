@@ -32,6 +32,12 @@ class MovieRepository(BaseRepository[Dict[str, Any]]):
         """Retrieves movies directed by specified director ID."""
         return self.find_by({"director_id": director_id})
 
+    def get_by_tmdb_id(self, tmdb_id: str) -> Optional[Dict[str, Any]]:
+        """Retrieves movie record by TMDB ID."""
+        res = self.find_by({"tmdb_id": str(tmdb_id)}, limit=1)
+        return res[0] if res else None
+
+
 
 class ActorRepository(BaseRepository[Dict[str, Any]]):
     """Repository for Actor entity operations."""

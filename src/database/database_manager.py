@@ -1,7 +1,7 @@
 """High-level Database Manager interface for executing SQL queries, scripts, and batch operations."""
 
 import time
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
 from src.database.connection import DatabaseConnection, default_connection_manager
 from src.database.database_logger import get_db_logger
@@ -65,7 +65,7 @@ class DatabaseManager:
             conn.commit()
             logger.info("Executed SQL script successfully.")
 
-    def execute_batch(self, sql: str, params_list: List[Union[Tuple[Any, ...], List[Any]]]) -> int:
+    def execute_batch(self, sql: str, params_list: Sequence[Any]) -> int:
         """Executes a single SQL query repeatedly with a list of parameter tuples (batch insert)."""
         start_time = time.time()
         with self.connection_manager.get_connection() as conn:

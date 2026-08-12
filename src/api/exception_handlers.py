@@ -7,15 +7,17 @@ from fastapi.exceptions import RequestValidationError
 from src.api.schemas.common_schema import error_response
 
 
-async def http_exception_handler(request: Request, exc: HTTPException) -> JSONResponse:
+async def http_exception_handler(request: Request, exc: Exception) -> JSONResponse:
     """Handles HTTPExceptions with standardized error envelope."""
-    payload = error_response(error_message=str(exc.detail))
-    return JSONResponse(status_code=exc.status_code, content=payload)
+    detail = getattr(exc, "detail", str(exc))
+    status_code = getattr(exc, "status_code", status.HTTP_500_INTERNAL_SERVER_ERROR)
+    payload = error_response(error_message=str(detail))
+    return JSONResponse(status_code=status_code, content=payload)
 
 
-async def validation_exception_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
+async def validation_exception_handler(request: Request, exc: Exception) -> JSONResponse:
     """Handles Pydantic request validation errors."""
-    errors = exc.errors()
+    errors: list = getattr(exc, "errors", lambda: [])()
     error_msg = f"Validation Error: {errors[0]['msg']} at {errors[0]['loc']}" if errors else "Invalid request payload"
     payload = error_response(error_message=error_msg, data={"validation_errors": errors})
     return JSONResponse(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, content=payload)

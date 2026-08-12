@@ -54,7 +54,7 @@ class RecommendationHistory:
 
     def get_most_recommended_users(self, limit: int = 10) -> List[Tuple[str, int]]:
         """Finds user IDs most frequently suggested across all recommendations."""
-        counter = Counter()
+        counter: Counter[str] = Counter()
         for event in self._history:
             counter.update(event.suggested_user_ids)
         return counter.most_common(limit)

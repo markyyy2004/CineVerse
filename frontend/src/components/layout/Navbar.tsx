@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Film, Search, Sun, Moon, LogIn, UserPlus, LogOut, User as UserIcon, Settings as SettingsIcon, Menu, X } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Film, Search, Sun, Moon, LogIn, UserPlus, LogOut, User as UserIcon, Settings as SettingsIcon, Menu, ShieldCheck } from 'lucide-react';
+
 import { useAuthStore } from '../../store/useAuthStore';
 import { useThemeStore } from '../../store/useThemeStore';
 import { Avatar } from '../ui/Avatar';
@@ -14,7 +15,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar }) => {
   const { user, isAuthenticated, logout } = useAuthStore();
   const { theme, toggleTheme } = useThemeStore();
   const navigate = useNavigate();
-  const location = useLocation();
   const [searchQuery, setSearchQuery] = useState('');
   const [userMenuOpen, setUserMenuOpen] = useState(false);
 
@@ -47,7 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar }) => {
                 CINE<span className="text-rose-500">VERSE</span>
               </span>
               <span className="text-[9px] uppercase tracking-widest text-slate-400 font-semibold -mt-1">
-                Social Cinema
+                AI Movie Discovery
               </span>
             </div>
           </Link>
@@ -59,7 +59,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar }) => {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search movies, actors, directors, communities..."
+            placeholder="Search movies, actors, directors, genres..."
             className="w-full bg-slate-900/90 text-slate-200 border border-slate-800 rounded-full pl-10 pr-4 py-2 text-sm placeholder:text-slate-500 focus:outline-none focus:border-rose-500 focus:ring-1 focus:ring-rose-500 transition-all"
           />
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -93,10 +93,26 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar }) => {
                   className="absolute right-0 mt-2 w-56 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-200"
                   onClick={() => setUserMenuOpen(false)}
                 >
-                  <div className="px-4 py-2 border-b border-slate-800">
-                    <p className="text-sm font-bold text-slate-100">{user.full_name}</p>
-                    <p className="text-xs text-slate-400">@{user.username}</p>
+                  <div className="px-4 py-2 border-b border-slate-800 flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-bold text-slate-100">{user.full_name}</p>
+                      <p className="text-xs text-slate-400">@{user.username}</p>
+                    </div>
+                    {user?.role?.toUpperCase() === 'ADMIN' && (
+                      <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                        ADMIN
+                      </span>
+                    )}
                   </div>
+                  {user?.role?.toUpperCase() === 'ADMIN' && (
+                    <Link
+                      to="/admin/dashboard"
+                      className="flex items-center gap-2.5 px-4 py-2 text-sm font-semibold text-amber-400 hover:text-amber-300 hover:bg-slate-800 transition-colors"
+                    >
+                      <ShieldCheck className="w-4 h-4 text-amber-400" />
+                      <span>Admin Control Center</span>
+                    </Link>
+                  )}
                   <Link
                     to={`/profile/${user.id}`}
                     className="flex items-center gap-2.5 px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
@@ -111,6 +127,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar }) => {
                     <SettingsIcon className="w-4 h-4 text-cyan-400" />
                     <span>Account Settings</span>
                   </Link>
+
                   <div className="border-t border-slate-800 mt-1 pt-1">
                     <button
                       onClick={logout}

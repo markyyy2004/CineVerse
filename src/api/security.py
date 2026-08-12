@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 from typing import Dict, Any, Optional
 
 import jwt
-from passlib.context import CryptContext
+from passlib.context import CryptContext  # type: ignore
 from src.api.config import settings
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
@@ -60,3 +60,33 @@ def decode_token(token: str) -> Dict[str, Any]:
         raise ValueError("Token has expired.")
     except jwt.InvalidTokenError:
         raise ValueError("Invalid authentication token.")
+
+
+from enum import Enum
+
+class UserRole(str, Enum):
+    USER = "USER"
+    REVIEWER = "REVIEWER"
+    CRITIC = "CRITIC"
+    MODERATOR = "MODERATOR"
+    ADMIN = "ADMIN"
+
+
+ROLE_HIERARCHY = {
+    UserRole.USER: 1,
+    UserRole.REVIEWER: 2,
+    UserRole.CRITIC: 3,
+    UserRole.MODERATOR: 4,
+    UserRole.ADMIN: 5,
+}
+
+
+def check_role_permission(user_role: str, required_role: UserRole) -> bool:
+    """Verifies user role satisfies required permission level."""
+    try:
+        current_level = ROLE_HIERARCHY.get(UserRole(user_role.upper()), 1)
+        required_level = ROLE_HIERARCHY.get(required_role, 1)
+        return current_level >= required_level
+    except Exception:
+        return False
+

@@ -50,7 +50,7 @@ class MovieRecommendationHistory:
         )
 
     def get_most_recommended_movies(self, limit: int = 10) -> List[Tuple[str, int]]:
-        counter = Counter()
+        counter: Counter[str] = Counter()
         for event in self._history:
             counter.update(event.suggested_movie_ids)
         return counter.most_common(limit)

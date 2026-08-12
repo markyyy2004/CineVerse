@@ -4,7 +4,7 @@ Exposes high-level data access APIs with automatic caching, validation, and erro
 """
 
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional, cast
 
 from config.settings import settings
 from src.data_loader.cache import CacheManager
@@ -21,7 +21,6 @@ class DataLoader:
         "movies": "movies.json",
         "actors": "actors.json",
         "directors": "directors.json",
-        "genres": "genres.json",
         "communities": "communities.json",
         "ratings": "ratings.json",
         "reviews": "reviews.json",
@@ -29,17 +28,15 @@ class DataLoader:
         "watchlists": "watchlists.json",
         "countries": "countries.json",
         "languages": "languages.json",
-        "studios": "studios.json",
-        "streaming_platforms": "streaming_platforms.json",
-        "awards": "awards.json",
+        "genres": "genres.json",
     }
 
-    def __init__(self, data_dir: Optional[Path] = None, use_cache: bool = True):
-        """Initializes DataLoader with target directory and caching preferences.
+    def __init__(self, data_dir: Optional[Path] = None, use_cache: bool = True) -> None:
+        """Initializes DataLoader.
 
         Args:
             data_dir: Path to raw dataset directory. Defaults to settings.RAW_DATA_DIR.
-            use_cache: Flag enabling in-memory dataset caching.
+            use_cache: If True, uses in-memory caching for loaded datasets.
         """
         self.data_dir = data_dir or settings.RAW_DATA_DIR
         self.use_cache = use_cache
@@ -61,12 +58,12 @@ class DataLoader:
     def load_dataset(
         self, dataset_name: str, validate: bool = True, force_reload: bool = False
     ) -> List[Dict[str, Any]]:
-        """Generic loader method for any registered dataset.
+        """Generic loader method for any entity dataset.
 
         Args:
-            dataset_name: Name key of the dataset (e.g., 'users', 'movies').
-            validate: Whether to run dataset validation.
-            force_reload: Forces reading from disk bypassing cache.
+            dataset_name: Name of dataset entity (e.g. 'users', 'movies').
+            validate: Whether to run schema validation checks.
+            force_reload: Bypass cache and re-read from disk.
 
         Returns:
             List of dictionary records.
@@ -76,7 +73,9 @@ class DataLoader:
 
         if self.use_cache and not force_reload and self.cache.has(clean_name):
             logger.info(f"Returning cached data for '{clean_name}'.")
-            return self.cache.get(clean_name)
+            cached = self.cache.get(clean_name)
+            if cached is not None:
+                return cast(List[Dict[str, Any]], cached)
 
         file_path = self.data_dir / filename
         data = FileLoader.load_json(file_path)
@@ -91,7 +90,7 @@ class DataLoader:
 
     def _validate_entity(self, name: str, data: List[Dict[str, Any]]) -> None:
         """Internal router executing entity-specific validations."""
-        validator_map = {
+        validator_map: Dict[str, Callable[[List[Dict[str, Any]]], Any]] = {
             "users": DatasetValidator.validate_users,
             "movies": DatasetValidator.validate_movies,
             "actors": DatasetValidator.validate_actors,

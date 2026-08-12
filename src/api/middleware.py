@@ -13,7 +13,7 @@ api_logger = setup_logger("api_logger", log_file=api_log_file)
 
 
 class LoggingAndTimingMiddleware(BaseHTTPMiddleware):
-    """Middleware for measuring execution time and logging HTTP requests to logs/api.log."""
+    """Middleware for measuring execution time and logging HTTP requests in structured format to logs/api.log."""
 
     async def dispatch(self, request: Request, call_next) -> Response:
         start_time = time.time()
@@ -22,11 +22,14 @@ class LoggingAndTimingMiddleware(BaseHTTPMiddleware):
         
         process_time_ms = (time.time() - start_time) * 1000.0
         response.headers["X-Process-Time-Ms"] = f"{process_time_ms:.2f}"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["X-Content-Type-Options"] = "nosniff"
 
-        client_host = request.client.host if request.client else "unknown"
-        user_agent = request.headers.get("user-agent", "unknown")
-        
-        log_msg = f"{request.method} {request.url.path} | Status: {response.status_code} | Duration: {process_time_ms:.2f}ms | Client: {client_host}"
+        # Extract user_id from path if present (e.g. /recommendations/u1)
+        path_parts = [p for p in request.url.path.split("/") if p]
+        user_id_str = path_parts[-1] if len(path_parts) > 1 and path_parts[-1].startswith("u") else "anonymous"
+
+        log_msg = f"{request.method} {request.url.path} | status={response.status_code} | user_id={user_id_str} | latency={process_time_ms:.1f}ms | model=hybrid_v3"
         api_logger.info(log_msg)
 
         return response

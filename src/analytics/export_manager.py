@@ -5,11 +5,11 @@ import json
 from pathlib import Path
 from typing import Dict, List, Any, Optional
 
-import pandas as pd
-from reportlab.lib.pagesizes import letter
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
-from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-from reportlab.lib import colors
+import pandas as pd  # type: ignore
+from reportlab.lib.pagesizes import letter  # type: ignore
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle  # type: ignore
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle  # type: ignore
+from reportlab.lib import colors  # type: ignore
 
 from src.utilities.logger import setup_logger
 

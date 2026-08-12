@@ -1,7 +1,7 @@
 """Feature engineering module extracting user preference profiles and movie item feature vectors."""
 
 import numpy as np
-import pandas as pd
+import pandas as pd  # type: ignore
 from typing import Dict, List, Any, Optional
 
 from src.ml.ml_utils import logger, timer_decorator, min_max_normalize

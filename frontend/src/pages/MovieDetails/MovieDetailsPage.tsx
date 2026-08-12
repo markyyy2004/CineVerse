@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Star, Clock, Heart, Share2, MessageSquare, ThumbsUp, Play, ArrowLeft, Tv, UserCheck } from 'lucide-react';
+import { Star, Clock, Heart, Share2, MessageSquare, ThumbsUp, ArrowLeft, Tv, Play, LogIn } from 'lucide-react';
 import { useMovieStore } from '../../store/useMovieStore';
 import { useAuthStore } from '../../store/useAuthStore';
 import { Button } from '../../components/ui/Button';
@@ -8,17 +8,19 @@ import { Badge } from '../../components/ui/Badge';
 import { Card } from '../../components/ui/Card';
 import { ReviewModal } from '../../components/movie/ReviewModal';
 import { RatingModal } from '../../components/movie/RatingModal';
+import { TrailerModal } from '../../components/movie/TrailerModal';
 import { MovieCard } from '../../components/movie/MovieCard';
 import { ToastNotification } from '../../components/shared/ToastNotification';
 
 export const MovieDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const { selectedMovie, movies, reviews, isLoading, fetchMovieById, toggleWatchlist, watchlist, addReview } = useMovieStore();
+  const { selectedMovie, userRating, movies, reviews, isLoading, fetchMovieById, toggleWatchlist, watchlist, rateMovie, addReview } = useMovieStore();
   const { user, isAuthenticated } = useAuthStore();
 
   const [isReviewOpen, setIsReviewOpen] = useState(false);
   const [isRatingOpen, setIsRatingOpen] = useState(false);
-  const [likesCount, setLikesCount] = useState(1450);
+  const [isTrailerOpen, setIsTrailerOpen] = useState(false);
+  const [likesCount, setLikesCount] = useState(0);
   const [isLiked, setIsLiked] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -26,8 +28,14 @@ export const MovieDetailsPage: React.FC = () => {
   const isSaved = watchlist.some((w) => w.movie_id === movieId);
 
   useEffect(() => {
-    fetchMovieById(movieId);
-  }, [movieId, fetchMovieById]);
+    fetchMovieById(movieId, user?.id);
+  }, [movieId, user?.id, fetchMovieById]);
+
+  useEffect(() => {
+    if (selectedMovie) {
+      setLikesCount(selectedMovie.likes_count || 0);
+    }
+  }, [selectedMovie]);
 
   if (isLoading || !selectedMovie) {
     return (
@@ -37,11 +45,29 @@ export const MovieDetailsPage: React.FC = () => {
     );
   }
 
-  const handleWatchlist = () => {
-    if (user) {
-      toggleWatchlist(user.id, selectedMovie.id);
-      setToastMessage(isSaved ? 'Removed from Watchlist' : 'Added to Watchlist!');
+  const handleWatchlist = async () => {
+    if (!isAuthenticated || !user) {
+      setToastMessage('Sign in to add movies to your watchlist.');
+      return;
     }
+    await toggleWatchlist(user.id, selectedMovie.id);
+    setToastMessage(isSaved ? 'Removed from Watchlist' : 'Added to Watchlist!');
+  };
+
+  const handleRateClick = () => {
+    if (!isAuthenticated || !user) {
+      setToastMessage('Sign in to rate this movie.');
+      return;
+    }
+    setIsRatingOpen(true);
+  };
+
+  const handleReviewClick = () => {
+    if (!isAuthenticated || !user) {
+      setToastMessage('Sign in to write a review.');
+      return;
+    }
+    setIsReviewOpen(true);
   };
 
   const handleLike = () => {
@@ -60,10 +86,28 @@ export const MovieDetailsPage: React.FC = () => {
     setToastMessage('Movie link copied to clipboard!');
   };
 
+  const handleRatingSubmit = async (score: number) => {
+    if (!user) return;
+    const success = await rateMovie(user.id, selectedMovie.id, score);
+    if (success) {
+      setToastMessage(`Your rating of ${score}★ has been saved!`);
+    } else {
+      setToastMessage('Unable to log rating. Please try again.');
+    }
+  };
+
   const handleReviewSubmit = async (reviewText: string, rating: number) => {
     if (!user) return;
-    await addReview({ user_id: user.id, movie_id: selectedMovie.id, review_text: reviewText, rating });
-    setToastMessage('Review published successfully!');
+    const success = await addReview({ user_id: user.id, movie_id: selectedMovie.id, review_text: reviewText, rating });
+    if (success) {
+      // Also log rating if user selected one
+      if (rating) {
+        await rateMovie(user.id, selectedMovie.id, rating);
+      }
+      setToastMessage('Review published successfully!');
+    } else {
+      setToastMessage('Unable to publish review. Please try again.');
+    }
   };
 
   return (
@@ -90,10 +134,29 @@ export const MovieDetailsPage: React.FC = () => {
         <div className="relative z-10 flex-1 space-y-4">
           <div className="flex items-center gap-2 flex-wrap">
             <Badge variant="rose">{selectedMovie.genre}</Badge>
-            <Badge variant="gold" className="gap-1 font-bold">
-              <Star className="w-3.5 h-3.5 fill-amber-400" />
-              <span>IMDb {selectedMovie.rating.toFixed(1)}</span>
+            {selectedMovie.imdb_rating ? (
+              <Badge variant="gold" className="gap-1 font-bold">
+                <Star className="w-3.5 h-3.5 fill-amber-400" />
+                <span>IMDb {selectedMovie.imdb_rating.toFixed(1)} / 10</span>
+              </Badge>
+            ) : null}
+            <Badge variant="purple" className="gap-1 font-bold">
+              <Star className="w-3.5 h-3.5 fill-purple-400" />
+              <span>
+                CineVerse:{' '}
+                {selectedMovie.rating && selectedMovie.rating > 0
+                  ? `${selectedMovie.rating.toFixed(1)} / 10${
+                      selectedMovie.vote_count ? ` (${selectedMovie.vote_count.toLocaleString()} ratings)` : ''
+                    }`
+                  : 'No ratings yet'}
+              </span>
             </Badge>
+            {userRating && (
+              <Badge variant="green" className="gap-1 font-bold">
+                <Star className="w-3.5 h-3.5 fill-emerald-400" />
+                <span>Your rating: {userRating.score} ★</span>
+              </Badge>
+            )}
             <span className="text-xs text-slate-400 flex items-center gap-1 font-semibold">
               <Clock className="w-3.5 h-3.5" /> {selectedMovie.duration_minutes} min
             </span>
@@ -103,6 +166,12 @@ export const MovieDetailsPage: React.FC = () => {
             {selectedMovie.title} <span className="text-slate-400 text-2xl font-normal">({selectedMovie.release_year})</span>
           </h1>
 
+          {selectedMovie.tagline && (
+            <p className="text-xs italic font-medium text-rose-400">
+              "{selectedMovie.tagline}"
+            </p>
+          )}
+
           <p className="text-sm text-slate-300 leading-relaxed max-w-3xl">
             {selectedMovie.description}
           </p>
@@ -111,35 +180,40 @@ export const MovieDetailsPage: React.FC = () => {
             <span>Director: <Link to={`/directors/${selectedMovie.director_id || 'd1'}`} className="text-rose-400 hover:underline">{selectedMovie.director || 'Christopher Nolan'}</Link></span>
           </div>
 
-          {/* Action Buttons: Watchlist, Rate, Review, Like, Share */}
+          {/* Action Buttons: Watch Trailer, Watchlist, Rate, Review, Like, Share */}
           <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800/80">
-            {isAuthenticated && (
-              <>
-                <Button
-                  onClick={handleWatchlist}
-                  variant={isSaved ? 'secondary' : 'primary'}
-                  leftIcon={<Heart className={`w-4 h-4 ${isSaved ? 'fill-rose-400 text-rose-400' : ''}`} />}
-                >
-                  {isSaved ? 'In Watchlist' : 'Add Watchlist'}
-                </Button>
+            <Button
+              onClick={() => setIsTrailerOpen(true)}
+              variant="primary"
+              leftIcon={<Play className="w-4 h-4 fill-white" />}
+              className="shadow-lg shadow-rose-600/30"
+            >
+              Watch Trailer
+            </Button>
 
-                <Button
-                  onClick={() => setIsRatingOpen(true)}
-                  variant="gold"
-                  leftIcon={<Star className="w-4 h-4 fill-slate-950" />}
-                >
-                  Rate Movie
-                </Button>
+            <Button
+              onClick={handleWatchlist}
+              variant={isSaved ? 'secondary' : 'outline'}
+              leftIcon={<Heart className={`w-4 h-4 ${isSaved ? 'fill-rose-400 text-rose-400' : ''}`} />}
+            >
+              {isSaved ? 'In Watchlist' : '+ Watchlist'}
+            </Button>
 
-                <Button
-                  onClick={() => setIsReviewOpen(true)}
-                  variant="outline"
-                  leftIcon={<MessageSquare className="w-4 h-4" />}
-                >
-                  Write Review
-                </Button>
-              </>
-            )}
+            <Button
+              onClick={handleRateClick}
+              variant="gold"
+              leftIcon={<Star className="w-4 h-4 fill-slate-950" />}
+            >
+              {userRating ? `Edit Rating (${userRating.score}★)` : 'Rate Movie'}
+            </Button>
+
+            <Button
+              onClick={handleReviewClick}
+              variant="outline"
+              leftIcon={<MessageSquare className="w-4 h-4" />}
+            >
+              Write Review
+            </Button>
 
             <Button
               onClick={handleLike}
@@ -199,34 +273,38 @@ export const MovieDetailsPage: React.FC = () => {
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="text-2xl font-bold font-heading text-slate-100">Reviews ({reviews.length})</h3>
-          {isAuthenticated && (
-            <Button size="sm" variant="primary" onClick={() => setIsReviewOpen(true)}>
-              + Write Review
-            </Button>
-          )}
+          <Button size="sm" variant="primary" onClick={handleReviewClick}>
+            + Write Review
+          </Button>
         </div>
 
-        <div className="space-y-4">
-          {reviews.map((rev) => (
-            <Card key={rev.id} className="p-5 space-y-2">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <img src={rev.user_avatar} alt={rev.user_name} className="w-9 h-9 rounded-full object-cover ring-2 ring-slate-800" />
-                  <div>
-                    <h4 className="font-bold text-slate-100 text-sm">{rev.user_name}</h4>
-                    <p className="text-[11px] text-slate-500">{rev.timestamp}</p>
+        {reviews.length > 0 ? (
+          <div className="space-y-4">
+            {reviews.map((rev) => (
+              <Card key={rev.id} className="p-5 space-y-2">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <img src={rev.user_avatar} alt={rev.user_name} className="w-9 h-9 rounded-full object-cover ring-2 ring-slate-800" />
+                    <div>
+                      <h4 className="font-bold text-slate-100 text-sm">{rev.user_name}</h4>
+                      <p className="text-[11px] text-slate-500">{rev.timestamp}</p>
+                    </div>
                   </div>
+                  <Badge variant="gold" className="font-bold">
+                    {rev.rating || 5.0} ★
+                  </Badge>
                 </div>
-                <Badge variant="gold" className="font-bold">
-                  {rev.rating || 5.0} ★
-                </Badge>
-              </div>
-              <p className="text-sm text-slate-300 leading-relaxed font-sans pt-1">
-                "{rev.review_text}"
-              </p>
-            </Card>
-          ))}
-        </div>
+                <p className="text-sm text-slate-300 leading-relaxed font-sans pt-1">
+                  "{rev.review_text}"
+                </p>
+              </Card>
+            ))}
+          </div>
+        ) : (
+          <div className="p-8 text-center bg-slate-900/40 border border-slate-800 rounded-2xl text-slate-400 text-sm">
+            No reviews yet. Be the first to share your thoughts.
+          </div>
+        )}
       </section>
 
       {/* Related Movie Recommendations */}
@@ -251,9 +329,13 @@ export const MovieDetailsPage: React.FC = () => {
         isOpen={isRatingOpen}
         onClose={() => setIsRatingOpen(false)}
         movie={selectedMovie}
-        onSubmit={async (score) => {
-          setToastMessage(`Logged ${score}★ rating for ${selectedMovie.title}!`);
-        }}
+        onSubmit={handleRatingSubmit}
+      />
+
+      <TrailerModal
+        isOpen={isTrailerOpen}
+        onClose={() => setIsTrailerOpen(false)}
+        movie={selectedMovie}
       />
 
       <ToastNotification
@@ -264,3 +346,5 @@ export const MovieDetailsPage: React.FC = () => {
     </div>
   );
 };
+
+export default MovieDetailsPage;

@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { Movie, WatchlistItem, Review } from '../types';
+import { Movie, WatchlistItem, Review, Rating } from '../types';
 import { movieService } from '../services/movieService';
 
 interface MovieState {
@@ -7,6 +7,7 @@ interface MovieState {
   trendingMovies: Movie[];
   popularMovies: Movie[];
   selectedMovie: Movie | null;
+  userRating: Rating | null;
   watchlist: WatchlistItem[];
   reviews: Review[];
   isLoading: boolean;
@@ -16,9 +17,11 @@ interface MovieState {
 
   fetchMovies: (genre?: string, sort?: string) => Promise<void>;
   fetchTrending: () => Promise<void>;
-  fetchMovieById: (id: string) => Promise<void>;
+  fetchMovieById: (id: string, userId?: string) => Promise<void>;
+  fetchUserRating: (userId: string, movieId: string) => Promise<void>;
   fetchWatchlist: (userId: string) => Promise<void>;
   toggleWatchlist: (userId: string, movieId: string) => Promise<boolean>;
+  rateMovie: (userId: string, movieId: string, score: number) => Promise<boolean>;
   addReview: (payload: { user_id: string; movie_id: string; review_text: string; rating?: number }) => Promise<boolean>;
   setGenreFilter: (genre: string) => void;
   setSortBy: (sort: string) => void;
@@ -29,6 +32,7 @@ export const useMovieStore = create<MovieState>((set, get) => ({
   trendingMovies: [],
   popularMovies: [],
   selectedMovie: null,
+  userRating: null,
   watchlist: [],
   reviews: [],
   isLoading: false,
@@ -42,7 +46,7 @@ export const useMovieStore = create<MovieState>((set, get) => ({
       const g = genre ?? get().selectedGenre;
       const s = sort ?? get().sortBy;
       const res = await movieService.getMovies({ genre: g, sort: s });
-      if (res.status === 'success') {
+      if (res.status === 'success' || res.success) {
         const raw = res.data as any;
         const movieList = Array.isArray(raw) ? raw : (raw?.data || []);
         set({ movies: movieList, isLoading: false });
@@ -57,7 +61,7 @@ export const useMovieStore = create<MovieState>((set, get) => ({
   fetchTrending: async () => {
     try {
       const res = await movieService.getTrendingMovies(8);
-      if (res.status === 'success') {
+      if (res.status === 'success' || res.success) {
         const raw = res.data as any;
         const movieList = Array.isArray(raw) ? raw : (raw?.data || []);
         set({ trendingMovies: movieList });
@@ -67,8 +71,8 @@ export const useMovieStore = create<MovieState>((set, get) => ({
     }
   },
 
-  fetchMovieById: async (id: string) => {
-    set({ isLoading: true, error: null });
+  fetchMovieById: async (id: string, userId?: string) => {
+    set({ isLoading: true, error: null, userRating: null });
     try {
       const movieRes = await movieService.getMovieById(id);
       const reviewsRes = await movieService.getMovieReviews(id);
@@ -83,15 +87,32 @@ export const useMovieStore = create<MovieState>((set, get) => ({
         reviews: reviewList,
         isLoading: false,
       });
+
+      if (userId) {
+        get().fetchUserRating(userId, id);
+      }
     } catch (err: any) {
       set({ isLoading: false, error: err?.message || 'Movie not found' });
+    }
+  },
+
+  fetchUserRating: async (userId: string, movieId: string) => {
+    try {
+      const res = await movieService.getUserRatingForMovie(userId, movieId);
+      if ((res.status === 'success' || res.success) && res.data) {
+        set({ userRating: res.data });
+      } else {
+        set({ userRating: null });
+      }
+    } catch {
+      set({ userRating: null });
     }
   },
 
   fetchWatchlist: async (userId: string) => {
     try {
       const res = await movieService.getUserWatchlist(userId);
-      if (res.status === 'success') {
+      if (res.status === 'success' || res.success) {
         const raw = res.data as any;
         const list = Array.isArray(raw) ? raw : (raw?.data || []);
         set({ watchlist: list });
@@ -120,10 +141,25 @@ export const useMovieStore = create<MovieState>((set, get) => ({
     }
   },
 
+  rateMovie: async (userId: string, movieId: string, score: number) => {
+    try {
+      const res = await movieService.rateMovie({ user_id: userId, movie_id: movieId, score });
+      if ((res.status === 'success' || res.success) && res.data) {
+        set({ userRating: res.data });
+        // Refresh movie details to update CineVerse average rating & vote count
+        await get().fetchMovieById(movieId, userId);
+        return true;
+      }
+      return false;
+    } catch {
+      return false;
+    }
+  },
+
   addReview: async (payload) => {
     try {
       const res = await movieService.createReview(payload);
-      if (res.status === 'success' && res.data) {
+      if ((res.status === 'success' || res.success) && res.data) {
         set({ reviews: [res.data, ...get().reviews] });
         return true;
       }

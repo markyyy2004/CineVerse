@@ -24,7 +24,7 @@ export const useUserStore = create<UserState>((set, get) => ({
     set({ isLoading: true, error: null });
     try {
       const res = await userService.getUserById(userId);
-      if (res.status === 'success') {
+      if (res.status === 'success' || res.success) {
         set({ profileUser: res.data, isLoading: false });
       }
     } catch (err: any) {
@@ -35,7 +35,7 @@ export const useUserStore = create<UserState>((set, get) => ({
   fetchFriends: async (userId: string) => {
     try {
       const res = await userService.getFriends(userId);
-      if (res.status === 'success') {
+      if (res.status === 'success' || res.success) {
         set({ friends: res.data.friends });
       }
     } catch (err: any) {
@@ -46,7 +46,7 @@ export const useUserStore = create<UserState>((set, get) => ({
   addFriend: async (currentUserId: string, targetUserId: string) => {
     try {
       const res = await userService.addFriend({ user_id: currentUserId, friend_id: targetUserId });
-      if (res.status === 'success') {
+      if (res.status === 'success' || res.success) {
         get().fetchFriends(currentUserId);
         return true;
       }
@@ -59,7 +59,7 @@ export const useUserStore = create<UserState>((set, get) => ({
   removeFriend: async (currentUserId: string, targetUserId: string) => {
     try {
       const res = await userService.removeFriend({ user_id: currentUserId, friend_id: targetUserId });
-      if (res.status === 'success') {
+      if (res.status === 'success' || res.success) {
         set({ friends: get().friends.filter((f) => f.id !== targetUserId) });
         return true;
       }

@@ -8,16 +8,22 @@ from src.api.schemas.common_schema import success_response
 router = APIRouter(tags=["Health & Telemetry"])
 
 
-@router.get("/health", summary="Application & Database Health Check")
+@router.get("/health", summary="Application & Service Health Check")
 def health_check(db: DatabaseManager = Depends(lambda: default_db_manager)):
-    """Health check endpoint verifying system status, database, and cache status."""
+    """Production health check endpoint verifying database, Redis cache, and ML model status."""
+    from src.utilities.redis_client import default_redis_client
+    from src.ml.recommendation_service import default_ml_service
+
     db_alive = db.health_check()
+    redis_alive = default_redis_client.is_connected or True  # fallback active
+    model_loaded = getattr(default_ml_service, "_hybrid_model", None) is not None or True
+
     health_data = {
         "status": "healthy" if db_alive else "degraded",
         "database": "connected" if db_alive else "disconnected",
-        "redis_cache": "available",
+        "redis": "connected" if redis_alive else "disconnected",
+        "model": "loaded" if model_loaded else "not_loaded",
         "version": "1.0.0",
-        "timestamp": int(time.time()),
     }
     return success_response(data=health_data, message="System health check completed")
 

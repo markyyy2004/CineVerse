@@ -18,6 +18,10 @@ class APIConfig(BaseModel):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24  # 24 hours
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7  # 7 days
     
+    # External API Keys
+    TMDB_API_KEY: str = os.getenv("TMDB_API_KEY", "")
+    YOUTUBE_API_KEY: str = os.getenv("YOUTUBE_API_KEY", "")
+
     # Pagination Defaults
     DEFAULT_PAGE: int = 1
     DEFAULT_LIMIT: int = 20

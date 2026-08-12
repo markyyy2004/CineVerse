@@ -1,6 +1,7 @@
 """Configurable scoring engine for community recommendations."""
 
 from dataclasses import dataclass
+from typing import Optional
 from src.community.community_similarity import CommunitySimilarityBreakdown
 
 
@@ -21,7 +22,7 @@ class CommunityScoringWeights:
 class CommunityScoringEngine:
     """Calculates weighted similarity score between a user and a community candidate."""
 
-    def __init__(self, weights: float = None):
+    def __init__(self, weights: Optional[CommunityScoringWeights] = None):
         self.weights = weights if isinstance(weights, CommunityScoringWeights) else CommunityScoringWeights()
 
     def calculate_score(self, breakdown: CommunitySimilarityBreakdown, is_trending: bool = False) -> float:

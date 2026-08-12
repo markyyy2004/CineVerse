@@ -22,7 +22,7 @@ class CommunityRecommender:
             return {}
 
         # Find community peers
-        peer_movies = Counter()
+        peer_movies: Counter[str] = Counter()
         for u in self.users:
             if str(u.id) == target_id_str:
                 continue

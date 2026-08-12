@@ -206,7 +206,8 @@ class MissingValueHandler:
                 dropped_count += 1
                 continue
 
-            if r.get("likes") is None or r.get("likes") < 0:
+            likes_val = r.get("likes")
+            if likes_val is None or (isinstance(likes_val, (int, float)) and likes_val < 0):
                 r["likes"] = 0
                 fixed_count += 1
 

@@ -149,3 +149,21 @@ Thumbs.db
 # Project Log files (keep directory structure with .gitkeep)
 logs/*.log
 !logs/.gitkeep
+
+# Environment and Secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.cert
+
+# Large Model Artifacts, Databases & Generated Datasets
+models/*.pkl
+!models/.gitkeep
+data/generated/*.json
+!data/generated/.gitkeep
+*.db
+data/*.db
+backups/*.sql
+!backups/.gitkeep

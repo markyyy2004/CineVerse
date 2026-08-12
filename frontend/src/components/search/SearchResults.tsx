@@ -44,7 +44,7 @@ export const SearchResults: React.FC<SearchResultsProps> = ({ results, query }) 
   if (grandTotal === 0) {
     return (
       <div className="py-16 text-center bg-slate-900/40 border border-slate-800 rounded-3xl p-8">
-        <p className="text-lg font-bold text-slate-200 font-heading">No results found for "{query}"</p>
+        <p className="text-lg font-bold text-slate-200 font-heading">No movies found for '{query}'.</p>
         <p className="text-xs text-slate-400 mt-1">Check spelling or search using another keyword.</p>
       </div>
     );

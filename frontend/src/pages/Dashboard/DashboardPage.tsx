@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { Sparkles, Film, Users, Heart, Star, TrendingUp, ArrowRight, MessageSquare, BarChart3 } from 'lucide-react';
 import { useAuthStore } from '../../store/useAuthStore';
 import { useMovieStore } from '../../store/useMovieStore';
@@ -35,13 +34,13 @@ export const DashboardPage: React.FC = () => {
         <div className="relative z-10 space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold uppercase tracking-wider border border-rose-500/30">
             <Sparkles className="w-4 h-4 text-rose-400" />
-            <span>FastAPI Personalized Feed</span>
+            <span>Personalized Feed</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-black font-heading text-slate-100">
             Welcome back, <span className="gradient-text-rose">{user?.full_name || user?.username || 'Cinephile'}</span>!
           </h1>
           <p className="text-sm text-slate-300 max-w-2xl leading-relaxed">
-            Here is your daily cinema intelligence feed: personalized movie recommendations, friends you may know, trending discussions, and catalog analytics.
+            Here is your daily cinema feed: personalized movie recommendations, community discussions, and catalog trends.
           </p>
         </div>
       </section>
@@ -54,7 +53,7 @@ export const DashboardPage: React.FC = () => {
               <Film className="w-6 h-6 text-rose-500" />
               <span>Recommended Movies For You</span>
             </h2>
-            <p className="text-xs text-slate-400">Powered by collaborative filtering and taste overlap</p>
+            <p className="text-xs text-slate-400">Personalized based on your taste and movie preferences</p>
           </div>
           <Link to="/recommendations" className="text-xs font-semibold text-rose-400 hover:underline flex items-center gap-1">
             See All Recs <ArrowRight className="w-3.5 h-3.5" />
@@ -203,16 +202,16 @@ export const DashboardPage: React.FC = () => {
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-purple-400 font-bold text-xs uppercase tracking-wider">
             <BarChart3 className="w-4 h-4" />
-            <span>Platform Analytics Summary</span>
+            <span>Platform Overview</span>
           </div>
           <h3 className="text-xl font-bold text-slate-100 font-heading">
-            {mockAnalyticsSummary.total_users.toLocaleString()} Users active across {mockAnalyticsSummary.total_movies} Movies
+            Movie Discovery & Analytics Overview
           </h3>
-          <p className="text-xs text-slate-400">Average Platform Rating: {mockAnalyticsSummary.average_rating}★</p>
+          <p className="text-xs text-slate-400">Explore movie trends, genre statistics, and platform activity.</p>
         </div>
         <Link to="/analytics">
           <Button variant="primary" leftIcon={<BarChart3 className="w-4 h-4" />}>
-            View Executive BI Dashboard
+            View Analytics
           </Button>
         </Link>
       </section>

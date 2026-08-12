@@ -1,6 +1,5 @@
 import React from 'react';
 import { MovieRecommendation, FriendRecommendation, CommunityRecommendation } from '../../types';
-import { Card } from '../ui/Card';
 import { MovieCard } from '../movie/MovieCard';
 import { ProfileCard } from '../profile/ProfileCard';
 import { CommunityCard } from '../community/CommunityCard';

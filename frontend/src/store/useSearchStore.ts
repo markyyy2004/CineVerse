@@ -47,7 +47,7 @@ export const useSearchStore = create<SearchState>((set, get) => ({
     set({ isLoading: true, error: null });
     try {
       const res = await searchService.universalSearch(q);
-      if (res.status === 'success') {
+      if (res.status === 'success' || res.success) {
         set({ results: res.data, isLoading: false });
       }
     } catch (err: any) {

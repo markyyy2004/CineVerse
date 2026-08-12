@@ -1,7 +1,7 @@
 """Configurable strategy weights and fusion scoring for hybrid movie recommendations."""
 
 from dataclasses import dataclass
-from typing import Dict, Any
+from typing import Dict, Optional, Any
 
 
 @dataclass
@@ -43,7 +43,7 @@ class HybridStrategyWeights:
 class MovieScoringEngine:
     """Fuses multi-strategy scores into a single numerical recommendation score."""
 
-    def __init__(self, weights: float = None):
+    def __init__(self, weights: Optional[HybridStrategyWeights] = None):
         self.weights = weights.normalize() if isinstance(weights, HybridStrategyWeights) else HybridStrategyWeights().normalize()
 
     def fuse_scores(self, strategy_scores: Dict[str, float]) -> float:

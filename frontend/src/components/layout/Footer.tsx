@@ -13,17 +13,17 @@ export const Footer: React.FC = () => {
           <span className="font-heading font-black text-lg text-slate-200 tracking-wider">
             CINE<span className="text-rose-500">VERSE</span>
           </span>
-          <Badge variant="rose">v1.0.0 Phase 13</Badge>
+          <Badge variant="rose">v1.0</Badge>
         </div>
 
         <div className="flex flex-wrap items-center gap-4 text-xs font-semibold">
           <span className="flex items-center gap-1.5 text-slate-300">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            FastAPI Backend Integrated
+            AI-Powered Discovery Engine
           </span>
           <span className="flex items-center gap-1.5 text-slate-300">
             <Globe className="w-4 h-4 text-cyan-400" />
-            TanStack Query + Zustand State
+            Global Movie Catalog
           </span>
         </div>
 

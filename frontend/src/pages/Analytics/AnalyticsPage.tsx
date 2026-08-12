@@ -30,9 +30,9 @@ export const AnalyticsPage: React.FC = () => {
         <div>
           <h1 className="text-3xl font-black font-heading text-slate-100 flex items-center gap-3">
             <BarChart3 className="w-8 h-8 text-rose-500" />
-            <span>Executive Analytics BI Dashboard</span>
+            <span>Catalog & Platform Analytics</span>
           </h1>
-          <p className="text-xs text-slate-400 mt-1">Real-time metrics on user growth, movie engagement, and genre preferences</p>
+          <p className="text-xs text-slate-400 mt-1">Metrics on user activity, movie catalog stats, and genre preferences</p>
         </div>
 
         <Button
@@ -42,7 +42,7 @@ export const AnalyticsPage: React.FC = () => {
           isLoading={isLoading}
           leftIcon={<RefreshCw className="w-4 h-4" />}
         >
-          Refresh BI Data
+          Refresh Metrics
         </Button>
       </div>
 

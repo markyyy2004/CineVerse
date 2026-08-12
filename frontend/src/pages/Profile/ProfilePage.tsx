@@ -1,33 +1,34 @@
 import React, { useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { useUserStore } from '../../store/useUserStore';
 import { useAuthStore } from '../../store/useAuthStore';
 import { useMovieStore } from '../../store/useMovieStore';
 import { ProfileCard } from '../../components/profile/ProfileCard';
-import { MovieGrid } from '../../components/movie/MovieGrid';
 import { Card } from '../../components/ui/Card';
-import { Film, Users, Heart, Star, Activity } from 'lucide-react';
-import { mockReviews } from '../../services/mockData';
+import { Users, Heart, Star, Film, ArrowRight } from 'lucide-react';
+import { Button } from '../../components/ui/Button';
 
 export const ProfilePage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const { user: currentUser } = useAuthStore();
   const { profileUser, fetchProfile, friends, fetchFriends } = useUserStore();
-  const { movies, fetchMovies, watchlist } = useMovieStore();
+  const { watchlist, fetchWatchlist, reviews } = useMovieStore();
 
   const targetId = id || currentUser?.id || 'u1';
 
   useEffect(() => {
     fetchProfile(targetId);
     fetchFriends(targetId);
-    fetchMovies();
-  }, [targetId, fetchProfile, fetchFriends, fetchMovies]);
+    fetchWatchlist(targetId);
+  }, [targetId, fetchProfile, fetchFriends, fetchWatchlist]);
 
   const displayUser = profileUser || currentUser;
 
   if (!displayUser) {
     return <div className="py-20 text-center text-slate-400">Loading Profile...</div>;
   }
+
+  const watchlistMovies = watchlist.map((item) => item.movie).filter(Boolean);
 
   return (
     <div className="space-y-10 text-left">
@@ -38,11 +39,55 @@ export const ProfilePage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Saved Watchlist */}
         <section className="lg:col-span-2 space-y-4">
-          <h3 className="text-xl font-bold font-heading text-slate-100 flex items-center gap-2">
-            <Heart className="w-5 h-5 text-rose-500 fill-rose-500" />
-            <span>Favorite & Saved Movies</span>
-          </h3>
-          <MovieGrid movies={movies.slice(0, 4)} />
+          <div className="flex items-center justify-between">
+            <h3 className="text-xl font-bold font-heading text-slate-100 flex items-center gap-2">
+              <Heart className="w-5 h-5 text-rose-500 fill-rose-500" />
+              <span>Saved Watchlist ({watchlist.length})</span>
+            </h3>
+            {watchlist.length > 0 && (
+              <Link to="/watchlist" className="text-xs text-rose-400 hover:text-rose-300 font-semibold flex items-center gap-1">
+                View All <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            )}
+          </div>
+
+          {watchlist.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {watchlist.slice(0, 4).map((item) => {
+                const m = item.movie || {
+                  id: item.movie_id,
+                  title: `Movie #${item.movie_id}`,
+                  poster_url: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500&auto=format&fit=crop&q=80',
+                  release_year: 2024,
+                  genre: 'Cinema',
+                  rating: 8.5,
+                };
+                return (
+                  <Link
+                    key={item.id}
+                    to={`/movies/${m.id}`}
+                    className="flex items-center gap-3 p-3 bg-slate-900/60 border border-slate-800 rounded-2xl hover:border-slate-700 transition-all group"
+                  >
+                    <img src={m.poster_url} alt={m.title} className="w-14 h-20 object-cover rounded-xl shrink-0" />
+                    <div className="min-w-0">
+                      <h4 className="font-bold text-slate-100 text-sm group-hover:text-rose-400 transition-colors truncate">
+                        {m.title}
+                      </h4>
+                      <p className="text-xs text-slate-400 mt-0.5">{m.release_year} • {m.genre}</p>
+                      <div className="flex items-center gap-1 text-xs font-bold text-amber-400 mt-1">
+                        <Star className="w-3.5 h-3.5 fill-amber-400" />
+                        <span>{m.rating ? m.rating.toFixed(1) : '8.5'}</span>
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="p-8 text-center bg-slate-900/40 border border-slate-800 rounded-2xl text-slate-400 text-sm">
+              Your watchlist is empty.
+            </div>
+          )}
         </section>
 
         {/* Friends Social Graph */}
@@ -69,24 +114,30 @@ export const ProfilePage: React.FC = () => {
         </section>
       </div>
 
-      {/* User Reviews */}
+      {/* Recent Activity & Reviews */}
       <section className="space-y-4">
         <h3 className="text-xl font-bold font-heading text-slate-100 flex items-center gap-2">
           <Star className="w-5 h-5 text-amber-400 fill-amber-400" />
           <span>Recent Activity & Written Reviews</span>
         </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {mockReviews.map((rev) => (
-            <Card key={rev.id} className="p-4 space-y-2">
-              <div className="flex items-center justify-between">
-                <h4 className="font-bold text-slate-100 text-sm">{rev.movie_title}</h4>
-                <span className="text-xs font-bold text-amber-400">{rev.rating}★</span>
-              </div>
-              <p className="text-xs text-slate-300 italic font-sans">"{rev.review_text}"</p>
-              <p className="text-[10px] text-slate-500">{rev.timestamp}</p>
-            </Card>
-          ))}
-        </div>
+        {reviews.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {reviews.map((rev) => (
+              <Card key={rev.id} className="p-4 space-y-2">
+                <div className="flex items-center justify-between">
+                  <h4 className="font-bold text-slate-100 text-sm">{rev.movie_title || 'Movie Review'}</h4>
+                  <span className="text-xs font-bold text-amber-400">{rev.rating || 5}★</span>
+                </div>
+                <p className="text-xs text-slate-300 italic font-sans">"{rev.review_text}"</p>
+                <p className="text-[10px] text-slate-500">{rev.timestamp}</p>
+              </Card>
+            ))}
+          </div>
+        ) : (
+          <div className="p-8 text-center bg-slate-900/40 border border-slate-800 rounded-2xl text-slate-400 text-sm">
+            Your movie journey starts here.
+          </div>
+        )}
       </section>
     </div>
   );

@@ -53,6 +53,8 @@ class User:
     reviews: List[Dict[str, Any]] = field(default_factory=list)
     activity_level: str = "New User"
     social_score: int = 0
+    role: str = "USER"
+    is_active: bool = True
     user_id: Optional[Union[int, str]] = None
 
     def __post_init__(self) -> None:
@@ -74,6 +76,8 @@ class User:
             "country": self.country,
             "language": self.language,
             "email": self.email,
+            "role": self.role,
+            "is_active": self.is_active,
             "join_date": self.join_date,
             "watched_movies": self.watched_movies,
             "watchlist": self.watchlist,
@@ -102,6 +106,8 @@ class User:
             country=data.get("country", data.get("country_id", "USA")),
             language=data.get("language", data.get("language_id", "English")),
             email=data.get("email", f"{data.get('username', 'user')}@example.com"),
+            role=data.get("role", "USER"),
+            is_active=bool(data.get("is_active", True)),
             join_date=data.get("join_date", data.get("join_date", "2026-01-01")),
             watched_movies=data.get("watched_movies", []),
             watchlist=data.get("watchlist", []),
@@ -116,3 +122,4 @@ class User:
             activity_level=data.get("activity_level", "New User"),
             social_score=data.get("social_score", 0),
         )
+

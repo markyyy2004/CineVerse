@@ -17,6 +17,10 @@ class AuthenticationManager:
         if not user:
             return None
 
+        # Check if user is deactivated
+        if user.get("is_active") in (0, False, "0", "false"):
+            return None
+
         stored_password = user.get("password", "password123")
         if verify_password(password, stored_password):
             return user
@@ -26,7 +30,7 @@ class AuthenticationManager:
         """Generates access and refresh tokens for user."""
         user_id = str(user["id"])
         username = user["username"]
-        role = user.get("role", "admin" if username == "admin" else "user")
+        role = str(user.get("role") or ("ADMIN" if username == "admin" else "USER")).upper()
 
         payload = {"sub": user_id, "username": username, "role": role}
         access_token = create_access_token(payload)
@@ -40,3 +44,4 @@ class AuthenticationManager:
             "username": username,
             "role": role,
         }
+

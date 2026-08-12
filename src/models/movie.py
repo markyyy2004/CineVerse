@@ -39,6 +39,23 @@ class Movie:
     language_id: str = ""
     average_rating: float = 0.0
     vote_count: int = 0
+    tmdb_id: str = ""
+    original_title: str = ""
+    poster_path: str = ""
+    backdrop_path: str = ""
+    popularity: float = 0.0
+    original_language: str = ""
+    tagline: str = ""
+    youtube_video_id: str = ""
+    youtube_trailer_url: str = ""
+    poster_url: str = ""
+    backdrop_url: str = ""
+    imdb_rating: float = 0.0
+    imdb_vote_count: int = 0
+    imdb_url: str = ""
+    featured: bool = False
+    trending: bool = False
+    is_active: bool = True
 
     def to_dict(self) -> Dict[str, Any]:
         """Converts movie instance to dictionary representation."""
@@ -57,18 +74,35 @@ class Movie:
             "language_id": self.language_id,
             "average_rating": self.average_rating,
             "vote_count": self.vote_count,
+            "tmdb_id": self.tmdb_id,
+            "original_title": self.original_title,
+            "poster_path": self.poster_path,
+            "backdrop_path": self.backdrop_path,
+            "poster_url": self.poster_url,
+            "backdrop_url": self.backdrop_url,
+            "popularity": self.popularity,
+            "original_language": self.original_language,
+            "tagline": self.tagline,
+            "youtube_video_id": self.youtube_video_id,
+            "youtube_trailer_url": self.youtube_trailer_url,
+            "imdb_rating": self.imdb_rating,
+            "imdb_vote_count": self.imdb_vote_count,
+            "imdb_url": self.imdb_url,
+            "featured": self.featured,
+            "trending": self.trending,
+            "is_active": self.is_active,
         }
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "Movie":
         """Creates a Movie instance from a dictionary."""
         return cls(
-            movie_id=data["movie_id"],
+            movie_id=data.get("movie_id", data.get("id", "")),
             title=data["title"],
-            release_year=data["release_year"],
-            duration_minutes=data["duration_minutes"],
-            synopsis=data["synopsis"],
-            director_id=data["director_id"],
+            release_year=data.get("release_year", 2024),
+            duration_minutes=data.get("duration_minutes", 120),
+            synopsis=data.get("synopsis", data.get("overview", "")),
+            director_id=data.get("director_id", ""),
             actor_ids=data.get("actor_ids", []),
             genre_ids=data.get("genre_ids", []),
             studio_id=data.get("studio_id", ""),
@@ -77,4 +111,23 @@ class Movie:
             language_id=data.get("language_id", ""),
             average_rating=float(data.get("average_rating", 0.0)),
             vote_count=int(data.get("vote_count", 0)),
+            tmdb_id=str(data.get("tmdb_id", "") or ""),
+            original_title=data.get("original_title", ""),
+            poster_path=data.get("poster_path", ""),
+            backdrop_path=data.get("backdrop_path", ""),
+            poster_url=data.get("poster_url", ""),
+            backdrop_url=data.get("backdrop_url", ""),
+            popularity=float(data.get("popularity", 0.0)),
+            original_language=data.get("original_language", ""),
+            tagline=data.get("tagline", ""),
+            youtube_video_id=data.get("youtube_video_id", ""),
+            youtube_trailer_url=data.get("youtube_trailer_url", ""),
+            imdb_rating=float(data.get("imdb_rating", 0.0)),
+            imdb_vote_count=int(data.get("imdb_vote_count", 0)),
+            imdb_url=data.get("imdb_url", ""),
+            featured=bool(data.get("featured", False)),
+            trending=bool(data.get("trending", False)),
+            is_active=bool(data.get("is_active", True)),
         )
+
+

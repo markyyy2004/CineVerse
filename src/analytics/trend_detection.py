@@ -12,6 +12,40 @@ from src.utilities.logger import setup_logger
 logger = setup_logger(__name__)
 
 
+from dataclasses import dataclass
+
+@dataclass
+class TrendingWeights:
+    ratings: float = 1.5
+    reviews: float = 2.5
+    watchlist: float = 2.0
+    social: float = 1.0
+    recent_growth: float = 3.0
+    time_decay: float = 0.5
+
+
+def calculate_trending_score(
+    ratings_count: int,
+    reviews_count: int,
+    watchlist_additions: int,
+    social_activity_count: int = 0,
+    recent_growth_pct: float = 0.0,
+    days_old: int = 0,
+    weights: Optional[TrendingWeights] = None,
+) -> float:
+    """Computes a dynamic real-time trending score using configurable weighting and time decay."""
+    w = weights or TrendingWeights()
+    raw_score = (
+        (w.ratings * ratings_count)
+        + (w.reviews * reviews_count)
+        + (w.watchlist * watchlist_additions)
+        + (w.social * social_activity_count)
+        + (w.recent_growth * recent_growth_pct)
+    )
+    decay = w.time_decay * days_old
+    return round(max(0.0, raw_score - decay), 2)
+
+
 class TrendDetectionEngine:
     """Detects trending entities based on velocity algorithms and activity engagement scores."""
 
@@ -43,7 +77,7 @@ class TrendDetectionEngine:
                 "trend_score": round(score, 2),
             })
 
-        results.sort(key=lambda x: x["trend_score"], reverse=True)
+        results.sort(key=lambda x: float(str(x["trend_score"])), reverse=True)
         return results[:limit]
 
     def get_trending_actors(self, limit: int = 10) -> List[Dict[str, Any]]:
@@ -58,7 +92,7 @@ class TrendDetectionEngine:
                 "nationality": a.nationality,
                 "trend_score": round(score, 2),
             })
-        results.sort(key=lambda x: x["trend_score"], reverse=True)
+        results.sort(key=lambda x: float(str(x["trend_score"])), reverse=True)
         return results[:limit]
 
     def get_trending_directors(self, limit: int = 10) -> List[Dict[str, Any]]:
@@ -83,12 +117,12 @@ class TrendDetectionEngine:
                 "members": c.member_count,
                 "trend_score": round(score, 2),
             })
-        results.sort(key=lambda x: x["trend_score"], reverse=True)
+        results.sort(key=lambda x: float(str(x["trend_score"])), reverse=True)
         return results[:limit]
 
     def get_trending_genres(self, limit: int = 5) -> List[Dict[str, Any]]:
         """Detects trending genres based on movie counts."""
-        genre_counter = Counter()
+        genre_counter: Counter[str] = Counter()
         for m in self.movies:
             for g in m.genre_ids:
                 genre_counter[str(g)] += 1

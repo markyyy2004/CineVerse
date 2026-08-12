@@ -35,16 +35,16 @@ export const SearchPage: React.FC = () => {
         <div>
           <h1 className="text-3xl font-black font-heading text-slate-100 flex items-center gap-3">
             <Search className="w-8 h-8 text-rose-500" />
-            <span>Universal Search Engine</span>
+            <span>Search CineVerse</span>
           </h1>
-          <p className="text-xs text-slate-400 mt-1">Cross-entity search across Movies, Users, Actors, Directors, and Communities</p>
+          <p className="text-xs text-slate-400 mt-1">Discover movies, actors, directors, genres, and cinephile communities</p>
         </div>
 
         <div className="max-w-2xl">
           <Input
             value={query}
             onChange={handleInputChange}
-            placeholder="Search by title, handle, actor name, director, or genre..."
+            placeholder="Search movies, actors, directors, genres..."
             leftIcon={<Search className="w-5 h-5 text-slate-400" />}
             className="py-3 text-base rounded-2xl"
           />

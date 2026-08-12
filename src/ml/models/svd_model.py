@@ -1,7 +1,7 @@
 """SVD Model wrapper class exposing scikit-learn and Surprise compatible interface."""
 
 from typing import List, Dict, Any, Optional
-import pandas as pd
+import pandas as pd  # type: ignore
 
 from src.ml.models.matrix_factorization import MatrixFactorizationModel
 

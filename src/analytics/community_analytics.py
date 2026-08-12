@@ -59,7 +59,7 @@ class CommunityAnalytics:
 
     def get_genre_breakdown(self) -> Dict[str, int]:
         """Returns genre focus breakdown across communities."""
-        counter = Counter()
+        counter: Counter[str] = Counter()
         for c in self.communities:
             for g in c.genres:
                 counter[str(g)] += 1

@@ -1,7 +1,7 @@
 """K-Nearest Neighbors (KNN) model using cosine similarity for item and user matching."""
 
 import numpy as np
-import pandas as pd
+import pandas as pd  # type: ignore
 from typing import List, Dict, Any, Optional
 
 from src.ml.ml_utils import logger, timer_decorator, safe_cosine_similarity

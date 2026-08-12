@@ -77,7 +77,7 @@ class ReviewAnalytics:
 
     def get_reviews_per_day(self, days_limit: int = 14) -> Dict[str, int]:
         """Returns time series of review counts per day."""
-        day_counter = Counter()
+        day_counter: Counter[str] = Counter()
         for r in self.reviews:
             if r.timestamp:
                 dt = parse_date(r.timestamp)

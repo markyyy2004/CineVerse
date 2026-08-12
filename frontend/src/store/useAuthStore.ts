@@ -34,7 +34,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     set({ isLoading: true, error: null });
     try {
       const res = await authService.login(payload);
-      if (res.status === 'success' && res.data) {
+      if ((res.status === 'success' || res.success) && res.data) {
         const { access_token, refresh_token, token_type, user } = res.data;
         storage.setToken(access_token);
         if (refresh_token) storage.setRefreshToken(refresh_token);
@@ -60,7 +60,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     set({ isLoading: true, error: null });
     try {
       const res = await authService.register(payload);
-      if (res.status === 'success' && res.data) {
+      if ((res.status === 'success' || res.success) && res.data) {
         // Auto-login or set user
         const loginResult = await get().login({ username: payload.username, password: payload.password });
         return loginResult;
@@ -86,7 +86,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     }
     try {
       const res = await authService.getMe();
-      if (res.status === 'success' && res.data) {
+      if ((res.status === 'success' || res.success) && res.data) {
         storage.setUser(res.data);
         set({ user: res.data, isAuthenticated: true });
       }

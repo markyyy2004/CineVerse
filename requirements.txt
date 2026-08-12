@@ -1,4 +1,4 @@
-# CineVerse Backend Requirements - Phase 15 AI & Machine Learning
+# CineVerse Platform Dependencies - AI & Machine Learning Stack
 
 # Core Web Framework & Server
 fastapi>=0.110.0

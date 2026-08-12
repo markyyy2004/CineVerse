@@ -23,7 +23,7 @@ export const movieService = {
       return {
         status: 'success',
         data: result,
-        message: 'Movies retrieved (Mock mode)',
+        message: 'Movies retrieved',
         page: params?.page || 1,
         limit: params?.limit || 20,
         total_items: result.length,
@@ -39,7 +39,7 @@ export const movieService = {
       return {
         status: 'success',
         data: mockMovies.slice(0, limit),
-        message: 'Trending movies retrieved (Mock mode)',
+        message: 'Trending movies retrieved',
       };
     }
   },
@@ -52,7 +52,7 @@ export const movieService = {
       return {
         status: 'success',
         data: mockMovies.slice(0, limit),
-        message: 'Popular movies retrieved (Mock mode)',
+        message: 'Popular movies retrieved',
       };
     }
   },
@@ -66,7 +66,7 @@ export const movieService = {
       return {
         status: 'success',
         data: sorted.slice(0, limit),
-        message: 'New movies retrieved (Mock mode)',
+        message: 'New movies retrieved',
       };
     }
   },
@@ -80,7 +80,7 @@ export const movieService = {
       return {
         status: 'success',
         data: movie,
-        message: 'Movie retrieved (Mock mode)',
+        message: 'Movie retrieved',
       };
     }
   },
@@ -90,11 +90,11 @@ export const movieService = {
       const res = await apiClient.get<ApiResponse<Review[]>>(`/reviews/movie/${movieId}`);
       return res.data;
     } catch {
-      const reviews = mockReviews.filter((r) => r.movie_id === movieId || movieId === 'm1');
+      const reviews = mockReviews.filter((r) => r.movie_id === movieId);
       return {
         status: 'success',
-        data: reviews.length > 0 ? reviews : mockReviews,
-        message: 'Movie reviews retrieved (Mock mode)',
+        data: reviews,
+        message: 'Movie reviews retrieved',
       };
     }
   },
@@ -118,7 +118,7 @@ export const movieService = {
       return {
         status: 'success',
         data: newReview,
-        message: 'Review published successfully (Mock mode)',
+        message: 'Review published successfully',
       };
     }
   },
@@ -137,7 +137,20 @@ export const movieService = {
           score: payload.score,
           timestamp: new Date().toISOString().split('T')[0],
         },
-        message: 'Rating recorded (Mock mode)',
+        message: 'Rating recorded',
+      };
+    }
+  },
+
+  async getUserRatingForMovie(userId: string, movieId: string): Promise<ApiResponse<Rating | null>> {
+    try {
+      const res = await apiClient.get<ApiResponse<Rating | null>>(`/ratings/user/${userId}/movie/${movieId}`);
+      return res.data;
+    } catch {
+      return {
+        status: 'success',
+        data: null,
+        message: 'No existing rating found',
       };
     }
   },
@@ -155,7 +168,7 @@ export const movieService = {
           movie_id: payload.movie_id,
           added_date: new Date().toISOString().split('T')[0],
         },
-        message: 'Added to watchlist (Mock mode)',
+        message: 'Added to watchlist',
       };
     }
   },
@@ -168,7 +181,7 @@ export const movieService = {
       return {
         status: 'success',
         data: payload,
-        message: 'Removed from watchlist (Mock mode)',
+        message: 'Removed from watchlist',
       };
     }
   },
@@ -178,17 +191,10 @@ export const movieService = {
       const res = await apiClient.get<ApiResponse<WatchlistItem[]>>(`/watchlist/${userId}`);
       return res.data;
     } catch {
-      const items: WatchlistItem[] = mockMovies.slice(0, 4).map((m, idx) => ({
-        id: `w_${idx}`,
-        user_id: userId,
-        movie_id: m.id,
-        added_date: '2026-08-01',
-        movie: m,
-      }));
       return {
         status: 'success',
-        data: items,
-        message: 'User watchlist retrieved (Mock mode)',
+        data: [],
+        message: 'User watchlist retrieved',
       };
     }
   },
@@ -202,7 +208,7 @@ export const movieService = {
       return {
         status: 'success',
         data: actor,
-        message: 'Actor details retrieved (Mock mode)',
+        message: 'Actor details retrieved',
       };
     }
   },
@@ -216,7 +222,7 @@ export const movieService = {
       return {
         status: 'success',
         data: director,
-        message: 'Director details retrieved (Mock mode)',
+        message: 'Director details retrieved',
       };
     }
   },

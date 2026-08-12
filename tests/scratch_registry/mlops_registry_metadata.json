@@ -23,6 +23,246 @@
       },
       "parameters": {},
       "registered_at": "2026-08-08T03:10:09.562779"
+    },
+    {
+      "model_name": "dummy_hybrid",
+      "version": "v1.0.0",
+      "filename": "dummy_hybrid_v1.0.0.pkl",
+      "path": "tests\\scratch_registry\\dummy_hybrid_v1.0.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.85
+      },
+      "parameters": {},
+      "registered_at": "2026-08-08T03:48:33.913335"
+    },
+    {
+      "model_name": "dummy_hybrid",
+      "version": "v1.0.0",
+      "filename": "dummy_hybrid_v1.0.0.pkl",
+      "path": "tests\\scratch_registry\\dummy_hybrid_v1.0.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.85
+      },
+      "parameters": {},
+      "registered_at": "2026-08-09T21:21:27.272063"
+    },
+    {
+      "model_name": "dummy_hybrid",
+      "version": "v1.0.0",
+      "filename": "dummy_hybrid_v1.0.0.pkl",
+      "path": "tests\\scratch_registry\\dummy_hybrid_v1.0.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.85
+      },
+      "parameters": {},
+      "registered_at": "2026-08-09T21:52:41.416890"
+    },
+    {
+      "model_name": "dummy_hybrid",
+      "version": "v1.0.0",
+      "filename": "dummy_hybrid_v1.0.0.pkl",
+      "path": "tests\\scratch_registry\\dummy_hybrid_v1.0.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.85
+      },
+      "parameters": {},
+      "registered_at": "2026-08-09T22:00:04.829656"
+    },
+    {
+      "model_name": "dummy_hybrid",
+      "version": "v1.0.0",
+      "filename": "dummy_hybrid_v1.0.0.pkl",
+      "path": "tests\\scratch_registry\\dummy_hybrid_v1.0.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.85
+      },
+      "parameters": {},
+      "registered_at": "2026-08-09T22:01:08.895392"
+    },
+    {
+      "model_name": "dummy_hybrid",
+      "version": "v1.0.0",
+      "filename": "dummy_hybrid_v1.0.0.pkl",
+      "path": "tests\\scratch_registry\\dummy_hybrid_v1.0.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.85
+      },
+      "parameters": {},
+      "registered_at": "2026-08-09T22:02:27.508183"
+    },
+    {
+      "model_name": "dummy_hybrid",
+      "version": "v1.0.0",
+      "filename": "dummy_hybrid_v1.0.0.pkl",
+      "path": "tests\\scratch_registry\\dummy_hybrid_v1.0.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.85
+      },
+      "parameters": {},
+      "registered_at": "2026-08-09T22:03:27.807941"
+    },
+    {
+      "model_name": "dummy_hybrid",
+      "version": "v1.0.0",
+      "filename": "dummy_hybrid_v1.0.0.pkl",
+      "path": "tests\\scratch_registry\\dummy_hybrid_v1.0.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.85
+      },
+      "parameters": {},
+      "registered_at": "2026-08-09T22:15:43.141635"
+    },
+    {
+      "model_name": "dummy_hybrid",
+      "version": "v1.0.0",
+      "filename": "dummy_hybrid_v1.0.0.pkl",
+      "path": "tests\\scratch_registry\\dummy_hybrid_v1.0.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.85
+      },
+      "parameters": {},
+      "registered_at": "2026-08-09T22:17:00.539513"
+    },
+    {
+      "model_name": "dummy_hybrid",
+      "version": "v1.0.0",
+      "filename": "dummy_hybrid_v1.0.0.pkl",
+      "path": "tests\\scratch_registry\\dummy_hybrid_v1.0.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.85
+      },
+      "parameters": {},
+      "registered_at": "2026-08-09T22:18:02.470461"
+    },
+    {
+      "model_name": "dummy_hybrid",
+      "version": "v1.0.0",
+      "filename": "dummy_hybrid_v1.0.0.pkl",
+      "path": "tests\\scratch_registry\\dummy_hybrid_v1.0.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.85
+      },
+      "parameters": {},
+      "registered_at": "2026-08-09T23:06:18.001005"
+    },
+    {
+      "model_name": "dummy_hybrid",
+      "version": "v1.0.0",
+      "filename": "dummy_hybrid_v1.0.0.pkl",
+      "path": "tests\\scratch_registry\\dummy_hybrid_v1.0.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.85
+      },
+      "parameters": {},
+      "registered_at": "2026-08-09T23:12:17.789024"
+    },
+    {
+      "model_name": "dummy_hybrid",
+      "version": "v1.0.0",
+      "filename": "dummy_hybrid_v1.0.0.pkl",
+      "path": "tests\\scratch_registry\\dummy_hybrid_v1.0.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.85
+      },
+      "parameters": {},
+      "registered_at": "2026-08-09T23:28:48.520608"
+    },
+    {
+      "model_name": "dummy_hybrid",
+      "version": "v1.0.0",
+      "filename": "dummy_hybrid_v1.0.0.pkl",
+      "path": "tests\\scratch_registry\\dummy_hybrid_v1.0.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.85
+      },
+      "parameters": {},
+      "registered_at": "2026-08-09T23:57:19.585647"
+    },
+    {
+      "model_name": "dummy_hybrid",
+      "version": "v1.0.0",
+      "filename": "dummy_hybrid_v1.0.0.pkl",
+      "path": "tests\\scratch_registry\\dummy_hybrid_v1.0.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.85
+      },
+      "parameters": {},
+      "registered_at": "2026-08-12T19:59:25.016946"
+    },
+    {
+      "model_name": "dummy_hybrid",
+      "version": "v1.0.0",
+      "filename": "dummy_hybrid_v1.0.0.pkl",
+      "path": "tests\\scratch_registry\\dummy_hybrid_v1.0.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.85
+      },
+      "parameters": {},
+      "registered_at": "2026-08-12T20:10:08.454937"
+    },
+    {
+      "model_name": "dummy_hybrid",
+      "version": "v1.0.0",
+      "filename": "dummy_hybrid_v1.0.0.pkl",
+      "path": "tests\\scratch_registry\\dummy_hybrid_v1.0.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.85
+      },
+      "parameters": {},
+      "registered_at": "2026-08-12T20:21:42.194530"
+    },
+    {
+      "model_name": "dummy_hybrid",
+      "version": "v1.0.0",
+      "filename": "dummy_hybrid_v1.0.0.pkl",
+      "path": "tests\\scratch_registry\\dummy_hybrid_v1.0.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.85
+      },
+      "parameters": {},
+      "registered_at": "2026-08-12T20:25:26.004033"
+    },
+    {
+      "model_name": "dummy_hybrid",
+      "version": "v1.0.0",
+      "filename": "dummy_hybrid_v1.0.0.pkl",
+      "path": "tests\\scratch_registry\\dummy_hybrid_v1.0.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.85
+      },
+      "parameters": {},
+      "registered_at": "2026-08-12T20:35:53.161447"
+    },
+    {
+      "model_name": "dummy_hybrid",
+      "version": "v1.0.0",
+      "filename": "dummy_hybrid_v1.0.0.pkl",
+      "path": "tests\\scratch_registry\\dummy_hybrid_v1.0.0.pkl",
+      "stage": "Production",
+      "metrics": {
+        "RMSE": 0.85
+      },
+      "parameters": {},
+      "registered_at": "2026-08-12T20:40:36.776939"
     }
   ]
 }

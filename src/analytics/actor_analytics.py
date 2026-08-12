@@ -44,7 +44,7 @@ class ActorAnalytics:
 
     def get_most_popular_actor(self) -> Optional[Actor]:
         """Identifies most popular actor based on user favorites and filmography watches."""
-        fav_counter = Counter()
+        fav_counter: Counter[str] = Counter()
         for u in self.users:
             for a_id in u.favorite_actors:
                 fav_counter[str(a_id)] += 1
@@ -77,7 +77,7 @@ class ActorAnalytics:
 
     def get_most_watched_actor(self) -> Optional[Actor]:
         """Identifies actor whose movies have been watched the most."""
-        actor_watches = Counter()
+        actor_watches: Counter[str] = Counter()
         for u in self.users:
             for m_id in u.watched_movies:
                 m_str = str(m_id)
@@ -115,7 +115,7 @@ class ActorAnalytics:
                 "movie_count": len(movies),
                 "popularity_score": score,
             })
-        results.sort(key=lambda x: x["popularity_score"], reverse=True)
+        results.sort(key=lambda x: float(str(x["popularity_score"])), reverse=True)
         return results[:limit]
 
     def get_most_recommended_actor(self) -> Optional[Actor]:

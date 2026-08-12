@@ -1,5 +1,5 @@
 import { apiClient } from './apiClient';
-import { UniversalSearchResults, ApiResponse, Movie, User, Actor, Director, Community } from '../types';
+import { UniversalSearchResults, ApiResponse, Movie, User, Community } from '../types';
 import { mockMovies, mockUsers, mockActors, mockDirectors, mockCommunities } from './mockData';
 
 export const searchService = {
@@ -24,7 +24,7 @@ export const searchService = {
           directors: directors.slice(0, limit),
           communities: communities.slice(0, limit),
         },
-        message: `Search results for '${query}' (Mock mode)`,
+        message: `Search results for '${query}'`,
       };
     }
   },

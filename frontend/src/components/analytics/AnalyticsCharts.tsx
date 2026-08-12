@@ -48,7 +48,7 @@ export const AnalyticsCharts: React.FC<AnalyticsChartsProps> = ({ summary }) => 
         <Card className="p-4 bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/30 border-amber-500/20 text-left">
           <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Active Communities</p>
           <p className="text-3xl font-black text-amber-400 font-heading mt-1">{summary.total_communities}</p>
-          <p className="text-[11px] text-slate-400 mt-1">Nolan Cinema #1</p>
+          <p className="text-[11px] text-slate-400 mt-1">Community Hubs</p>
         </Card>
       </div>
 

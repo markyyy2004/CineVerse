@@ -33,7 +33,7 @@ class CommunityService:
         return self.community_manager.create_community(name, description, creator_id, topic_genre_id, category)
 
     def join_community(self, community_id: str, user: User) -> bool:
-        success = self.community_manager.join_community(community_id, user.id)
+        success = self.community_manager.join_community(community_id, str(user.id))
         if success:
             u_str = str(user.id)
             if community_id not in [str(c) for c in user.joined_communities]:
@@ -51,7 +51,7 @@ class CommunityService:
         return success
 
     def leave_community(self, community_id: str, user: User) -> bool:
-        success = self.community_manager.leave_community(community_id, user.id)
+        success = self.community_manager.leave_community(community_id, str(user.id))
         if success:
             c_str = str(community_id)
             if c_str in [str(c) for c in user.joined_communities]:
@@ -65,8 +65,7 @@ class CommunityService:
 
     def get_user_feed(self, user: User, limit: int = 20) -> List[FeedItem]:
         user_comms = [
-            self.community_manager.get_community(c)
-            for c in user.joined_communities
-            if self.community_manager.get_community(c) is not None
+            c_obj for c in user.joined_communities
+            if (c_obj := self.community_manager.get_community(str(c))) is not None
         ]
         return self.feed_engine.generate_feed(user, user_comms, limit=limit)

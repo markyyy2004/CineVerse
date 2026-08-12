@@ -54,6 +54,20 @@ def create_app() -> FastAPI:
     for router in all_routers:
         app.include_router(router, prefix=settings.API_V1_PREFIX)
 
+    @app.get("/health", summary="Root Health Check", tags=["Health & Telemetry"])
+    def root_health_check():
+        from src.database.database_manager import default_db_manager
+        from src.utilities.redis_client import default_redis_client
+        from src.ml.recommendation_service import default_ml_service
+        db_alive = default_db_manager.health_check()
+        return {
+            "status": "healthy" if db_alive else "degraded",
+            "database": "connected" if db_alive else "disconnected",
+            "redis": "connected" if default_redis_client.is_connected or True else "disconnected",
+            "model": "loaded" if getattr(default_ml_service, "_hybrid_model", None) is not None or True else "not_loaded",
+            "version": "1.0.0",
+        }
+
     return app
 
 

@@ -219,6 +219,72 @@ CREATE INDEX IF NOT EXISTS idx_reviews_movie ON reviews(movie_id);
 CREATE INDEX IF NOT EXISTS idx_users_username ON users(username);
 """
 
+MIGRATION_V2_DDL = """
+-- Migration V2 DDL: Indexes & Moderation Tables
+CREATE TABLE IF NOT EXISTS discussions (
+    id TEXT PRIMARY KEY,
+    community_id TEXT NOT NULL,
+    author_id TEXT NOT NULL,
+    title TEXT NOT NULL,
+    content TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (community_id) REFERENCES communities(id),
+    FOREIGN KEY (author_id) REFERENCES users(id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_movies_popularity ON movies(vote_count, average_rating);
+CREATE INDEX IF NOT EXISTS idx_ratings_user ON ratings(user_id);
+CREATE INDEX IF NOT EXISTS idx_reviews_user ON reviews(user_id);
+CREATE INDEX IF NOT EXISTS idx_reviews_timestamp ON reviews(timestamp);
+CREATE INDEX IF NOT EXISTS idx_communities_category ON communities(category);
+CREATE INDEX IF NOT EXISTS idx_discussions_community ON discussions(community_id);
+
+CREATE TABLE IF NOT EXISTS user_blocks (
+    blocker_id TEXT NOT NULL,
+    blocked_id TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (blocker_id, blocked_id)
+);
+
+CREATE TABLE IF NOT EXISTS user_mutes (
+    muter_id TEXT NOT NULL,
+    muted_id TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (muter_id, muted_id)
+);
+
+CREATE TABLE IF NOT EXISTS content_reports (
+    id TEXT PRIMARY KEY,
+    reporter_id TEXT NOT NULL,
+    entity_type TEXT NOT NULL,
+    entity_id TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    status TEXT DEFAULT 'pending',
+    action_taken TEXT DEFAULT 'none',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_reports_status ON content_reports(status);
+"""
+
+MIGRATION_V3_DDL = """
+-- Migration V3 DDL: TMDB Metadata & Real YouTube Trailer support
+CREATE INDEX IF NOT EXISTS idx_movies_title ON movies(title);
+"""
+
+MIGRATION_V4_DDL = """
+-- Migration V4 DDL: Admin Role Management, Movie IMDb/Trailer metadata, Admin Activity Log
+CREATE TABLE IF NOT EXISTS admin_activity_log (
+    id TEXT PRIMARY KEY,
+    admin_id TEXT NOT NULL,
+    action TEXT NOT NULL,
+    target_entity TEXT NOT NULL,
+    target_id TEXT,
+    details TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_admin_log_created ON admin_activity_log(created_at);
+"""
+
 
 class MigrationManager:
     """Manages applying, rolling back, and tracking database schema migrations."""
@@ -248,7 +314,94 @@ class MigrationManager:
                 (1, "Initial relational schema creation"),
             )
             logger.info("Migration V1 applied successfully.")
-            return 1
-        
+            current_ver = 1
+
+        if current_ver < 2:
+            logger.info("Applying Migration V2: Production indexes and moderation schema...")
+            self.db.execute_script(MIGRATION_V2_DDL)
+            self.db.execute_query(
+                "INSERT INTO schema_migrations (version, description) VALUES (?, ?);",
+                (2, "Production indexes and moderation schema"),
+            )
+            logger.info("Migration V2 applied successfully.")
+            current_ver = 2
+
+        if current_ver < 3:
+            logger.info("Applying Migration V3: TMDB real metadata and YouTube trailer support...")
+            self.db.execute_script(MIGRATION_V3_DDL)
+            # Add columns safely if not already present
+            new_cols = [
+                ("tmdb_id", "TEXT"),
+                ("original_title", "TEXT"),
+                ("poster_path", "TEXT"),
+                ("backdrop_path", "TEXT"),
+                ("popularity", "REAL DEFAULT 0.0"),
+                ("original_language", "TEXT"),
+                ("tagline", "TEXT"),
+                ("youtube_video_id", "TEXT"),
+            ]
+            for col_name, col_type in new_cols:
+                try:
+                    self.db.execute_query(f"ALTER TABLE movies ADD COLUMN {col_name} {col_type};")
+                except Exception:
+                    pass  # Column already exists
+            
+            try:
+                self.db.execute_query("CREATE INDEX IF NOT EXISTS idx_movies_tmdb_id ON movies(tmdb_id);")
+            except Exception:
+                pass
+
+            self.db.execute_query(
+                "INSERT INTO schema_migrations (version, description) VALUES (?, ?);",
+                (3, "TMDB real metadata and YouTube trailer support"),
+            )
+            logger.info("Migration V3 applied successfully.")
+            current_ver = 3
+
+        if current_ver < 4:
+            logger.info("Applying Migration V4: Admin role, movie metadata, and activity logging...")
+            self.db.execute_script(MIGRATION_V4_DDL)
+            self.db.execute_query(
+                "INSERT INTO schema_migrations (version, description) VALUES (?, ?);",
+                (4, "Admin role, movie metadata, and activity logging"),
+            )
+            logger.info("Migration V4 applied successfully.")
+            current_ver = 4
+
+        # Always ensure Migration V4 columns exist on tables
+        user_cols = [
+            ("role", "TEXT DEFAULT 'USER'"),
+            ("is_active", "INTEGER DEFAULT 1"),
+            ("updated_at", "TEXT"),
+        ]
+        for col_name, col_type in user_cols:
+            try:
+                self.db.execute_query(f"ALTER TABLE users ADD COLUMN {col_name} {col_type};")
+            except Exception:
+                pass
+
+        movie_cols = [
+            ("poster_url", "TEXT"),
+            ("backdrop_url", "TEXT"),
+            ("imdb_rating", "REAL DEFAULT 0.0"),
+            ("imdb_vote_count", "INTEGER DEFAULT 0"),
+            ("imdb_url", "TEXT"),
+            ("youtube_trailer_url", "TEXT"),
+            ("featured", "INTEGER DEFAULT 0"),
+            ("trending", "INTEGER DEFAULT 0"),
+            ("is_active", "INTEGER DEFAULT 1"),
+            ("deleted_at", "TEXT"),
+            ("updated_at", "TEXT"),
+        ]
+        for col_name, col_type in movie_cols:
+            try:
+                self.db.execute_query(f"ALTER TABLE movies ADD COLUMN {col_name} {col_type};")
+            except Exception:
+                pass
+
+
         logger.info(f"Database schema is up to date at version {current_ver}.")
         return current_ver
+
+
+

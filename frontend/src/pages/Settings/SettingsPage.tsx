@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Settings, User as UserIcon, Sun, Moon, Bell, Shield, Save } from 'lucide-react';
+import { Settings, User as UserIcon, Sun, Moon, Bell, Save } from 'lucide-react';
 import { useAuthStore } from '../../store/useAuthStore';
 import { useThemeStore } from '../../store/useThemeStore';
 import { Input } from '../../components/ui/Input';

@@ -16,9 +16,9 @@ router = APIRouter(prefix="/ml", tags=["MLOps & AI Platform"])
 
 
 class PredictRequest(BaseModel):
-    user_id: str = Field(..., example="u1")
+    user_id: str = Field(..., json_schema_extra={"example": "u1"})
     top_n: int = Field(10, ge=1, le=50)
-    model_type: str = Field("hybrid", example="hybrid")
+    model_type: str = Field("hybrid", json_schema_extra={"example": "hybrid"})
     exclude_ids: Optional[List[str]] = None
 
 

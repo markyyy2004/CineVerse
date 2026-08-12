@@ -1,74 +1,58 @@
-# CineVerse Architecture Specification
+# CineVerse — Technical Architecture Specification
 
-## Overview
-
-CineVerse is architected as a modular, layered Python platform designed for high performance, maintainability, and clean separation of concerns. Although Phase 1 utilizes JSON file persistence, the layered design ensures seamless future migration to relational databases (e.g., PostgreSQL) or graph databases (e.g., Neo4j).
-
----
-
-## Architectural Layers
+## 🏗️ System Component Architecture
 
 ```text
-+-------------------------------------------------------------------+
-|                     Presentation Layer (src/cli)                  |
-|                 Command Line Interface & User Views               |
-+-------------------------------------------------------------------+
-                                  |
-                                  v
-+-------------------------------------------------------------------+
-|                     Service & Domain Layer                        |
-|  +---------------------+ +------------------+ +-----------------+ |
-|  | recommendation/     | | analytics/       | | search/         | |
-|  +---------------------+ +------------------+ +-----------------+ |
-+-------------------------------------------------------------------+
-                                  |
-                                  v
-+-------------------------------------------------------------------+
-|                        Data Access Layer                          |
-|  +---------------------+ +------------------+ +-----------------+ |
-|  | models/             | | data_loader/     | | data_cleaning/  | |
-|  +---------------------+ +------------------+ +-----------------+ |
-+-------------------------------------------------------------------+
-                                  |
-                                  v
-+-------------------------------------------------------------------+
-|                       Storage Layer (data/)                       |
-|          data/raw/    data/cleaned/    data/generated/            |
-+-------------------------------------------------------------------+
+                               ┌───────────────────────────┐
+                               │  React 19 / Vite Frontend │
+                               │        (Port 80)          │
+                               └─────────────┬─────────────┘
+                                             │ HTTP / REST
+                                             ▼
+                               ┌───────────────────────────┐
+                               │  FastAPI Backend Service  │
+                               │        (Port 8000)        │
+                               └─────────────┬─────────────┘
+                                             │
+      ┌──────────────────────────────────────┼──────────────────────────────────────┐
+      │                                      │                                      │
+      ▼                                      ▼                                      ▼
+┌───────────┐                          ┌───────────┐                          ┌───────────┐
+│ Database  │                          │  Redis    │                          │ Hybrid ML │
+│  Layer    │                          │  Cache    │                          │ & MLOps   │
+│(Postgres/ │                          │ (Port     │                          │ System    │
+│ SQLite)   │                          │  6379)    │                          │           │
+└───────────┘                          └───────────┘                          └───────────┘
 ```
 
 ---
 
-## Component Breakdown
+## 🗄️ Relational Data Model (Schema V2)
 
-### 1. Presentation Layer (`src/cli/`)
-* **`main.py`**: Handles user input, menu rendering, terminal commands, and formats output tables using `rich` / `tabulate`.
-* Interacts exclusively with the Service Layer; does not access raw JSON data directly.
-
-### 2. Service & Domain Layer
-* **`src/recommendation/engine.py`**: Encapsulates recommendation algorithms:
-  * User-to-User collaborative filtering.
-  * Content-based movie filtering (genres, actors, directors).
-  * Community relevance scoring.
-  * Friend suggestions via graph connectivity.
-* **`src/analytics/engine.py`**: Computes aggregation metrics, trending scores, user engagement levels, and popular entity rankings.
-* **`src/search/engine.py`**: Provides full-text indexing, multi-attribute filter matching, and fuzzy search functionality.
-
-### 3. Data Access Layer
-* **`src/models/`**: Strongly-typed domain entity classes (`User`, `Movie`, `Actor`, `Director`, `Community`, `Review`, `Rating`, `Watchlist`).
-* **`src/data_loader/loader.py`**: Handles JSON file reading, validation against models, and standard in-memory indexing.
-* **`src/data_cleaning/cleaner.py`**: Performs data validation, deduplication, missing-field interpolation, and sanitization before data is passed to services.
-
-### 4. Storage & Utility Layer
-* **`config/settings.py`**: System paths, configurable constants, default thresholds, and logger formats.
-* **`src/utilities/`**: Centralized logging setup (`logger.py`) and common string/date/formatting utilities (`helpers.py`).
+```text
++------------------+         +------------------+         +------------------+
+|      users       |         |      movies      |         |   communities    |
++------------------+         +------------------+         +------------------+
+| id (PK)          |         | id (PK)          |         | id (PK)          |
+| username         |         | title            |         | name             |
+| email            |         | release_year     |         | category         |
+| role             |         | average_rating   |         | member_count     |
++--------┬---------+         | vote_count       |         +--------┬---------+
+         │                   +--------┬---------+                  │
+         │                            │                            │
+         ▼                            ▼                            ▼
++----------------------------------------------------------------------------+
+| ratings (id, user_id, movie_id, score, timestamp)                          |
+| reviews (id, user_id, movie_id, review_text, likes_count, timestamp)       |
+| friendships (user_id, friend_id, created_at)                               |
+| watchlists (id, user_id, movie_id, added_date)                             |
+| content_reports (id, reporter_id, entity_type, entity_id, status, action)  |
++----------------------------------------------------------------------------+
+```
 
 ---
 
-## Data Flow Pipeline
-
-1. **Ingestion**: Raw or synthetic JSON files residing in `data/raw/` or `data/generated/` are read by `data_loader/loader.py`.
-2. **Sanitization**: `data_cleaning/cleaner.py` validates schema compliance and cleans data, outputting cleaned datasets into `data/cleaned/`.
-3. **Model Instantiation**: Data loader converts clean dicts into strongly typed Pydantic/Dataclass model instances in `src/models/`.
-4. **Service Execution**: Services (`SearchEngine`, `RecommendationEngine`, `AnalyticsEngine`) receive initialized entity collections and execute domain logic.
-5. **Display**: CLI views format output for user consumption.
+## ⚡ Data Flow & Query Optimization
+1. **API Middleware:** `LoggingAndTimingMiddleware` captures timing, logs request metadata, injects security headers (`X-Frame-Options`, `X-Content-Type-Options`).
+2. **Caching Strategy:** Requests for trending movies, popular titles, or movie details hit `RedisClient`. If cached, responses return in `<5ms`. On cache miss, database is queried and Redis key set with a 300s–600s TTL.
+3. **Database Migration V2 Indexes:** Compound indexes on `movies(vote_count, average_rating)`, `ratings(user_id)`, `reviews(user_id)`, `reviews(timestamp)`, and `communities(category)` guarantee sub-millisecond query performance.

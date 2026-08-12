@@ -47,7 +47,7 @@ class DirectorAnalytics:
 
     def get_most_popular_director(self) -> Optional[Director]:
         """Identifies most popular director by user favorites and movie votes."""
-        fav_counter = Counter()
+        fav_counter: Counter[str] = Counter()
         for u in self.users:
             for d_id in u.favorite_directors:
                 fav_counter[str(d_id)] += 1
@@ -100,7 +100,7 @@ class DirectorAnalytics:
                 "review_count": rev_count,
             })
 
-        results.sort(key=lambda x: x["review_count"], reverse=True)
+        results.sort(key=lambda x: int(str(x["review_count"])), reverse=True)
         return results[:limit]
 
     def get_top_directors_by_ratings(self, limit: int = 5) -> List[Dict[str, Any]]:

@@ -1,6 +1,7 @@
 """Configurable scoring engine computing weighted numerical affinity scores."""
 
 from dataclasses import dataclass
+from typing import Optional
 from src.recommendation.similarity_engine import SimilarityBreakdown
 
 
@@ -21,7 +22,7 @@ class ScoringWeights:
 class ScoringEngine:
     """Computes total similarity affinity score based on configured signal weights."""
 
-    def __init__(self, weights: float = None):
+    def __init__(self, weights: Optional[ScoringWeights] = None):
         """Initializes engine with optional custom weights."""
         self.weights = weights if isinstance(weights, ScoringWeights) else ScoringWeights()
 
